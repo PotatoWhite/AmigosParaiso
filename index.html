@@ -2,11 +2,12 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Amigos Paraíso</title>
 <style>
   html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif}
-  canvas{display:block}
+  canvas{display:block;touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+  html.touch,html.touch body{touch-action:none;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 </style>
 </head>
 <body>
@@ -26,6 +27,7 @@ Object.assign(I18N_DATA,{" — 제자가 더 모이면 다시 오너라": [" —
 Object.assign(I18N_DATA,{"파란별 하나당 무기값도 10%씩 깎아 줄게.": ["Each blue star knocks 10% off weapon prices too.", "Cada estrella azul te quita un 10% en armas también.", "Cada estrela azul tira 10% do preço das armas também."]});
 Object.assign(I18N_DATA,{"☠ 사부의 원수에게 승단은 없다 — 먼저 다시 제자로 받아들여져야 한다": ["☠ No rank-up for the master's sworn enemy — you must be accepted as a disciple again first", "☠ No hay ascenso para el enemigo del maestro — primero debes volver a ser aceptado como discípulo", "☠ Sem promoção para o inimigo do mestre — primeiro você precisa ser aceito como discípulo de novo"], "🥋 파문된 몸에게 승단은 없다 — 먼저 다시 제자로 받아들여져야 한다": ["🥋 No rank-up for the expelled — you must be accepted as a disciple again first", "🥋 No hay ascenso para un expulsado — primero debes volver a ser aceptado como discípulo", "🥋 Sem promoção para um expulso — primeiro você precisa ser aceito como discípulo de novo"], ": 파문! (승단 금지 — 배운 비룡권은 몸에 남았다)": [": Expelled! (no more rank-ups — the Flying Dragon Fist you learned stays with you)", ": ¡Expulsado! (sin ascensos — el Puño del Dragón Volador que aprendiste se queda contigo)", ": Expulso! (sem promoções — o Punho do Dragão Voador que você aprendeu fica com você)"]});   /* 🌐 FIX13 (58·59·61) */
 Object.assign(I18N_DATA,{"🚫 파문! — ": ["🚫 Expelled! — ", "🚫 ¡Expulsado! — ", "🚫 Expulso! — "], "사부님을 두 번 때렸다": ["struck the master twice", "golpeaste al maestro dos veces", "bateu no mestre duas vezes"], "제자를 두 번 때렸다": ["struck a disciple twice", "golpeaste a un discípulo dos veces", "bateu num discípulo duas vezes"], "사부님을 쓰러뜨렸다": ["defeated the master", "derrotaste al maestro", "derrotou o mestre"], "기록 없음 — 재입문 가능": ["no record — re-entry allowed", "sin registro — puedes volver a entrar", "sem registro — pode voltar"], "사유 기록 없음": ["no reason recorded", "sin motivo registrado", "sem motivo registrado"], " · 5일 + 파란별 5개가 지나야 다시 받아 준다 (배운 비룡권은 몸에 남았다)": [" · taken back after 5 days + 5 blue stars (the Dragon Fist you learned stays with you)", " · te readmite tras 5 días + 5 estrellas azules (el Puño del Dragón aprendido se queda contigo)", " · aceito de volta após 5 dias + 5 estrelas azuis (o Punho do Dragão aprendido fica com você)"], "🚫 파문!": ["🚫 Expelled!", "🚫 ¡Expulsado!", "🚫 Expulso!"], "⚠️ 사부의 경고: 사형제에게 손을 댔다 — 60초 안에 한 번 더 그러면 파문이다": ["⚠️ Master's warning: you struck a fellow disciple — do it again within 60 s and you're expelled", "⚠️ Advertencia del maestro: golpeaste a un compañero — otra vez en 60 s y quedas expulsado", "⚠️ Aviso do mestre: você bateu num irmão de treino — de novo em 60 s e será expulso"], "⚠️ 사부의 경고: 사부님께 손을 댔다 — 60초 안에 한 번 더 그러면 파문이다": ["⚠️ Master's warning: you struck the master — do it again within 60 s and you're expelled", "⚠️ Advertencia del maestro: golpeaste al maestro — otra vez en 60 s y quedas expulsado", "⚠️ Aviso do mestre: você bateu no mestre — de novo em 60 s e será expulso"], "⚠️ 경고": ["⚠️ Warning", "⚠️ Advertencia", "⚠️ Aviso"], " (사유: ": [" (reason: ", " (motivo: ", " (motivo: "], "☠ 사부의 원수 — 다시 받아 주는 조건:": ["☠ The master's sworn enemy — to be taken back:", "☠ Enemigo jurado del maestro — para volver:", "☠ Inimigo jurado do mestre — para ser aceito de novo:"], "💾 저장 복구: 사유 없는 파문 기록 → 졸업생으로 되돌렸다 (쌍절곤은 도장에서 받는다)": ["💾 Save repair: expulsion with no recorded reason → restored to graduate (collect your nunchaku at the dojo)", "💾 Reparación de partida: expulsión sin motivo → vuelves a ser graduado (recoge tu nunchaku en el dojo)", "💾 Reparo do save: expulsão sem motivo → voltou a ser formado (pegue seu nunchaku no dojo)"], "💾 저장 복구: 파문 사유 기록 없음 — 재입문 가능 (파란별 5개 필요)": ["💾 Save repair: no reason recorded for the expulsion — re-entry allowed (needs 5 blue stars)", "💾 Reparación de partida: expulsión sin motivo — puedes volver a entrar (requiere 5 estrellas azules)", "💾 Reparo do save: expulsão sem motivo — pode voltar (requer 5 estrelas azuis)"]});   /* 🌐 FIX15 (63·64·67) */
+Object.assign(I18N_DATA,{"좌클릭/": ["Left-click/", "Clic izq./", "Clique esq./"], " · 클릭": [" · click", " · clic", " · clique"], "⌨️ 키보드 (혼자 배치)": ["⌨️ Keyboard (solo layout)", "⌨️ Teclado (modo solo)", "⌨️ Teclado (modo solo)"], "⌨️ {move} 이동 · {atk} 공격/구매(차: 핸드브레이크) · {enter} 타기": ["⌨️ {move} move · {atk} attack/buy (car: handbrake) · {enter} get in", "⌨️ {move} mover · {atk} atacar/comprar (auto: freno de mano) · {enter} subir", "⌨️ {move} mover · {atk} atacar/comprar (carro: freio de mão) · {enter} entrar"], "{weap} 무기 바꾸기({run}+{weap} 반대로) · {shop} 상점 · {horn} 경적/사이렌(군용 헬기: EMP) · {thumbs} 역따봉": ["{weap} switch weapon ({run}+{weap} reverse) · {shop} shop · {horn} horn/siren (army heli: EMP) · {thumbs} thumbs-down", "{weap} cambiar arma ({run}+{weap} al revés) · {shop} tienda · {horn} claxon/sirena (heli militar: EMP) · {thumbs} pulgar abajo", "{weap} trocar arma ({run}+{weap} ao contrário) · {shop} loja · {horn} buzina/sirene (heli militar: EMP) · {thumbs} joinha pra baixo"], "{run} 달리기 · 비행 {climb}/{desc} 상승·하강 · 탱크 {climb}/{desc} 포신": ["{run} run · flying {climb}/{desc} climb·descend · tank {climb}/{desc} turret", "{run} correr · vuelo {climb}/{desc} subir·bajar · tanque {climb}/{desc} cañón", "{run} correr · voo {climb}/{desc} subir·descer · tanque {climb}/{desc} torre"], "위로": ["Up", "Arriba", "Cima"], "아래로": ["Down", "Abajo", "Baixo"], "왼쪽으로": ["Left", "Izquierda", "Esquerda"], "오른쪽으로": ["Right", "Derecha", "Direita"], "공격 · 구매 (지팡이: 길게)": ["Attack · buy (staff: hold)", "Atacar · comprar (bastón: mantener)", "Atacar · comprar (cajado: segurar)"], "타기·내리기 · 말 걸기": ["Get in/out · interact", "Subir/bajar · interactuar", "Entrar/sair · interagir"], "무기 바꾸기": ["Switch weapon", "Cambiar arma", "Trocar arma"], "경적 · 사이렌 · EMP": ["Horn · siren · EMP", "Claxon · sirena · EMP", "Buzina · sirene · EMP"], "상승 · 포신 ↻": ["Climb · turret ↻", "Subir · cañón ↻", "Subir · torre ↻"], "하강 · 포신 ↺": ["Descend · turret ↺", "Bajar · cañón ↺", "Descer · torre ↺"], "역따봉 👎": ["Thumbs-down 👎", "Pulgar abajo 👎", "Joinha pra baixo 👎"], "혼자 · 방향키 배치": ["Solo · arrow layout", "Solo · flechas", "Solo · setas"], "혼자 · WASD 배치": ["Solo · WASD layout", "Solo · WASD", "Solo · WASD"], "2인 · 1P (왼쪽)": ["2P game · 1P (left)", "2 jugadores · 1P (izq.)", "2 jogadores · 1P (esq.)"], "2인 · 2P (오른쪽)": ["2P game · 2P (right)", "2 jugadores · 2P (der.)", "2 jogadores · 2P (dir.)"], "⌨️ 키 설정": ["⌨️ Key settings", "⌨️ Teclas", "⌨️ Teclas"], "「{a}」에 쓸 새 키를 누르세요… (Esc 취소)": ["Press a new key for “{a}”… (Esc to cancel)", "Pulsa una tecla nueva para «{a}»… (Esc cancela)", "Aperte uma tecla nova para “{a}”… (Esc cancela)"], "✔ 혼자 할 때 이 배치를 써요": ["✔ Solo play now uses this layout", "✔ El modo solo usa esta distribución", "✔ O modo solo usa este layout"], "↺ 기본값으로 되돌렸어요": ["↺ Reset to defaults", "↺ Restablecido", "↺ Padrão restaurado"], "그 키는 쓸 수 없어요 (Esc · Tab · F키 · Ctrl · Alt · P)": ["That key is reserved (Esc · Tab · F-keys · Ctrl · Alt · P)", "Esa tecla está reservada (Esc · Tab · F · Ctrl · Alt · P)", "Essa tecla é reservada (Esc · Tab · F · Ctrl · Alt · P)"], "⚠ 겹침: {c} — 다른 키로 바꾸는 걸 권해요": ["⚠ Conflict: {c} — better pick another key", "⚠ Conflicto: {c} — mejor elige otra tecla", "⚠ Conflito: {c} — melhor escolher outra tecla"], "✔ 혼자 할 때 쓰는 중": ["✔ Used for solo", "✔ En uso (solo)", "✔ Em uso (solo)"], "👤 혼자 할 때 이 배치 쓰기": ["👤 Use for solo play", "👤 Usar en modo solo", "👤 Usar no modo solo"], "↺ 기본값으로": ["↺ Defaults", "↺ Predeterminado", "↺ Padrão"], "✖ 닫기": ["✖ Close", "✖ Cerrar", "✖ Fechar"], "⚠ 겹치는 키가 있어요: {l}": ["⚠ Conflicting keys: {l}", "⚠ Teclas en conflicto: {l}", "⚠ Teclas em conflito: {l}"], "✔ 겹치는 키 없음 · 숫자패드 · 내비 키 없이 모두 됨": ["✔ No conflicts · everything works without numpad or nav keys", "✔ Sin conflictos · todo funciona sin teclado numérico ni teclas de navegación", "✔ Sem conflitos · tudo funciona sem teclado numérico nem teclas de navegação"], "↑↓ 고르기 · ←→ 배치 바꾸기 · Enter 새 키 · Esc 닫기 · 🖱️ 클릭 · 상점 숫자: {s} · 공용 Esc/Tab/F1/Ctrl+M·B·V는 고정": ["↑↓ choose · ←→ layout · Enter new key · Esc close · 🖱️ click · shop keys: {s} · Esc/Tab/F1/Ctrl+M·B·V are fixed", "↑↓ elegir · ←→ distribución · Enter tecla nueva · Esc cerrar · 🖱️ clic · tienda: {s} · Esc/Tab/F1/Ctrl+M·B·V fijas", "↑↓ escolher · ←→ layout · Enter tecla nova · Esc fechar · 🖱️ clique · loja: {s} · Esc/Tab/F1/Ctrl+M·B·V fixas"], "작게 (85%)": ["Small (85%)", "Pequeño (85%)", "Pequeno (85%)"], "보통 (100%)": ["Normal (100%)", "Normal (100%)", "Normal (100%)"], "크게 (120%)": ["Large (120%)", "Grande (120%)", "Grande (120%)"], "상점 번호 ": ["shop #", "tienda #", "loja #"], "상점 번호": ["shop key", "tecla de tienda", "tecla de loja"], "⌨️ 혼자 할 때 키 배치": ["⌨️ Solo key layout", "⌨️ Teclas en modo solo", "⌨️ Teclas no modo solo"], "방향키 + Z X C": ["Arrows + Z X C", "Flechas + Z X C", "Setas + Z X C"], "⌨️ 키 바꾸기 (혼자 · 1P · 2P)": ["⌨️ Rebind keys (solo · 1P · 2P)", "⌨️ Cambiar teclas (solo · 1P · 2P)", "⌨️ Trocar teclas (solo · 1P · 2P)"], "▶ 열기": ["▶ Open", "▶ Abrir", "▶ Abrir"], "📱 화면 버튼 투명도": ["📱 On-screen button opacity", "📱 Opacidad de botones", "📱 Opacidade dos botões"], "📱 화면 버튼 크기": ["📱 On-screen button size", "📱 Tamaño de botones", "📱 Tamanho dos botões"], "탭해서 바꾸기 · 바꾼 뒤 [저장]": ["Tap to change · then [Save]", "Toca para cambiar · luego [Guardar]", "Toque para mudar · depois [Salvar]"], "📱 슬롯을 탭해서 시작 · ⚙️ 설정에서 언어·버튼 크기": ["📱 Tap a slot to start · ⚙️ Settings for language & button size", "📱 Toca una ranura para empezar · ⚙️ Ajustes: idioma y botones", "📱 Toque num slot para começar · ⚙️ Ajustes: idioma e botões"], "탭 : 선택": ["Tap: select", "Toca: elegir", "Toque: escolher"], "탭해서 고르기": ["Tap to choose", "Toca para elegir", "Toque para escolher"], "📱 탭해서 고르기": ["📱 Tap to choose", "📱 Toca para elegir", "📱 Toque para escolher"], "📱 버튼 투명도: ": ["📱 Button opacity: ", "📱 Opacidad: ", "📱 Opacidade: "], "% (바꾸기)": ["% (change)", "% (cambiar)", "% (mudar)"], "📱 버튼 크기: ": ["📱 Button size: ", "📱 Tamaño: ", "📱 Tamanho: "], "⌨️ 키 설정 (배치 · 바꾸기)": ["⌨️ Keys (layout · rebind)", "⌨️ Teclas (distribución · cambiar)", "⌨️ Teclas (layout · trocar)"], "좌클릭 / {atk} : 공격 (마우스 방향 · 지팡이는 길게 눌러 충전)": ["Left-click / {atk}: attack (toward mouse · hold to charge the staff)", "Clic izq. / {atk}: atacar (hacia el ratón · mantén para cargar el bastón)", "Clique esq. / {atk}: atacar (na direção do mouse · segure para carregar o cajado)"], "{weap} · 휠 : 무기 바꾸기 (Shift+{weap} 반대로 · 숫자키는 상점에서만)": ["{weap} · wheel: switch weapon (Shift+{weap} reverse · number keys are for shops)", "{weap} · rueda: cambiar arma (Shift+{weap} al revés · números solo en tiendas)", "{weap} · roda: trocar arma (Shift+{weap} ao contrário · números só nas lojas)"], "{move} : 직접 이동 · 운전": ["{move}: move · drive", "{move}: mover · conducir", "{move}: mover · dirigir"], "{enter} : 차 타기 / 내리기 (차 강탈)   {thumbs} : 역따봉 👎": ["{enter}: get in / out (carjack)   {thumbs}: thumbs-down 👎", "{enter}: subir / bajar (robar auto)   {thumbs}: pulgar abajo 👎", "{enter}: entrar / sair (roubar carro)   {thumbs}: joinha pra baixo 👎"], "차 안 : {atk} 핸드브레이크 · {horn} 경적 (경찰차: 사이렌 · 군용 헬기: EMP) · 근무 중 범인 옆 {enter} = 수갑": ["In a car: {atk} handbrake · {horn} horn (police: siren · army heli: EMP) · on duty {enter} next to suspect = cuff", "En el auto: {atk} freno de mano · {horn} claxon (patrulla: sirena · heli militar: EMP) · de servicio {enter} junto al sospechoso = esposar", "No carro: {atk} freio de mão · {horn} buzina (viatura: sirene · heli militar: EMP) · em serviço {enter} perto do suspeito = algemar"], "군용 탱크 안 : 좌클릭/{atk} 포탄 발사 · {climb} / {desc} 포신 돌리기": ["In an army tank: left-click/{atk} fire shell · {climb} / {desc} rotate turret", "En un tanque: clic izq./{atk} disparar obús · {climb} / {desc} girar cañón", "No tanque: clique esq./{atk} disparar · {climb} / {desc} girar torre"], "✈🚁 : {move} 속도·방향 · {climb} 상승 · {desc} 하강": ["✈🚁: {move} speed·direction · {climb} climb · {desc} descend", "✈🚁: {move} velocidad·dirección · {climb} subir · {desc} bajar", "✈🚁: {move} velocidade·direção · {climb} subir · {desc} descer"], "{run} : 달리기   G : 쉬운 운전 ": ["{run}: run   G: easy driving ", "{run}: correr   G: conducción fácil ", "{run}: correr   G: direção fácil "], "B : 음악 ": ["B: music ", "B: música ", "B: música "], "V : 목소리 ": ["V: voices ", "V: voces ", "V: vozes "], "🎮 A 참가·준비 · ←→ 화면 고르기 · B 취소     ⌨️ WASD쪽: {a} 참가·준비 · {al}/{ar} 고르기 · Q 취소     ⌨️ 방향키쪽: {b} 참가·준비 · ←→ 고르기 · Backspace 취소": ["🎮 A join·ready · ←→ pick side · B cancel     ⌨️ WASD side: {a} join·ready · {al}/{ar} pick · Q cancel     ⌨️ Arrow side: {b} join·ready · ←→ pick · Backspace cancel", "🎮 A unirse·listo · ←→ elegir lado · B cancelar     ⌨️ Lado WASD: {a} unirse·listo · {al}/{ar} elegir · Q cancelar     ⌨️ Lado flechas: {b} unirse·listo · ←→ elegir · Backspace cancelar", "🎮 A entrar·pronto · ←→ escolher lado · B cancelar     ⌨️ Lado WASD: {a} entrar·pronto · {al}/{ar} escolher · Q cancelar     ⌨️ Lado setas: {b} entrar·pronto · ←→ escolher · Backspace cancelar"], "컨트롤러 A · 키보드 {a}(WASD쪽) / {b}(방향키쪽)": ["Controller A · keyboard {a} (WASD side) / {b} (arrow side)", "Control A · teclado {a} (lado WASD) / {b} (lado flechas)", "Controle A · teclado {a} (lado WASD) / {b} (lado setas)"], " 난입! 1P 조작이 바뀌어요 → ⌨️ {move} 이동 · {atk} 공격 · {enter} 타기 · {weap} 무기 바꾸기 (마우스·방향키는 2P 몫)": [" joins! 1P controls change → ⌨️ {move} move · {atk} attack · {enter} get in · {weap} switch weapon (mouse/arrows belong to 2P)", " ¡se une! Cambian los controles de 1P → ⌨️ {move} mover · {atk} atacar · {enter} subir · {weap} cambiar arma (ratón/flechas son de 2P)", " entrou! Os controles do 1P mudam → ⌨️ {move} mover · {atk} atacar · {enter} entrar · {weap} trocar arma (mouse/setas são do 2P)"], " 난입! 1P는 그대로 ⌨️ 키보드 (혼자 배치) · 그만하려면 일시정지 → 2P 나가기": [" joins! 1P keeps ⌨️ keyboard (solo layout) · to quit: Pause → Leave 2P", " ¡se une! 1P sigue con ⌨️ teclado (modo solo) · para salir: Pausa → Salir 2P", " entrou! 1P continua no ⌨️ teclado (modo solo) · para sair: Pausa → Sair do 2P"], "⌨️ {move} 이동 · {atk} 공격 · {enter} 타기 · {weap} 무기": ["⌨️ {move} move · {atk} attack · {enter} get in · {weap} weapon", "⌨️ {move} mover · {atk} atacar · {enter} subir · {weap} arma", "⌨️ {move} mover · {atk} atacar · {enter} entrar · {weap} arma"], "📱 번호 버튼 1~": ["📱 Number buttons 1–", "📱 Botones 1–", "📱 Botões 1–"], "⌨️ {k} 키로 ": ["⌨️ {k} keys to ", "⌨️ Teclas {k} para ", "⌨️ Teclas {k} para "], "📱 1 버튼으로 ": ["📱 Button 1 to ", "📱 Botón 1 para ", "📱 Botão 1 para "], "개 (": [" (", " (", " ("], "로 들기)": [" to equip)", " para equipar)", " para equipar)"], "3개 · 차·탱크가 밟으면 폭발 (사람은 안 터짐)": ["3 · explodes when a car/tank drives over (not people)", "3 · explota al pasar un auto/tanque (no personas)", "3 · explode quando carro/tanque passa (pessoas não)"], "👊 공격 버튼": ["👊 Attack button", "👊 Botón de ataque", "👊 Botão de ataque"], "✋ 버튼": ["✋ button", "botón ✋", "botão ✋"], "🔄 버튼": ["🔄 button", "botón 🔄", "botão 🔄"], "📯 버튼": ["📯 button", "botón 📯", "botão 📯"], "▲ 버튼": ["▲ button", "botón ▲", "botão ▲"], "▼ 버튼": ["▼ button", "botón ▼", "botão ▼"], "▲ ▼ 버튼": ["▲ ▼ buttons", "botones ▲ ▼", "botões ▲ ▼"], "🗺️ 버튼": ["🗺️ button", "botón 🗺️", "botão 🗺️"], "⏸ 버튼": ["⏸ button", "botón ⏸", "botão ⏸"], "번호 버튼": ["Number buttons", "Botones numéricos", "Botões numéricos"], "왼쪽 조이스틱": ["Left joystick", "Joystick izquierdo", "Joystick esquerdo"], "스틱 끝까지": ["Stick to the edge", "Joystick a fondo", "Joystick até o fim"], "◀ 왼쪽 탭": ["◀ Tap left side", "◀ Toca a la izquierda", "◀ Toque à esquerda"], "화면 탭": ["Tap the screen", "Toca la pantalla", "Toque na tela"], "건너뛰기 ✕": ["Skip ✕", "Saltar ✕", "Pular ✕"], "📱 가로로 돌려 주세요": ["📱 Please rotate to landscape", "📱 Gira el teléfono en horizontal", "📱 Gire o celular na horizontal"], "게임은 멈춰 있어요 · 돌리면 이어서 해요": ["The game is paused · rotate to continue", "El juego está en pausa · gíralo para seguir", "O jogo está pausado · gire para continuar"]});   /* ⌨️📱 FIX19 (74·75): 키 배치 · 모바일 */
 const I18N_IDX={en:0,es:1,pt:2}, TR_CACHE=new Map(); let TR_RE=null;
 const HANGUL=/[가-힣]/;
 function trBuild(){ const keys=Object.keys(I18N_DATA).filter(k=>HANGUL.test(k)&&!/^\d+일$/.test(k)).sort((a,b)=>b.length-a.length); TR_RE=keys.length?new RegExp(keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null; }
@@ -1590,19 +1592,23 @@ function approachPt(i,d){ const n=NODES[i], k=exitD(n,d[0],d[1]); return {x:n.px
 
 // ================== 입력 ==================
 const keys = {}; let wantEnter=false, wantHorn=false;
-addEventListener('keydown',e=>{
-  if(!twoP && state==='play' && !paused && !(player&&player.tut) && typeof uiPanel==='function' && uiPanel()){   // 🧭 메뉴 앞: ↑↓ 고르기 · Enter/Space 실행
-    if(!player.car && (e.code==='ArrowUp'||e.code==='ArrowDown')){ e.preventDefault(); keys[e.code]=false; uiMove(e.code==='ArrowUp'?-1:1); return; }
-    if((e.code==='Enter'||e.code==='NumpadEnter'||(e.code==='Space'&&!player.car))){ e.preventDefault(); keys[e.code]=false; if(!e.repeat) uiOK(); return; } }
+/* ⌨️ FIX19 (74): 혼자 할 때 키는 지금 배치(BIND[SOLO_LAY])로 판단 · Ctrl/⌘+글자는 게임 동작으로 안 침 (Ctrl+M/B/V 소리 · Ctrl+S 저장) */
+function kbSoloDown(e){
+  if((e.ctrlKey||e.metaKey) && /^Key[A-Z]$/.test(e.code)) return;
+  if(!twoP && state==='play' && !paused && !(player&&player.tut) && typeof uiPanel==='function' && uiPanel()){   // 🧭 메뉴 앞: (방향키를 이동에 안 쓰는 배치면) ↑↓ 고르기 · Enter/공격 키 실행
+    if(!player.car && (e.code==='ArrowUp'||e.code==='ArrowDown') && !actIs('up',e.code) && !actIs('down',e.code)){ e.preventDefault(); keys[e.code]=false; uiMove(e.code==='ArrowUp'?-1:1); return; }
+    if((e.code==='Enter'||e.code==='NumpadEnter'||(actIs('atk',e.code)&&!player.car))){ e.preventDefault(); keys[e.code]=false; if(!e.repeat) uiOK(); return; } }
   keys[e.code]=true;
   if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) e.preventDefault();
-  if(['Slash','Quote','Semicolon','Period','Comma','BracketLeft','BracketRight','Backspace','Tab'].includes(e.code) && (twoP||state==='lobby')) e.preventDefault();   // 2인: 브라우저 단축키(빠른 찾기 등)가 끼어들지 않게
+  if(['Slash','Quote','Semicolon','Period','Comma','BracketLeft','BracketRight','Backspace','Tab','Minus','Equal'].includes(e.code) && (twoP||state==='lobby')) e.preventDefault();   // 2인: 브라우저 단축키(빠른 찾기 등)가 끼어들지 않게
   if(twoP) return;   // 2인 플레이: 키보드는 플레이어별 배치(KB_MAP)로 따로 처리
-  if(!e.repeat && (e.code==='KeyE'||e.code==='KeyF')) wantEnter=true;
-  if(!e.repeat && e.code==='KeyH') wantHorn=true;
-  if(!e.repeat && e.code==='KeyT' && state==='play' && !player.car) thumbsDown();   // T: 역따봉
-  if(!e.repeat && e.code==='KeyG' && !(twoP && state==='play' && !(e.ctrlKey||e.altKey))){ easyDrive=!easyDrive; showBanner(easyDrive?'쉬운 운전 ON':'쉬운 운전 OFF (빠르고 미끄러움)','#ffd84a',2); }
-});
+  if(e.repeat) return;
+  if(actIs('enter',e.code)) wantEnter=true;
+  if(actIs('horn',e.code)) wantHorn=true;
+  if(actIs('thumbs',e.code) && state==='play' && !player.car) thumbsDown();   // 역따봉
+  if(e.code==='KeyG' && !keyBoundNow('KeyG')){ easyDrive=!easyDrive; showBanner(easyDrive?'쉬운 운전 ON':'쉬운 운전 OFF (빠르고 미끄러움)','#ffd84a',2); }
+}
+addEventListener('keydown',kbSoloDown);
 addEventListener('keyup',e=>keys[e.code]=false);
 // 마우스: 우클릭 = 이동 (LoL 방식), 좌클릭 = 공격 (차 안에서는 좌클릭도 이동)
 let mouseSX=0, mouseSY=0, mouseDown=false;
@@ -1622,12 +1628,12 @@ cv.addEventListener('mousedown',e=>{
 });
 addEventListener('mouseup',e=>{ if(e.button===0) mouseDown=false; });
 cv.addEventListener('wheel',e=>{ e.preventDefault(); if(!twoP) cycleWeapon(1); },{passive:false});
-addEventListener('keydown',e=>{
-  if(e.repeat || state==='title' || state==='lobby' || twoP) return;
-  const m=/^Digit([1-9])$/.exec(e.code);
-  if(m) digitAction(+m[1]);
-  if(e.code==='KeyQ') cycleWeapon(1);
-});
+function kbSoloDown2(e){
+  if(e.repeat || state==='title' || state==='lobby' || twoP || paused || e.ctrlKey || e.metaKey) return;
+  const n=soloShopN(e.code); if(n) digitAction(n);
+  if(actIs('weap',e.code)){ const P=state==='play'&&!player.car&&uiPanel(); if(P&&P.n>1) uiMove(e.shiftKey?-1:1); else cycleWeapon(e.shiftKey?-1:1); }   /* ⌨️ FIX19: 무기 키 · Shift+무기 키 = 반대로 · 가게 앞에선 메뉴 고르기 */
+}
+addEventListener('keydown',kbSoloDown2);
 // 숫자키: 상점·창구 안에서만 그 번호 선택 (무기는 Q 한 방향 순환)
 function digitAction(n){ if(atDepot() && n<=3){ acceptJob(n); return; } if(inKiosk()>=0 && n===1){ buyKiosk(inKiosk()); return; } if(atCheckpoint() && n<=4){ gateAnswer(n); return; } { const fi=inFood();
     const ci=inClothes();
@@ -1638,7 +1644,7 @@ function digitAction(n){ if(atDepot() && n<=3){ acceptJob(n); return; } if(inKio
     else if(inMarketSell() && n===1) sellCar();
     else if(inMarketBuy()) buyMarket(n);
     else if(inMirage()>=0 && n<=3) buyIllegal(inMirage(),n);
-    else if(inShop() && n<=3) buyWeapon(n); else if(fi>=0 && n<=3) buyFood(fi,n); /* 키보드 숫자로 무기 바로 고르기는 없음 — 무기는 전환 버튼 하나로 한 방향 순환 */ }
+    else if(inShop() && n<=3) buyWeapon(n); else if(fi>=0 && n<=3) buyFood(fi,n); else if(n===1 && typeof inCollBay==='function' && inCollBay()) collStore(); /* 키보드 숫자로 무기 바로 고르기는 없음 — 무기는 전환 버튼 하나로 한 방향 순환 */ }
 }
 addEventListener('blur',()=>{ for(const k in keys) keys[k]=false; });
 const K = c=>!!keys[c] && !twoP;   // 2인 플레이에서는 키보드도 플레이어별 가상 컨트롤러(KB_MAP)로 처리
@@ -2894,7 +2900,7 @@ function playerAttack(dt){ KF_COLL=false; if(player.stc&&((player.kf&&player.kf.
   else if(mouseDown) player.a=Math.atan2(m.y-player.y,m.x-player.x);
   else if(gp.on && gp.rm>0.3) player.a=Math.atan2(gp.ry,gp.rx);   // 오른쪽 스틱으로 조준
   const gpAtk = gp.on && gp.A && !gp.aLock && !inInteract();
-  const held=!!(mouseDown||(K('Space')&&!inInteract())||gpAtk), stc=stfCharge(dt,held); if(stc===true) return;   /* ⚡ FIX16 (69): 지팡이 길게 누르기 = 충전 */
+  const held=!!(mouseDown||(actDown('atk')&&!inInteract())||gpAtk), stc=stfCharge(dt,held); if(stc===true) return;   /* ⚡ FIX16 (69): 지팡이 길게 누르기 = 충전 */
   if(!(held||stc==='rel') || player.atkT>0) return;
   if(!(gpAtk&&gp.rm>0.3)) player.a=aimAssist(player.a,null,null,mouseDown?'mouse':gpAtk?'pad':(twoP?'kb':aimDev()==='mouse'?'mouse':'kb'));   /* 🎯 모든 무기 조준 보조 (주먹·총·칼·메스·지팡이·로켓) */
   const W=wStat(player.weapon), ang=player.a, cx=Math.cos(ang), cy=Math.sin(ang);
@@ -3071,7 +3077,7 @@ addEventListener('keydown',e=>{
   if(e.code==='F9' && state!=='title'){ e.preventDefault(); if(state==='play') saveGame(true); noSave=true; goMainMenu(); }   // 저장 후 시작 화면으로
 });
 addEventListener('keydown',e=>{ if(e.repeat) return;
-  if(twoP && state==='play' && ['KeyM','KeyB','KeyV'].includes(e.code) && !(e.ctrlKey||e.altKey)) return;   // ⌨️ 2인 키보드: 소리·음악·목소리 전환은 Ctrl+키 (게임하다 실수로 안 꺼지게)
+  if(['KeyM','KeyB','KeyV'].includes(e.code) && !(e.ctrlKey||e.altKey||e.metaKey) && (state==='play'||state==='lobby') && keyBoundNow(e.code)) return;   // ⌨️ FIX19: 그 키가 지금 배치의 동작 키면(혼자 V 경적 · 1P B 경적) 소리·음악·목소리 전환은 Ctrl+키만
   if(e.code==='KeyM'){ muted=!muted; applyVolume(); if(muted) spCancel(); showBanner(muted?'🔇 소리 끔':'🔊 소리 켬','#ddd',1.2); }
   if(e.code==='KeyB'){ musicOn=!musicOn; saveAudioPrefs(); showBanner(musicOn?'🎵 배경음악 켬':'🎵 배경음악 끔','#ddd',1.2); }
   if(e.code==='KeyV'){ voiceOn=!voiceOn; saveAudioPrefs(); if(!voiceOn) spCancel(); showBanner(voiceOn?'🗣️ 목소리 켬':'🗣️ 목소리 끔','#ddd',1.2); if(voiceOn) say('Mini City News is back on the air.',{pri:2}); }
@@ -4141,42 +4147,91 @@ function padOwner(idx){ if(!HUMANS.length) return null; if(twoP){ for(const h of
 function padLost(pad){ if(state==='title'||state==='lobby') return false; const h=padOwner(pad?pad.index:-1); if(!h) return false; PADLOST={h,idx:pad.index,cd:0,side:twoP?(h.side?1:0):-1}; if(!paused) setPause(true); try{ LAST_IN='kb1'; }catch(_){} return true; }
 function padReconnect(pad){ if(!PADLOST) return; const h=PADLOST.h; if(twoP){ const g=h===ACT?gp:h.gp; if(g){ g.dev=null; g.padIndex=pad.index; } } else { try{ p1PadIdx=pad.index; }catch(_){} } PADLOST=null; setPause(false); withH(h,()=>showBanner('🎮 다시 연결됨','#7fd4ff',2)); }
 function padLostKey(){ if(!PADLOST||PADLOST.cd>0) return false; PADLOST.cd=3; PADLOST.t0=performance.now(); return true; }
-function padLostTick(){ const P=PADLOST; if(!P||!(P.cd>0)) return; const left=3-(performance.now()-P.t0)/1000; if(left>0) return; const h=P.h; if(twoP){ const g=h===ACT?gp:h.gp; if(g){ g.dev=h.side?'kbB':'kbA'; } } PADLOST=null; setPause(false); withH(h,()=>showBanner('⌨️ 키보드로 계속합니다','#ddd',2)); }
-function padKeymap(h){ if(twoP&&h&&h.side) return [['↑↓←→','이동'],['/ · Enter','공격'],['[ ]','무기'],['.','타기·내리기'],['R Shift','달리기'],[';','역따봉'],["'",'경적']]; if(twoP) return [['W A S D','이동'],['Space','공격'],['Q','무기'],['E','타기·내리기'],['L Shift','달리기'],['T','역따봉'],['H','경적']]; return [['W A S D','이동'],['Space · 클릭','공격'],['Q · 휠','무기'],['E','타기·내리기'],['Shift','달리기'],['T','역따봉'],['H','경적']]; }
+function padLostDev(h){ if(!twoP||!h) return null; const o=HUMANS.find(q=>q!==h), og=o?(o===ACT?gp:o.gp):null; return (og&&og.dev)?(h.side?'kbB':'kbA'):'kbS'; }   /* ⌨️ FIX19: 상대가 컨트롤러면 키보드는 혼자 배치 · 상대도 키보드면 1P/2P 나눔 */
+function padLostTick(){ const P=PADLOST; if(!P||!(P.cd>0)) return; const left=3-(performance.now()-P.t0)/1000; if(left>0) return; const h=P.h; if(twoP){ const g=h===ACT?gp:h.gp; if(g){ g.dev=padLostDev(h); const o=HUMANS.find(q=>q!==h), og=o?(o===ACT?gp:o.gp):null; if(og&&og.dev==='kbS') og.dev=o.side?'kbB':'kbA'; } } PADLOST=null; setPause(false); withH(h,()=>showBanner('⌨️ 키보드로 계속합니다','#ddd',2)); }
+function padKeymap(h){ if(twoP){ const d=padLostDev(h)||'kbA'; return kbKeymap(KB_MAP[d].prof,false); } return kbKeymap(SOLO_LAY,true); }
 function drawPadLost(W,H){ const P=PADLOST; const x0=P.side<0?0:P.side*W/2, w=P.side<0?W:W/2; ctx.fillStyle='rgba(8,10,14,.72)'; ctx.fillRect(x0,0,w,H); const cx=x0+w/2; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillStyle='#ffcc80'; ctx.font='bold 26px "Malgun Gothic",sans-serif'; ctx.fillText((P.side>=0?(P.side?'2P ':'1P '):'')+'🎮 컨트롤러 연결 끊김',cx,H*0.24);
   const L=padKeymap(P.h); let y=H*0.34; for(const [k,v] of L){ ctx.font='bold 15px "Malgun Gothic",sans-serif'; const kw=Math.max(56,ctx.measureText(k).width+18); ctx.fillStyle='#eceff1'; ctx.fillRect(cx-kw-8,y-14,kw,28); ctx.strokeStyle='#90a4ae'; ctx.lineWidth=2; ctx.strokeRect(cx-kw-8,y-14,kw,28); ctx.fillStyle='#263238'; ctx.fillText(k,cx-kw/2-8,y+1); ctx.fillStyle='#fff'; ctx.textAlign='left'; ctx.fillText(v,cx+8,y+1); ctx.textAlign='center'; y+=36; }
   ctx.font='bold 17px "Malgun Gothic",sans-serif'; if(P.cd>0){ const left=Math.max(1,Math.ceil(3-(performance.now()-P.t0)/1000)); ctx.fillStyle='#fff176'; ctx.font='bold 48px sans-serif'; ctx.fillText(String(left),cx,y+40); } else { ctx.fillStyle='#b2ebf2'; ctx.fillText('⌨️ 아무 키 → 키보드로 계속 (3·2·1)',cx,y+24); ctx.fillText('🎮 다시 연결하면 자동으로 계속',cx,y+50); } }
 function stick(x,y){ const m=Math.hypot(x,y); if(m<0.2) return [0,0,0]; const k=Math.min(1,(m-0.2)/0.75)/m; return [x*k,y*k,Math.min(1,(m-0.2)/0.75)]; }
 
-// ================== ⌨️ 2인 플레이 키보드: 키보드를 가상 컨트롤러로 바꿔서 씀 ==================
-// kbA = 왼손 배치(WASD), kbB = 오른손 배치(방향키). 한 키보드를 둘이 나눠 쓰거나, 키보드 1명 + 컨트롤러 1명도 가능
-const KB_MAP={
-  kbA:{name:'⌨️ 키보드 (WASD)',up:'KeyW',down:'KeyS',left:'KeyA',right:'KeyD',atk:['Space'],enter:['KeyE'],horn:['KeyH'],thumbs:['KeyT'],weap:['KeyQ'],run:['ShiftLeft'],climb:['KeyR'],desc:['KeyF'],digits:true,
-       join:['Space','KeyE'],cancel:['KeyQ']},
-  kbB:{name:'⌨️ 키보드 (방향키)',up:'ArrowUp',down:'ArrowDown',left:'ArrowLeft',right:'ArrowRight',atk:['Slash','Enter','NumpadEnter','Numpad0'],enter:['Period','NumpadDecimal'],horn:['Quote'],thumbs:['Semicolon'],weap:['Comma'],run:['ShiftRight'],climb:['KeyL'],desc:['KeyK'],selUp:'BracketLeft',selDn:'BracketRight',
-       join:['Enter','Slash','NumpadEnter'],cancel:['Backspace']},
-};
-const KB_HELP={
-  pad:['🎮 L스틱 이동(끝까지=달리기) · A 공격/구매 · X 타기·내리기','LB/RB 무기 · Y 경적/사이렌 · B 역따봉(차: 핸드브레이크) · 범인 옆 X 수갑','RT/LT 가속·브레이크(비행: 상승·하강) · 십자키 ↑↓ 상점 선택'],
-  kbA:['⌨️ WASD 이동 · Space 공격/구매(차: 핸드브레이크) · E 타기','Q 무기 바꾸기(한 방향) · 1~6 상점 선택 · H 경적/사이렌(군용 헬기: EMP) · T 역따봉','왼쪽 Shift 달리기 · 비행 R/F 상승·하강 · 탱크 R/F 포신','공용: Esc 일시정지 · Tab 지도 · F1 도움말 · Ctrl+M/B/V 소리'],
-  kbB:['⌨️ 방향키 이동 · / 또는 Enter 공격/구매(차: 핸드브레이크) · . 타기',', 무기 바꾸기(한 방향) · [ ] 상점 선택 · \' 경적(EMP) · ; 역따봉','오른쪽 Shift 달리기 · 비행 L/K 상승·하강 · 탱크 L/K 포신','손 배치: 오른손 방향키 · 왼손 K L ; \' , . /'],
-};
+// ================== ⌨️ FIX19 (74): 키 배치 — 텐키리스 키보드 기준 (숫자패드·Home/End 같은 내비 키 없이 전부) ==================
+// 혼자: 방향키 이동 + Z(공격·구매) X(타기) C(무기) V(경적) A/S(상승·하강·포신) D(역따봉) · Shift 달리기 · 숫자 1~6 상점
+//   설정에서 'WASD 배치'로 바꿀 수 있음: WASD + J(공격) K(타기) L(무기) · 예전 키 Space/E/Q/H/T/R/F도 그대로
+// 2인 한 키보드: 1P WASD + G H Y B R F T · 왼쪽 Shift · 1~6  /  2P 방향키 + K L J I O . ; · 오른쪽 Shift · 7 8 9 0 - =
+// 키보드 1명 + 컨트롤러 1명: 키보드 쪽은 혼자 배치(kbS) · 바꾼 키는 localStorage(miniGTA2D_bind)에 저장
+const BIND_ACTS=['up','down','left','right','atk','enter','weap','run','horn','climb','desc','thumbs'];
+const BIND_DEF={
+  solo:{up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],atk:['KeyZ','Space'],enter:['KeyX'],weap:['KeyC'],run:['ShiftLeft','ShiftRight'],horn:['KeyV'],climb:['KeyA'],desc:['KeyS'],thumbs:['KeyD']},
+  soloW:{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],atk:['KeyJ','Space'],enter:['KeyK','KeyE'],weap:['KeyL','KeyQ'],run:['ShiftLeft','ShiftRight'],horn:['KeyH'],climb:['KeyR'],desc:['KeyF'],thumbs:['KeyT']},
+  p1:{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],atk:['KeyG'],enter:['KeyH'],weap:['KeyY'],run:['ShiftLeft'],horn:['KeyB'],climb:['KeyR'],desc:['KeyF'],thumbs:['KeyT']},
+  p2:{up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],atk:['KeyK','Slash','Enter'],enter:['KeyL'],weap:['KeyJ'],run:['ShiftRight'],horn:['KeyI'],climb:['KeyO'],desc:['Period'],thumbs:['Semicolon']} };
+const D19=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9'];
+const BIND_SHOP={solo:D19, soloW:D19, p1:D19.slice(0,6), p2:['Digit7','Digit8','Digit9','Digit0','Minus','Equal']};
+const BIND_PROFS=['solo','soloW','p1','p2'], BIND_RESERVED=/^(Escape|Tab|F\d+|Control(Left|Right)|Alt(Left|Right)|Meta(Left|Right)|OS(Left|Right)|ContextMenu|CapsLock|KeyP)$/;
+const BIND_NAMES={up:'위로',down:'아래로',left:'왼쪽으로',right:'오른쪽으로',atk:'공격 · 구매 (지팡이: 길게)',enter:'타기·내리기 · 말 걸기',weap:'무기 바꾸기',run:'달리기',horn:'경적 · 사이렌 · EMP',climb:'상승 · 포신 ↻',desc:'하강 · 포신 ↺',thumbs:'역따봉 👎'};
+const BIND_PNAME={solo:'혼자 · 방향키 배치',soloW:'혼자 · WASD 배치',p1:'2인 · 1P (왼쪽)',p2:'2인 · 2P (오른쪽)'};
+let BIND={}, SOLO_LAY='solo';
+function bindLoad(){ BIND={}; for(const p of BIND_PROFS){ BIND[p]={}; for(const a of BIND_ACTS) BIND[p][a]=BIND_DEF[p][a].slice(); } SOLO_LAY='solo';
+  try{ const d=JSON.parse(localStorage.getItem('miniGTA2D_bind')||'null'); if(d&&typeof d==='object'){ if(d.lay==='soloW') SOLO_LAY='soloW';
+    for(const p of BIND_PROFS) if(d[p]&&typeof d[p]==='object') for(const a of BIND_ACTS){ const v=d[p][a]; if(Array.isArray(v)&&v.length&&v.length<=3&&v.every(c=>typeof c==='string'&&/^[A-Za-z0-9]{1,24}$/.test(c)&&!BIND_RESERVED.test(c))) BIND[p][a]=v.slice(); } } }catch(e){}
+  kbRebuild(); }
+function bindSave(){ try{ const o={v:1,lay:SOLO_LAY}; for(const p of BIND_PROFS) o[p]=BIND[p]; localStorage.setItem('miniGTA2D_bind',JSON.stringify(o)); }catch(e){} }
+function bindReset(p){ for(const a of BIND_ACTS) BIND[p][a]=BIND_DEF[p][a].slice(); kbRebuild(); bindSave(); }
+function bindSetLay(l){ SOLO_LAY=l==='soloW'?'soloW':'solo'; kbRebuild(); bindSave(); }
+/* 키 하나를 동작에 넣기: 첫 칸(대표 키)을 바꾸고, 같은 키가 그 동작의 보조 칸에 있으면 뺌 · 예약 키(Esc·Tab·F키·Ctrl·Alt·P)는 거절 */
+function bindSet(p,a,code){ if(!BIND[p]||BIND_ACTS.indexOf(a)<0||!code||BIND_RESERVED.test(code)) return false; const L=BIND[p][a].filter((c,i)=>i>0&&c!==code); BIND[p][a]=[code].concat(L); kbRebuild(); bindSave(); return true; }
+/* 겹침 검사: 같은 배치 안의 다른 동작 · 상점 숫자 · (2인이면) 상대 배치 → {동작: [겹치는 곳 이름…]} */
+function bindConflicts(p){ const out={}, B=BIND[p], add=(a,s)=>{ (out[a]||(out[a]=[])).push(s); };
+  const other=p==='p1'?'p2':p==='p2'?'p1':null;
+  for(const a of BIND_ACTS) for(const c of B[a]){
+    for(const b of BIND_ACTS) if(b!==a&&B[b].indexOf(c)>=0) add(a,keyName(c)+' = '+BIND_NAMES[b]);
+    if(BIND_SHOP[p].indexOf(c)>=0) add(a,keyName(c)+' = 상점 번호 '+(BIND_SHOP[p].indexOf(c)+1));
+    if(other){ for(const b of BIND_ACTS) if(BIND[other][b].indexOf(c)>=0) add(a,keyName(c)+' = '+(other==='p1'?'1P ':'2P ')+BIND_NAMES[b]); if(BIND_SHOP[other].indexOf(c)>=0) add(a,keyName(c)+' = '+(other==='p1'?'1P ':'2P ')+'상점 번호'); } }
+  return out; }
+/* 혼자 할 때(키보드·마우스): 지금 배치에서 그 동작 키가 눌려 있나 · 그 키가 그 동작인가 · 상점 몇 번인가 */
+function actDown(a){ if(twoP) return false; const L=BIND[SOLO_LAY][a]; for(let i=0;i<L.length;i++) if(keys[L[i]]) return true; return false; }
+function actIs(a,code){ return BIND[SOLO_LAY][a].indexOf(code)>=0; }
+function soloShopN(code){ const i=BIND_SHOP[SOLO_LAY].indexOf(code); return i>=0?i+1:0; }
+function keyBoundNow(code){ const ps=twoP?['p1','p2']:[SOLO_LAY]; for(const p of ps){ for(const a of BIND_ACTS) if(BIND[p][a].indexOf(code)>=0) return true; } return false; }
+const KEY_NM={Space:'Space',Enter:'Enter',ShiftLeft:'왼쪽 Shift',ShiftRight:'오른쪽 Shift',ArrowUp:'↑',ArrowDown:'↓',ArrowLeft:'←',ArrowRight:'→',Slash:'/',Period:'.',Comma:',',Semicolon:';',Quote:"'",BracketLeft:'[',BracketRight:']',Minus:'-',Equal:'=',Backquote:'`',Backslash:'\\',Backspace:'Backspace',Delete:'Del',Insert:'Ins',Home:'Home',End:'End',PageUp:'PgUp',PageDown:'PgDn',IntlBackslash:'\\'};
+function keyName(c){ if(!c) return '-'; if(KEY_NM[c]) return KEY_NM[c]; let m=/^Key([A-Z])$/.exec(c); if(m) return m[1]; m=/^Digit(\d)$/.exec(c); if(m) return m[1]; m=/^Numpad(.+)$/.exec(c); if(m) return 'Num '+m[1]; return c; }
+function keysName(L,n){ const a=L.slice(0,n||2); if(a.length===2&&a.indexOf('ShiftLeft')>=0&&a.indexOf('ShiftRight')>=0) return 'Shift'; return a.map(keyName).join('/'); }
+function moveName(B){ const s=B.up[0]+B.left[0]+B.down[0]+B.right[0]; if(s==='ArrowUpArrowLeftArrowDownArrowRight') return '방향키'; if(s==='KeyWKeyAKeySKeyD') return 'WASD'; return [B.up[0],B.left[0],B.down[0],B.right[0]].map(keyName).join(''); }
+function shopName(p){ const L=BIND_SHOP[p]; return p==='p2'?L.map(keyName).join(' '):'1~'+(p==='p1'?6:9); }
+function bindLabels(p){ const B=BIND[p]; return {move:moveName(B),atk:keysName(B.atk),enter:keysName(B.enter),weap:keysName(B.weap,1),run:keysName(B.run),horn:keysName(B.horn,1),climb:keysName(B.climb,1),desc:keysName(B.desc,1),thumbs:keysName(B.thumbs,1),shop:shopName(p)}; }
+/* 🌐 안내 틀: 한국어 틀을 번역한 뒤 {키} 자리에 키 이름을 넣음 (키 이름에 한국어가 있으면 그것도 번역) */
+function kt(tpl,map){ return tr(tpl).replace(/\{(\w+)\}/g,(m,k)=>map[k]!=null?tr(String(map[k])):m); }
+const KB_MAP={kbA:{},kbB:{},kbS:{}};
+const KB_HELP={pad:['🎮 L스틱 이동(끝까지=달리기) · A 공격/구매 · X 타기·내리기','LB/RB 무기 · Y 경적/사이렌 · B 역따봉(차: 핸드브레이크) · 범인 옆 X 수갑','RT/LT 가속·브레이크(비행: 상승·하강) · 십자키 ↑↓ 상점 선택'],kbA:[],kbB:[],kbS:[]};
+var TUT_READY=false;
+var REB=null, TOUCH={on:false,op:0.4,sz:1,fingers:new Map(),stick:null,btn:{},btns:[],rot:false,autoP:false,first:false,synth:false,tutBtn:null,lastStart:0,stickR:56};   /* 📱 FIX19 (75) 터치 상태 (자세한 건 아래 터치 모듈) */
+function kbRebuild(){ const mk=(p,o)=>{ const B=BIND[p]; return Object.assign(KB_MAP[o.dev],{prof:p,up:B.up[0],down:B.down[0],left:B.left[0],right:B.right[0],ups:B.up,downs:B.down,lefts:B.left,rights:B.right,atk:B.atk,enter:B.enter,horn:B.horn,thumbs:B.thumbs,weap:B.weap,run:B.run,climb:B.climb,desc:B.desc,shop:BIND_SHOP[p]},o); };
+  mk('p1',{dev:'kbA',name:'⌨️ 키보드 (WASD)',join:BIND.p1.atk.concat(['Space']),cancel:['KeyQ']});
+  mk('p2',{dev:'kbB',name:'⌨️ 키보드 (방향키)',join:BIND.p2.atk.slice(),cancel:['Backspace']});
+  mk(SOLO_LAY,{dev:'kbS',name:'⌨️ 키보드 (혼자 배치)',join:BIND[SOLO_LAY].atk.slice(),cancel:['Backspace']});
+  for(const [dev,p] of [['kbA','p1'],['kbB','p2'],['kbS',SOLO_LAY]]){ const L=bindLabels(p);
+    KB_HELP[dev]=[kt('⌨️ {move} 이동 · {atk} 공격/구매(차: 핸드브레이크) · {enter} 타기',L),kt('{weap} 무기 바꾸기({run}+{weap} 반대로) · {shop} 상점 · {horn} 경적/사이렌(군용 헬기: EMP) · {thumbs} 역따봉',L),kt('{run} 달리기 · 비행 {climb}/{desc} 상승·하강 · 탱크 {climb}/{desc} 포신',L),'공용: Esc 일시정지 · Tab 지도 · F1 도움말 · Ctrl+M/B/V 소리']; }
+  if(TUT_READY) tutKeysBuild(); }
+bindLoad();
+/* 🎮 FIX7 (9) 연결 끊김 화면 · 로비 등에서 쓰는 키 목록 (지금 배치 그대로) */
+function kbKeymap(p,mouse){ const L=bindLabels(p); return [[L.move,'이동'],[L.atk+(mouse?' · 클릭':''),'공격'],[L.weap+(mouse?' · 휠':''),'무기'],[L.enter,'타기·내리기'],[L.run,'달리기'],[L.thumbs,'역따봉'],[L.horn,'경적']]; }
 let showKeys=true; try{ const v=localStorage.getItem('miniGTA2D_keys'); if(v!==null) showKeys=v==='1'; }catch(e){}   // 조작 안내 보이기/숨기기는 저장됨
 let showKeysSaved=showKeys; function keysPersist(){ if(showKeys!==showKeysSaved){ showKeysSaved=showKeys; try{ localStorage.setItem('miniGTA2D_keys',showKeys?'1':'0'); }catch(e){} } }
 addEventListener('keydown',e=>{ if(!e.repeat && e.code==='F1'){ e.preventDefault(); showKeys=!showKeys; } });
 function kbPad(dev){
   const M=KB_MAP[dev], k=c=>!!keys[c], any=a=>a.some(k);
   const b=Array.from({length:17},()=>({pressed:false,value:0})), set=(i,v)=>{ b[i].pressed=!!v; b[i].value=v?1:0; };
-  const c=player.car, air=!!(c&&c.air), plainCar=!!(c&&!c.air&&!c.tank);
+  const c=player.car, air=!!(c&&c.air), plainCar=!!(c&&!c.air&&!c.tank), run=any(M.run), P=state==='play'&&typeof uiPanel==='function'?uiPanel():null, menu=!!(P&&P.n>1&&!c);
   set(0, any(M.atk) && !plainCar);              // A: 공격 · 구매
   set(1, (plainCar && any(M.atk)) || (!c && any(M.thumbs)));   // B: 핸드브레이크 / 역따봉
-  set(2, any(M.enter)); set(3, any(M.horn)); set(5, any(M.weap)); set(10, any(M.run));
+  set(2, any(M.enter)); set(3, any(M.horn)); set(10, run);
+  if(menu) set(13, any(M.weap)); else { set(5, any(M.weap) && !run); set(4, any(M.weap) && run); }   /* ⌨️ FIX19: 무기 키 · 달리기+무기 키 = 반대로 · 가게 앞에선 무기 키로 메뉴 고르기 */
   set(6, air && any(M.desc)); set(7, air && any(M.climb));
-  if(M.selUp){ set(12,k(M.selUp)); set(13,k(M.selDn)); }
-  let x=(k(M.right)?1:0)-(k(M.left)?1:0), y=(k(M.down)?1:0)-(k(M.up)?1:0);
-  const l=Math.hypot(x,y); if(l>0){ const mag=(c||any(M.run))?1:0.8; x=x/l*mag; y=y/l*mag; }   // 걷기 기본, Shift면 달리기
-  if(M.digits){ gp.kprev=gp.kprev||{}; for(let n=1;n<=9;n++){ const code='Digit'+n, on=k(code); if(on && !gp.kprev[code] && state==='play') digitAction(n); gp.kprev[code]=on; } }
+  let x=(any(M.rights)?1:0)-(any(M.lefts)?1:0), y=(any(M.downs)?1:0)-(any(M.ups)?1:0);
+  const l=Math.hypot(x,y); if(l>0){ const mag=(c||run)?1:0.8; x=x/l*mag; y=y/l*mag; }   // 걷기 기본, Shift면 달리기
+  if(M.shop){ gp.kprev=gp.kprev||{}; for(let n=0;n<M.shop.length;n++){ const code=M.shop[n], on=k(code); if(on && !gp.kprev[code] && state==='play') digitAction(n+1); gp.kprev[code]=on; } }
   return {index:-1,connected:true,id:dev,buttons:b,axes:[x,y,0,0]};
 }
 function pollGamepad(){
@@ -4184,6 +4239,7 @@ function pollGamepad(){
   if(twoP && gp.dev) pad=kbPad(gp.dev);
   else if(twoP){ for(const p of pads) if(p&&p.connected&&p.index===gp.padIndex){ pad=p; break; } }
   else for(const p of pads) if(p&&p.connected){ pad=p; break; }
+  if(!pad && !twoP && TOUCH.on) pad=touchPad();   /* 📱 FIX19 (75): 화면 게임패드 = 가상 컨트롤러 */
   if(!pad){ gp.on=false; gp.lm=gp.rm=0; gp.A=gp.B=false; gp.LT=gp.RT=0; return; }
   gp.on=true;
   if(!twoP && pad.index>=0 && (pad.buttons.some(b=>b&&b.pressed) || Math.hypot(pad.axes[0]||0,pad.axes[1]||0)>0.3)){ p1PadAt=performance.now(); p1PadIdx=pad.index; }
@@ -4636,7 +4692,7 @@ function playerTank(dt){
   if(c.turretA===undefined) c.turretA=c.a;
   let rot=0; const M=twoP&&gp.dev?KB_MAP[gp.dev]:null;
   if(M){ if(M.climb.some(k=>keys[k])) rot+=1; if(M.desc.some(k=>keys[k])) rot-=1; }   // 2인 키보드: WASD쪽 R/F · 방향키쪽 L/K
-  else if(!twoP && keys.KeyR) rot=(keys.ShiftLeft||keys.ShiftRight)?-1:1;            // 1인: R 시계 방향 · Shift+R 반대 방향
+  else if(!twoP){ rot=(actDown('climb')?1:0)-(actDown('desc')?1:0); if(!rot&&TOUCH.on) rot=(TOUCH.btn.up?1:0)-(TOUCH.btn.down?1:0); }   // ⌨️ FIX19: 1인 상승 키 시계 · 하강 키 반대 (기본 A/S · WASD 배치 R/F) · 📱 ▲▼
   if(rot){ c.turretA=angN(c.turretA+rot*2.2*dt); }
   else { let aim=null;
     if(gp.on && gp.rm>0.3) aim=Math.atan2(gp.ry,gp.rx);                               // 오른쪽 스틱: 그 방향으로 돌리고 손을 떼도 유지
@@ -4720,7 +4776,7 @@ const MARKET_ITEMS=[
   {name:'용병 고용', icon:'🪖', price:2000,  desc:'따라다니며 같이 싸움 (최대 3명)'},
   {name:'로켓포',   icon:'🚀', price:12000, desc:'로켓 8발 · 폭발 피해'},
   {name:'탱크',     icon:'🛡️', price:40000, desc:'나만의 탱크 (포탄 발사)'},
-  {name:'대전차 지뢰', icon:'💣', price:1500, desc:'3개 · 차·탱크가 밟으면 폭발 (사람은 안 터짐) · 6번 키'},
+  {name:'대전차 지뢰', icon:'💣', price:1500, desc:'3개 · 차·탱크가 밟으면 폭발 (사람은 안 터짐)'},
   {name:'힐러 용병', icon:'🩺', price:2500,  desc:'총 대신 나와 동료를 치료 (용병 최대 3명에 포함)'},
 ];
 /* 🔵 FIX12 (56): 시장 가격 하나로 — 기본가(−20%) × 파란별 할인(1개당 10% · 최대 50%) × (로켓포·탱크만) 수배별 1개당 +10% */
@@ -4767,12 +4823,12 @@ function buyMarket(i){
     player.money-=price; sfx('buy'); hireMerc(i===7); showBanner(i===7?'🩺 힐러 용병 고용!':'🪖 용병 고용!','#7fff7f',2.5);
   } else if(i===4){
     player.money-=price; sfx('buy');
-    if(!player.owned[4]){ player.owned[4]=true; player.ammo[4]+=WEAPONS[4].start; player.weapon=4; showBanner('🚀 로켓포 구입! ('+(inDev()==='pad'?'LB/RB':'5번 키')+' · '+KL('atk')+' 발사)','#7fff7f',2.5); }
+    if(!player.owned[4]){ player.owned[4]=true; player.ammo[4]+=WEAPONS[4].start; player.weapon=4; showBanner('🚀 로켓포 구입! ('+KL('weap')+' · '+KL('atk')+' 발사)','#7fff7f',2.5); }
     else { player.ammo[4]+=WEAPONS[4].ammoPack; showBanner('🚀 로켓 +'+WEAPONS[4].ammoPack+'발','#7fff7f',1.5); }
   } else if(i===6){
     player.money-=price; sfx('buy'); const first=!player.owned[5]; player.owned[5]=true; player.ammo[5]=(player.ammo[5]||0)+WEAPONS[5].ammoPack;
     if(first) player.weapon=5;
-    showBanner('💣 지뢰 +'+WEAPONS[5].ammoPack+(inDev()==='pad'?'개 (LB/RB로 들기)':'개 (6번 키)'),'#7fff7f',3);
+    showBanner('💣 지뢰 +'+WEAPONS[5].ammoPack+'개 ('+KL('weap')+'로 들기)','#7fff7f',3);
   }
 }
 function fireRocketP(x,y,a,src){
@@ -5465,7 +5521,7 @@ function startGame(slot,isNew){
 }
 // 🎮 슬롯: 고르고 A/Enter → 작은 메뉴 (이어하기 · 새 게임 · 삭제 · 취소) · 덮어쓰기·삭제는 한 번 더 확인
 let slotMenu=null, slotMenuBtns=[]; const slotCardGeo={};
-function slotMenuItems(){ const has=!!slotInfo[slotMenu.slot]; if(slotMenu.ask) return [['👤 혼자 하기','solo'],['👥 둘이 하기 (2인 플레이)','duo'],['✖ 뒤로','back']]; if(slotMenu.confirm) return [[slotMenu.confirm==='del'?'✔ 예, 지울게요':'✔ 예, 새로 시작할게요','yes'],['✖ 아니요','no']];
+function slotMenuItems(){ const has=!!slotInfo[slotMenu.slot]; if(slotMenu.ask) return TOUCH.on?[['👤 혼자 하기','solo'],['✖ 뒤로','back']]:[['👤 혼자 하기','solo'],['👥 둘이 하기 (2인 플레이)','duo'],['✖ 뒤로','back']];   /* 📱 FIX19: 모바일은 2인 숨김 */ if(slotMenu.confirm) return [[slotMenu.confirm==='del'?'✔ 예, 지울게요':'✔ 예, 새로 시작할게요','yes'],['✖ 아니요','no']];
   return has?[['▶ 이어하기','load'],['🆕 새 게임 (덮어쓰기)','new'],['🗑️ 삭제','del'],['✖ 취소','cancel']]:[['🆕 새 게임 시작','load'],['✖ 취소','cancel']]; }
 function openSlotMenu(slot,confirm,ask){ titleSel=slot; titleFocus=0; titleConfirm=null; slotMenu={slot,sel:confirm?1:0,confirm:confirm||null,ask:ask||null}; sfx('tick'); }
 function slotMenuMove(d){ const n=slotMenuItems().length; slotMenu.sel=(slotMenu.sel+d+n)%n; sfx('tick'); }
@@ -5481,7 +5537,7 @@ function drawSlotMenu(){ const G=slotCardGeo[slotMenu.slot]; if(!G) return; cons
   let yy=y+8; if(slotMenu.ask){ ctx.fillStyle='#ffd23a'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillText('몇 명이서 할까요?',x+w/2,yy+20); yy+=34; } else if(slotMenu.confirm){ ctx.fillStyle='#ff8a80'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillText(slotMenu.confirm==='del'?'슬롯 '+slotMenu.slot+'을 정말 지울까요?':'슬롯 '+slotMenu.slot+'을 덮어쓸까요?',x+w/2,yy+20); yy+=34; }
   items.forEach(([t,k],i)=>{ const sel=i===slotMenu.sel, by=yy+i*ih; ctx.fillStyle=sel?'rgba(255,210,58,.22)':'rgba(255,255,255,.05)'; ctx.fillRect(x+8,by,w-16,ih-6); if(sel){ ctx.strokeStyle='#ffd23a'; ctx.lineWidth=2; ctx.strokeRect(x+8,by,w-16,ih-6); }
     ctx.fillStyle=(k==='del'||k==='yes'&&slotMenu.confirm==='del')?'#ff9a8a':'#fff'; ctx.font='bold 15px "Malgun Gothic",sans-serif'; ctx.textAlign='left'; ctx.fillText((sel?'▶ ':'   ')+t,x+18,by+23); slotMenuBtns.push({x:x+8,y:by,w:w-16,h:ih-6,i}); });
-  ctx.fillStyle='#999'; ctx.font='11px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillText(inDev()==='pad'?'십자키 ↑↓ · A 선택 · B 뒤로':'↑↓ · Enter 선택 · Esc 뒤로 · 🖱️ 클릭',x+w/2,y+h+14); ctx.textAlign='left'; }
+  ctx.fillStyle='#999'; ctx.font='11px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillText(TOUCH.on?'탭해서 고르기':inDev()==='pad'?'십자키 ↑↓ · A 선택 · B 뒤로':'↑↓ · Enter 선택 · Esc 뒤로 · 🖱️ 클릭',x+w/2,y+h+14); ctx.textAlign='left'; }
 function titleAction(slot,act){
   titleSel=slot;
   const has=!!slotInfo[slot];
@@ -5498,6 +5554,7 @@ function titleAction(slot,act){
 function titleClick(x,y){
   if(titleStage!=='menu'){ enterMenu(); return; }
   x/=MENU_S; y/=MENU_S;
+  if(REB){ rebClick(x,y); return; }
   if(settingsOpen){ settingsClick(x,y); return; }
   if(slotMenu){ for(const b of slotMenuBtns) if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ slotMenu.sel=b.i; slotMenuOK(); return; } slotMenu=null; return; }
   for(const b of titleButtons){ if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ if(b.act==='settings'){ openSettings(); return; } if(b.act==='open'){ openSlotMenu(b.slot); } else if(b.act==='select'){ titleSel=b.slot; titleFocus=0; } else { titleFocus=0; titleAction(b.slot,b.act); } return; } }
@@ -5569,6 +5626,7 @@ function start2P(ps){
 }
 // 👥 2P 설정 (로비에서 시작할 때 · 게임 도중 난입할 때 둘 다)
 function setup2P(devL,devR,slot,dropIn){
+  if(devL.startsWith('kb')!==devR.startsWith('kb')){ if(devL.startsWith('kb')) devL='kbS'; else devR='kbS'; }   /* ⌨️ FIX19 (74): 키보드 1명 + 컨트롤러 1명 → 키보드 쪽은 혼자 배치 그대로 */
   const H0=ACT; H0.side=0; H0.idx=0; if(devL.startsWith('kb')){ gp.dev=devL; gp.padIndex=-1; } else { gp.dev=null; gp.padIndex=+devL; }
   const p2=newPlayerObj(); p2.x=HOSP.x-30; p2.y=HOSP.y+20; p2.money=300;
   if(dropIn){ const q=pPos(); p2.x=q.x; p2.y=q.y; let done=false; for(const r of [40,56,80,110]){ for(let k=0;k<8&&!done;k++){ const an=Math.PI/2+k*Math.PI/4, x=q.x+Math.cos(an)*r, y=q.y+Math.sin(an)*r; if(!solid(x,y)&&!solid(x+10,y)&&!solid(x-10,y)&&!solid(x,y+10)&&!solid(x,y-10)){ p2.x=x; p2.y=y; done=true; } } if(done) break; } }   // 난입: 1P 바로 옆에 나타남
@@ -5594,14 +5652,15 @@ function setup2P(devL,devR,slot,dropIn){
   sayEs(ES_2P);
   if(dropIn){ puff(p2.x,p2.y,14,'#ffd84a',160,0.5,5); sfx('coin'); }
   if(dropIn){   // 사람마다 자기 조작을 따로 알려줌
-    withH(H0,()=>showBanner(devL.startsWith('kb')?'👥 '+PNAME[1]+' 난입! 1P 조작이 바뀌어요 → ⌨️ WASD 이동 · Space 공격 · E 타기 · Q 무기 바꾸기 (마우스·방향키는 2P 몫)':'👥 '+PNAME[1]+' 난입! 1P는 그대로 🎮 컨트롤러 · 그만하려면 일시정지 → 2P 나가기','#ffd84a',7));
-    withH(H1,()=>showBanner('👋 '+PNAME[1]+' 등장! '+(devR.startsWith('kb')?'⌨️ 방향키 이동 · / 또는 Enter 공격 · . 타기 · , 무기':'🎮 컨트롤러 조작')+' · 그만하려면 일시정지 → 2P 나가기 (F2)','#ffd84a',7)); }
+    withH(H0,()=>showBanner(devL==='kbA'?'👥 '+PNAME[1]+kt(' 난입! 1P 조작이 바뀌어요 → ⌨️ {move} 이동 · {atk} 공격 · {enter} 타기 · {weap} 무기 바꾸기 (마우스·방향키는 2P 몫)',bindLabels('p1')):devL==='kbS'?'👥 '+PNAME[1]+' 난입! 1P는 그대로 ⌨️ 키보드 (혼자 배치) · 그만하려면 일시정지 → 2P 나가기':'👥 '+PNAME[1]+' 난입! 1P는 그대로 🎮 컨트롤러 · 그만하려면 일시정지 → 2P 나가기','#ffd84a',7));
+    withH(H1,()=>showBanner('👋 '+PNAME[1]+' 등장! '+(devR.startsWith('kb')?kt('⌨️ {move} 이동 · {atk} 공격 · {enter} 타기 · {weap} 무기',bindLabels(KB_MAP[devR].prof)):'🎮 컨트롤러 조작')+' · 그만하려면 일시정지 → 2P 나가기 (F2)','#ffd84a',7)); }
   else showBanner('👥 2인 플레이! '+PNAME[0]+' vs '+PNAME[1],'#ffd84a',5);
   say('Two player mode is live. Police are watching both of you.',{pri:2});
 }
 const devName=d=>d.startsWith('kb')?KB_MAP[d].name:'🎮 컨트롤러 '+(+d+1);
+function joinName(dev){ const J=KB_MAP[dev].join; return J.length>1?keyName(J[0])+' · '+keyName(J[J.length-1]):keyName(J[0]); }
 let p1PadAt=-1e9, p1PadIdx=-1;   // 1인 플레이에서 1P가 마지막으로 컨트롤러를 쓴 때 (난입한 사람이 1P 컨트롤러를 뺏지 않게)
-function canDropIn(){ return state==='play' && !twoP && !paused && !lobby && typeof player!=='undefined' && player && player.hp>0 && !(ACT&&ACT.state==='dead'); }
+function canDropIn(){ return state==='play' && !twoP && !TOUCH.on && !paused && !lobby && typeof player!=='undefined' && player && player.hp>0 && !(ACT&&ACT.state==='dead'); }
 function dropIn2P(devR){ if(!canDropIn()) return false;
   const padRecent=p1PadIdx>=0 && String(p1PadIdx)!==String(devR);   // 1P가 한 번이라도 쓴 컨트롤러는 계속 1P 것
   let devL=padRecent?String(p1PadIdx):(devR==='kbA'?'kbB':'kbA');   // 1P: 최근에 컨트롤러를 썼으면 그 컨트롤러, 아니면 키보드
@@ -5632,7 +5691,7 @@ function drawLobby(){
   ctx.font='bold 17px "Malgun Gothic",sans-serif'; ctx.fillStyle='#9fe39f';
   ctx.fillText('🎮 연결된 컨트롤러 '+pads.length+'개  +  ⌨️ 키보드 2자리 (WASD 쪽 · 방향키 쪽)',VW/2,128);
   ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillStyle='#ccc';
-  ctx.fillText('🎮 A 참가·준비 · ←→ 화면 고르기 · B 취소     ⌨️ WASD쪽: Space 참가·준비 · A/D 고르기 · Q 취소     ⌨️ 방향키쪽: Enter 참가·준비 · ←→ 고르기 · Backspace 취소',VW/2,152,VW-20);
+  ctx.fillText(kt('🎮 A 참가·준비 · ←→ 화면 고르기 · B 취소     ⌨️ WASD쪽: {a} 참가·준비 · {al}/{ar} 고르기 · Q 취소     ⌨️ 방향키쪽: {b} 참가·준비 · ←→ 고르기 · Backspace 취소',{a:joinName('kbA'),b:joinName('kbB'),al:keyName(KB_MAP.kbA.left),ar:keyName(KB_MAP.kbA.right)}),VW/2,152,VW-20);
   ctx.fillStyle='#999'; ctx.fillText('컨트롤러+컨트롤러, 컨트롤러+키보드, 키보드 하나를 둘이 나눠 쓰기 모두 돼요 · 🤠 카를로스(왼쪽 화면)가 슬롯 '+lobby.slot+'의 저장을 이어서 해요',VW/2,172,VW-20);
   const w=Math.min(420,VW/2-40), h=300, y=192;
   for(const side of [0,1]){
@@ -5644,10 +5703,10 @@ function drawLobby(){
     ctx.font='16px "Malgun Gothic",sans-serif'; ctx.fillStyle='#ddd';
     if(who){ const isKb=who[0].startsWith('kb'), pad=isKb?null:pads.find(p=>p.index===+who[0]);
       ctx.fillText(isKb?KB_MAP[who[0]].name:'🎮 컨트롤러 #'+(+who[0]+1),x+w/2,y+100); ctx.font='12px sans-serif'; ctx.fillStyle='#999'; ctx.fillText(pad?(pad.id||'').slice(0,40):'',x+w/2,y+122);
-      ctx.font='11px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; (KB_HELP[isKb?who[0]:'pad']).forEach((ln,j)=>ctx.fillText(ln,x+w/2,y+236+j*16,w-16));
-      ctx.font='bold 22px "Malgun Gothic",sans-serif'; ctx.fillStyle=who[1].ready?'#7fff7f':'#ffd23a'; ctx.fillText(who[1].ready?'✔ 준비 완료':(isKb?(who[0]==='kbA'?'Space':'Enter')+' 눌러 준비':'A를 눌러 준비'),x+w/2,y+180);
+      ctx.font='11px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; (KB_HELP[isKb?(Object.keys(lobby.players).some(k=>!k.startsWith('kb'))?'kbS':who[0]):'pad']).forEach((ln,j)=>ctx.fillText(ln,x+w/2,y+236+j*16,w-16));
+      ctx.font='bold 22px "Malgun Gothic",sans-serif'; ctx.fillStyle=who[1].ready?'#7fff7f':'#ffd23a'; ctx.fillText(who[1].ready?'✔ 준비 완료':(isKb?joinName(who[0])+' 눌러 준비':'A를 눌러 준비'),x+w/2,y+180);
       ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillStyle='#aaa'; ctx.fillText(side?((slotInfo[lobby.slot]&&slotInfo[lobby.slot].p2)?'저장된 2P 이어하기 ($'+(slotInfo[lobby.slot].p2.money||0).toLocaleString()+')':(slotInfo[lobby.slot]?'1P 능력치·자원 복사해서 시작 ($'+(slotInfo[lobby.slot].money||0).toLocaleString()+')':'새 캐릭터 ($300)')):'슬롯 '+lobby.slot+(slotInfo[lobby.slot]?' 이어하기':' 새 게임'),x+w/2,y+215); }
-    else { ctx.fillStyle='#777'; ctx.fillText('비어 있음',x+w/2,y+110); ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillText('컨트롤러 A · 키보드 Space(WASD쪽) / Enter(방향키쪽)',x+w/2,y+136,w-16); }
+    else { ctx.fillStyle='#777'; ctx.fillText('비어 있음',x+w/2,y+110); ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillText(kt('컨트롤러 A · 키보드 {a}(WASD쪽) / {b}(방향키쪽)',{a:joinName('kbA'),b:joinName('kbB')}),x+w/2,y+136,w-16); }
   }
   if(lobby.go>0){ ctx.font='bold 28px "Malgun Gothic",sans-serif'; ctx.fillStyle='#7fff7f'; ctx.fillText('곧 시작합니다...',VW/2,y+h+60); }
   ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillStyle='#888'; ctx.fillText('Esc : 시작 화면으로 · 수배는 각자 따로 · 서로 차로 치면 다쳐요',VW/2,VH-30);
@@ -5874,7 +5933,7 @@ function drawTitle(){
   if(titleConfirm){ titleConfirm.t-=1/60; if(titleConfirm.t<=0) titleConfirm=null; }
   if(titleStage!=='menu'){ drawAttract(); return; }
   drawArcadeBack(0.55);
-  const MS=clamp(Math.min(VW/1280,VH/760),0.7,1.6), vw0=VW, vh0=VH; MENU_S=MS; VW=vw0/MS; VH=vh0/MS; ctx.setTransform(DPR*MS,0,0,DPR*MS,0,0);   // 🖥️ 메뉴는 화면 크기에 맞춰 통째로 확대·축소
+  const MS=clamp(Math.min(VW/1280,VH/760),TOUCH.on?0.4:0.7,1.6), vw0=VW, vh0=VH; MENU_S=MS; VW=vw0/MS; VH=vh0/MS; ctx.setTransform(DPR*MS,0,0,DPR*MS,0,0);   // 🖥️ 메뉴는 화면 크기에 맞춰 통째로 확대·축소
   try{ drawMenuInner(); } finally{ VW=vw0; VH=vh0; ctx.setTransform(DPR,0,0,DPR,0,0); }
 }
 let MENU_S=1;
@@ -5901,7 +5960,7 @@ function drawMenuInner(){
     ctx.font='14px "Malgun Gothic",sans-serif';
     if(d){ const sm=slotSummary(d); ctx.fillStyle='#e8e8e8'; ctx.fillText(sm.line1,cx+18,y+ch*0.63); ctx.fillStyle='#c9b3c0'; ctx.fillText(sm.line2,cx+18,y+ch*0.86); }
     else { ctx.fillStyle='#b9a3b0'; ctx.fillText('— 빈 슬롯 —',cx+18,y+ch*0.65); }
-    if(sel){ const tg=inDev()==='pad'?'A : 선택':'Enter : 선택'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; const tw=ctx.measureText(tg).width+20; ctx.fillStyle='rgba(255,210,58,.18)'; ctx.fillRect(cx+cw-tw-14,y+ch/2-13,tw,26); ctx.strokeStyle='#ffd23a'; ctx.lineWidth=1.5; ctx.strokeRect(cx+cw-tw-14,y+ch/2-13,tw,26); ctx.fillStyle='#ffd23a'; ctx.textAlign='center'; ctx.fillText(tg,cx+cw-tw/2-14,y+ch/2+5); ctx.textAlign='left'; }
+    if(sel){ const tg=TOUCH.on?'탭 : 선택':inDev()==='pad'?'A : 선택':'Enter : 선택'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; const tw=ctx.measureText(tg).width+20; ctx.fillStyle='rgba(255,210,58,.18)'; ctx.fillRect(cx+cw-tw-14,y+ch/2-13,tw,26); ctx.strokeStyle='#ffd23a'; ctx.lineWidth=1.5; ctx.strokeRect(cx+cw-tw-14,y+ch/2-13,tw,26); ctx.fillStyle='#ffd23a'; ctx.textAlign='center'; ctx.fillText(tg,cx+cw-tw/2-14,y+ch/2+5); ctx.textAlign='left'; }
     slotCardGeo[n]={x:cx,y,w:cw,h:ch};
   }
   { ctx.font='bold 16px "Malgun Gothic",sans-serif'; const sw=ctx.measureText('⚙️ 설정').width+60, bh=40, by=top+3*(ch+14)-4, sx=VW/2-sw/2;   // ⚙️ 설정 버튼만 (2인 플레이는 슬롯 → 시작할 때 물어봄)
@@ -5912,26 +5971,33 @@ function drawMenuInner(){
   ctx.textAlign='center'; ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillStyle='#f3dcd0';
   const fy=top+3*(ch+14)+18+48;
   ctx.fillStyle='rgba(0,0,0,.6)'; { const w=Math.min(VW-20,900); ctx.fillRect(VW/2-w/2,fy-18,w,46); } ctx.fillStyle='#f3dcd0';
-  ctx.fillText(inDev()==='pad'?'🎮 십자키 ↑↓ 고르기 · A 선택 · Back 설정 · 혼자/둘이는 시작할 때 골라요':'⌨️ ↑↓ 고르기 · Enter 선택 · O 설정 · 🖱️ 클릭 · 혼자/둘이는 시작할 때 골라요',VW/2,fy);
+  ctx.fillText(TOUCH.on?'📱 슬롯을 탭해서 시작 · ⚙️ 설정에서 언어·버튼 크기':inDev()==='pad'?'🎮 십자키 ↑↓ 고르기 · A 선택 · Back 설정 · 혼자/둘이는 시작할 때 골라요':'⌨️ ↑↓ 고르기 · Enter 선택 · O 설정 · 🖱️ 클릭 · 혼자/둘이는 시작할 때 골라요',VW/2,fy);
   ctx.fillStyle='#888'; ctx.fillText((inDev()==='pad'?'덮어쓰기·삭제는 한 번 더 확인해요 · 게임 중 Start → 시작 화면으로 를 고르면 저장하고 돌아와요':'덮어쓰기·삭제는 한 번 더 확인해요 · 게임 중 F9를 누르면 저장하고 이 화면으로 돌아와요'),VW/2,fy+20);
   if(banner){ ctx.font='bold 18px "Malgun Gothic",sans-serif'; ctx.fillStyle=banner.color; ctx.fillText(banner.text,VW/2,fy+50); }
   if(slotMenu) drawSlotMenu();
   if(settingsOpen) drawSettings();
+  if(REB) drawRebind(VW,VH);
   drawScan(); ctx.textAlign='left';
 }
 // ⚙️ 시작 화면 설정: 언어 · 음악 · 튜토리얼 · 미니맵 — 고른 값은 [저장]을 눌러야 적용 ([취소]·Esc는 되돌림)
 let settingsOpen=false, setSel=0, setButtons=[], setPend=null;
-function openSettings(){ setPend={lang:LANGS.findIndex(l=>l[0]===LANG), music:musicEngine==='midi'?0:1, tut:tutOn?0:1, mm:mmSize}; settingsOpen=true; setSel=0; sfx('tick'); }
+function openSettings(){ setPend={lang:LANGS.findIndex(l=>l[0]===LANG), music:musicEngine==='midi'?0:1, tut:tutOn?0:1, mm:mmSize, lay:SOLO_LAY==='soloW'?1:0, reb:0, tOp:Math.max(0,TOUCH_OPS.indexOf(TOUCH.op)), tSz:Math.max(0,TOUCH_SZS.indexOf(TOUCH.sz))}; settingsOpen=true; setSel=0; sfx('tick'); }
 function settingsRows(){ const P=setPend; return [
   {name:'🌐 언어 / Language', opts:LANGS.map(l=>l[1]), k:'lang', orig:LANGS.findIndex(l=>l[0]===LANG)},
   {name:'🎵 음악', opts:['🎹 MIDI','🎛️ 내장 합성'], k:'music', orig:musicEngine==='midi'?0:1},
   {name:'📖 튜토리얼 (투코 안내)', opts:['켜짐','꺼짐'], k:'tut', orig:tutOn?0:1},
   {name:'🗺️ 미니맵', opts:['레이더','레이더 크게','전체 지도','숨김'], k:'mm', orig:mmSize},
-].map(r=>(r.cur=P[r.k],r)); }
+].concat(TOUCH.on?[   /* 📱 FIX19 (75): 화면 버튼 투명도 · 크기 */
+  {name:'📱 화면 버튼 투명도', opts:['25%','40%','55%','70%'], k:'tOp', orig:Math.max(0,TOUCH_OPS.indexOf(TOUCH.op))},
+  {name:'📱 화면 버튼 크기', opts:['작게 (85%)','보통 (100%)','크게 (120%)'], k:'tSz', orig:Math.max(0,TOUCH_SZS.indexOf(TOUCH.sz))}]:[   /* ⌨️ FIX19 (74): 혼자 할 때 키 배치 · 키 바꾸기 화면 */
+  {name:'⌨️ 혼자 할 때 키 배치', opts:['방향키 + Z X C','WASD + J K L'], k:'lay', orig:SOLO_LAY==='soloW'?1:0},
+  {name:'⌨️ 키 바꾸기 (혼자 · 1P · 2P)', opts:['▶ 열기'], k:'reb', orig:0, act:1}]).map(r=>(r.cur=P[r.k],r)); }
 function settingsSave(){ const P=setPend; settingsOpen=false; if(!P) return;
   if((P.music===0)!==(musicEngine==='midi')) toggleMusicEngine();
   if((P.tut===0)!==tutOn) tutSetOn(P.tut===0);
   if(P.mm!==mmSize){ mmSize=P.mm; try{ localStorage.setItem('miniGTA2D_mm2',mmSize); }catch(e){} }
+  if(!TOUCH.on && (P.lay===1)!==(SOLO_LAY==='soloW')) bindSetLay(P.lay===1?'soloW':'solo');
+  if(TOUCH.on){ TOUCH.op=TOUCH_OPS[P.tOp]||0.4; TOUCH.sz=TOUCH_SZS[P.tSz]||1; touchSave(); }
   sfx('buy'); showBanner('⚙️ 설정을 저장했어요','#9fe39f',1.5);
   if(LANGS[P.lang][0]!==LANG) setLang(LANGS[P.lang][0]); }
 function settingsCancel(){ settingsOpen=false; setPend=null; sfx('tick'); }
@@ -5945,11 +6011,11 @@ function drawSettings(){ if(!setPend) openSettings(); const rows=settingsRows(),
       ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(o,bx+bw/2,by+20); setButtons.push({x:bx,y:by,w:bw,h:30,k,i}); bx+=bw+8; }); });
   const cy=y+H-62, cw=150, gap=16, sx0=VW/2-cw-gap/2, cx1=VW/2+gap/2, changed=rows.some(r=>r.cur!==r.orig);
   [[sx0,'💾 저장',rows.length,changed?'#2e7d32':'#2a4a2c'],[cx1,'✖ 취소',rows.length+1,'#5a1414']].forEach(([bx,t,idx,col])=>{ const sel=setSel===idx; ctx.fillStyle=col; ctx.fillRect(bx,cy,cw,34); ctx.strokeStyle=sel?'#ffd23a':'rgba(255,255,255,.35)'; ctx.lineWidth=sel?3:1; ctx.strokeRect(bx+0.5,cy+0.5,cw-1,33); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.font='bold 15px "Malgun Gothic",sans-serif'; ctx.fillText(t,bx+cw/2,cy+23); setButtons.push({x:bx,y:cy,w:cw,h:34,act:idx===rows.length?'save':'cancel'}); });
-  ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillStyle='#aaa'; ctx.fillText(inDev()==='pad'?'십자키 ↑↓ 항목 · ←→ 바꾸기 · A 선택 · B 취소':'↑↓ 항목 · ←→ 바꾸기 · Enter 선택 · Esc 취소 · 바꾼 뒤 [저장]',VW/2,y+H-10); ctx.textAlign='left'; }
+  ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillStyle='#aaa'; ctx.fillText(TOUCH.on?'탭해서 바꾸기 · 바꾼 뒤 [저장]':inDev()==='pad'?'십자키 ↑↓ 항목 · ←→ 바꾸기 · A 선택 · B 취소':'↑↓ 항목 · ←→ 바꾸기 · Enter 선택 · Esc 취소 · 바꾼 뒤 [저장]',VW/2,y+H-10); ctx.textAlign='left'; }
 function settingsMove(d){ const n=settingsRows().length+2; let s2=setSel; if(s2>=n-2 && d>0){ s2=0; } else if(s2>=n-2 && d<0){ s2=n-3; } else { s2=s2+d; if(s2<0) s2=n-2; } setSel=s2; sfx('tick'); }   // 아래 줄(저장·취소)은 한 칸으로 취급
-function settingsChange(d){ const rows=settingsRows(); if(setSel>=rows.length){ setSel=setSel===rows.length?rows.length+1:rows.length; sfx('tick'); return; } const r=rows[setSel]; setPend[r.k]=(r.cur+d+r.opts.length)%r.opts.length; sfx('tick'); }
-function settingsOK(){ const rows=settingsRows(); if(setSel===rows.length) settingsSave(); else if(setSel===rows.length+1) settingsCancel(); else settingsChange(1); }
-function settingsClick(x,y){ for(const b of setButtons) if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ if(b.act==='save'){ settingsSave(); return true; } if(b.act==='cancel'){ settingsCancel(); return true; } setSel=b.k; setPend[settingsRows()[b.k].k]=b.i; sfx('tick'); return true; } return true; }
+function settingsChange(d){ const rows=settingsRows(); if(setSel>=rows.length){ setSel=setSel===rows.length?rows.length+1:rows.length; sfx('tick'); return; } const r=rows[setSel]; if(r.act) return; setPend[r.k]=(r.cur+d+r.opts.length)%r.opts.length; sfx('tick'); }
+function settingsOK(){ const rows=settingsRows(); if(setSel===rows.length) settingsSave(); else if(setSel===rows.length+1) settingsCancel(); else if(rows[setSel].act) openRebind(); else settingsChange(1); }
+function settingsClick(x,y){ for(const b of setButtons) if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ if(b.act==='save'){ settingsSave(); return true; } if(b.act==='cancel'){ settingsCancel(); return true; } setSel=b.k; if(settingsRows()[b.k].act){ openRebind(); return true; } setPend[settingsRows()[b.k].k]=b.i; sfx('tick'); return true; } return true; }
 
 // ================== 도박장: 룰렛 ($50 · 1등 $2,000 · 2등 $500) ==================
 // 64칸 룰렛: 1등 1칸(1.6%) · 2등 2칸(3.1%) · 나머지 61칸 꽝. 보이는 칸 수가 곧 실제 확률.
@@ -6883,16 +6949,16 @@ function controlPlayer(dt){
     const c=player.car; if(c && !c.wreck && c.type==='police' && !c.tank && !c.air){ c.sirenOn=!c.sirenOn; showBanner(c.sirenOn?'🚨 사이렌 ON — 앞차들이 길을 비켜요':'사이렌 OFF','#7fd4ff',1.5); }
     else if(c && !c.wreck && c.air==='heli' && (c.army||c.armyHeli)) empPulse(c);   // ⚡ 군용 헬기: 경적 대신 EMP
     else if(c && !c.wreck){ scare(c.x,c.y,c.tank?320:220); sfx(c.tank?'hornTank':c.sports?'hornSports':'horn',c.x,c.y); } }
-  const up=K('KeyW')||K('ArrowUp'), dn=K('KeyS')||K('ArrowDown'), lf=K('KeyA')||K('ArrowLeft'), rt=K('KeyD')||K('ArrowRight');
+  const up=actDown('up'), dn=actDown('down'), lf=actDown('left'), rt=actDown('right');   /* ⌨️ FIX19 (74): 지금 배치 (기본 방향키 · WASD 배치) */
   const gpMove = gp.on && (gp.lm>0 || (player.car && (gp.RT>0.1||gp.LT>0.1)));
-  if((up||dn||lf||rt||(player.car&&K('Space'))||gpMove) && autoPath) autoPath=null;       // 키보드를 누르면 자동 이동 취소
+  if((up||dn||lf||rt||(player.car&&actDown('atk'))||gpMove) && autoPath) autoPath=null;       // 키보드를 누르면 자동 이동 취소
   if(autoPath && autoPath.inCar!==!!player.car) autoPath=null;
   if(player.car) player.car.auto=false;
   if(autoPath){ if(player.car) followCar(dt); else followFoot(dt); return; }
   if(player.car){
-    const c=player.car; c.thr=(up?1:0)-(dn?1:0); c.steer=(rt?1:0)-(lf?1:0); c.hb=K('Space')||gp.B;
-    if(c.air){                                      // ✈🚁 조종: W/S 속도·앞뒤, A/D 방향, Space 상승, Shift 하강
-      c.hb=false; c.climb=(K('Space')?1:0)-((K('ShiftLeft')||K('ShiftRight'))?1:0);
+    const c=player.car; c.thr=(up?1:0)-(dn?1:0); c.steer=(rt?1:0)-(lf?1:0); c.hb=actDown('atk')||gp.B;
+    if(c.air){                                      // ✈🚁 조종: 이동 키 속도·방향 · 상승 키(기본 A) 상승 · 하강 키(기본 S) 하강 (FIX19)
+      c.hb=false; c.climb=(actDown('climb')?1:0)-(actDown('desc')?1:0);
       if(gp.on){ if(Math.abs(gp.ly)>0.2) c.thr=-gp.ly; if(Math.abs(gp.lx)>0.2) c.steer=gp.lx; if(gp.RT>0.1||gp.LT>0.1) c.climb=gp.RT-gp.LT; }
     } else
     if(gp.on && (gp.RT>0.1||gp.LT>0.1)){            // 트리거 운전: RT 가속, LT 브레이크/후진, 스틱 좌우로 핸들
@@ -6903,14 +6969,14 @@ function controlPlayer(dt){
       c.thr = Math.abs(diff)<1.2 ? gp.lm : (fs>120 ? -0.6 : 0.5*gp.lm);
     }
   } else if(gp.on && gp.lm>0){                       // 왼쪽 스틱으로 걷기 (끝까지 밀거나 스틱 누르면 달리기)
-    const sp=((gp.lm>0.9||gp.LS||K('ShiftLeft'))?165:50+gp.lm*55)*BOOST()*(tileAt(player.x,player.y)===DESERT?0.55:1), l=Math.hypot(gp.lx,gp.ly);
+    const sp=((gp.lm>0.9||gp.LS||actDown('run'))?165:50+gp.lm*55)*BOOST()*(tileAt(player.x,player.y)===DESERT?0.55:1), l=Math.hypot(gp.lx,gp.ly);
     const dx=gp.lx/l*sp*dt, dy=gp.ly/l*sp*dt;
     if(!circleSolid(player.x+dx,player.y,8)) player.x+=dx;
     if(!circleSolid(player.x,player.y+dy,8)) player.y+=dy;
     player.a=Math.atan2(gp.ly,gp.lx); player.walk+=sp*dt;
   } else {
     const mx=(rt?1:0)-(lf?1:0), my=(dn?1:0)-(up?1:0);
-    if(mx||my){ const l=Math.hypot(mx,my), sp=((K('ShiftLeft')||K('ShiftRight'))?165:100)*BOOST()*(tileAt(player.x,player.y)===DESERT?0.55:1);   // 🏜️ 사막에선 느려짐
+    if(mx||my){ const l=Math.hypot(mx,my), sp=(actDown('run')?165:100)*BOOST()*(tileAt(player.x,player.y)===DESERT?0.55:1);   // 🏜️ 사막에선 느려짐
       const dx=mx/l*sp*dt, dy=my/l*sp*dt;
       if(!circleSolid(player.x+dx,player.y,8)) player.x+=dx;
       if(!circleSolid(player.x,player.y+dy,8)) player.y+=dy;
@@ -9421,11 +9487,11 @@ function drawHUDInner(U){
     ctx.fillStyle=bigText.color; ctx.fillText(bigText.text,VW/2,VH/2); if(player.kfRefShow) drawKfRefShow(true); }
   // 조작법
   ctx.textAlign='left'; ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillStyle='rgba(255,255,255,.75)';
-  const help=inDev()==='pad'?['🎮 컨트롤러 조작','왼쪽 스틱 : 걷기 (끝까지 밀면 달리기)','A : 총 쏘기 / 주먹 (자동 조준)','오른쪽 스틱 : 직접 조준','X : 차 타기 / 내리기   B : 역따봉 👎   Start : 일시정지   R3 : 미니맵','LB / RB : 무기 바꾸기','차 안: 스틱 방향으로 운전, RT 가속 · LT 브레이크','차 안 : B 핸드브레이크 · Y 경적(경찰차: 사이렌) · 근무 중 범인 옆 X = 수갑  /  Back : 조작 안내 숨기기','군용 탱크 안 : A 포탄 발사 · 오른쪽 스틱 포신 방향 (놓아도 유지)','✈🚁 : 스틱 속도·방향 · RT 상승 · LT 하강 · 헬기 A 기관총','30초마다 자동 저장 (슬롯 '+currentSlot+') · 키보드 F9 : 시작 화면']:['우클릭 : 그곳으로 이동 (차 우클릭 = 타러 가기)','좌클릭 / Space : 공격 (마우스 방향)','Q · 휠 : 무기 바꾸기 (한 방향 순환 · 숫자키는 상점에서만)','WASD / 방향키 : 직접 이동 · 운전','E : 차 타기 / 내리기 (차 강탈)   T : 역따봉 👎','차 안 : Space 핸드브레이크 · H 경적 (경찰차: 사이렌) · 근무 중 범인 옆 E = 수갑','군용 탱크 안 : 좌클릭 포탄 발사 · R 포신 돌리기 (Shift+R 반대)','✈🚁 : W/S 속도 · A/D 방향 · Space 상승 · Shift 하강','Shift : 달리기   G : 쉬운 운전 '+(easyDrive?'[ON]':'[OFF]'),'M : 소리 '+(muted?'[끔]':'[켬]')+'   B : 음악 '+(musicOn?'[켬]':'[끔]')+'   V : 목소리 '+(voiceOn?'[켬]':'[끔]'),'P / Esc : 일시정지   Tab : 미니맵 크기   Ctrl+S : 저장 (30초마다 자동)  F9 : 시작 화면 · 슬롯 '+currentSlot];
-  keysPersist(); const shopOpen=inInteract(), helpOn=showKeys && !shopOpen && !DUEL && !LASTW && !(twoP && kaiju && (kaiju.phase==='fight'||kaiju.phase==='rage'));   /* 🎬 대결 연출·마지막 대사 중엔 조작 안내를 숨김 (자막 띠와 겹침) */   // 상점 창이 열려 있으면(2인 보스전 포함) 안내는 접어 둠
+  const help=inDev()==='pad'?['🎮 컨트롤러 조작','왼쪽 스틱 : 걷기 (끝까지 밀면 달리기)','A : 총 쏘기 / 주먹 (자동 조준)','오른쪽 스틱 : 직접 조준','X : 차 타기 / 내리기   B : 역따봉 👎   Start : 일시정지   R3 : 미니맵','LB / RB : 무기 바꾸기','차 안: 스틱 방향으로 운전, RT 가속 · LT 브레이크','차 안 : B 핸드브레이크 · Y 경적(경찰차: 사이렌) · 근무 중 범인 옆 X = 수갑  /  Back : 조작 안내 숨기기','군용 탱크 안 : A 포탄 발사 · 오른쪽 스틱 포신 방향 (놓아도 유지)','✈🚁 : 스틱 속도·방향 · RT 상승 · LT 하강 · 헬기 A 기관총','30초마다 자동 저장 (슬롯 '+currentSlot+') · 키보드 F9 : 시작 화면']:soloHelpLines();
+  keysPersist(); const shopOpen=inInteract(), helpOn=showKeys && !TOUCH.on && !shopOpen && !DUEL && !LASTW && !(twoP && kaiju && (kaiju.phase==='fight'||kaiju.phase==='rage'));   /* 🎬 대결 연출·마지막 대사 중엔 조작 안내를 숨김 (자막 띠와 겹침) */   // 상점 창이 열려 있으면(2인 보스전 포함) 안내는 접어 둠
   if(!twoP){ if(helpOn){ help.push('👥 2P 난입: 두 번째 컨트롤러 Start · 또는 F2 (방향키)'); ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(10,VH-248,460,238);
   ctx.fillStyle='rgba(255,255,255,.85)'; help.forEach((h,i)=>ctx.fillText(h,20,VH-226+i*19,440)); }
-    else if(shopOpen){ }
+    else if(shopOpen||TOUCH.on){ }
     else { ctx.fillStyle='rgba(0,0,0,.4)'; ctx.fillRect(10,VH-32,inDev()==='pad'?168:150,22); ctx.fillStyle='#bbb'; ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillText(inDev()==='pad'?'🎮 Back : 조작 안내 보기':'⌨️ F1 : 조작 안내 보기',18,VH-16); } }
   else { const dev=gp.dev||'pad', HL=KB_HELP[dev];
     ctx.textAlign='left'; ctx.font='12px "Malgun Gothic",sans-serif';
@@ -9565,30 +9631,42 @@ const TUTS={
 };
 function tutDev(){ return inDev(); }
 const TUT_KEYS={
-  kb1:{prev:'←',run:'Shift',horn:'H',thumb:'T',map:'Tab',pause:'Esc / P',help:'F1',ok:'Enter',back:'Esc',buy:'숫자키 · 클릭',atk:'좌클릭/Space',enter:'E',weap:'Q',climb:'Space',desc:'Shift',move:'WASD',drive:'WASD',turret:'R / Shift+R',next:'Space · 클릭',skip:'Esc'},
-  kbA:{prev:'A',run:'왼쪽 Shift',horn:'H',thumb:'T',map:'Tab',pause:'Esc',help:'F1',ok:'Space',back:'Q',buy:'숫자키',atk:'Space',enter:'E',weap:'Q',climb:'R',desc:'F',move:'WASD',drive:'WASD',turret:'R / F',next:'Space',skip:'E'},
-  kbB:{prev:'←',run:'오른쪽 Shift',horn:"'",thumb:';',map:'Tab',pause:'Esc',help:'F1',ok:'/',back:'Backspace',buy:'[ ] 와 /',atk:'/',enter:'.',weap:',',climb:'L',desc:'K',move:'방향키',drive:'방향키',turret:'L / K',next:'/',skip:'.'},
-  pad:{prev:'←',run:'L스틱 끝까지',horn:'Y',thumb:'B',map:'R3',pause:'Start',help:'Back',ok:'A',back:'B',buy:'십자키 + A',atk:'A',enter:'X',weap:'LB/RB',climb:'RT',desc:'LT',move:'L스틱',drive:'L스틱 + RT',turret:'오른쪽 스틱',next:'A',skip:'B'} };
+  pad:{prev:'←',run:'L스틱 끝까지',horn:'Y',thumb:'B',map:'R3',pause:'Start',help:'Back',ok:'A',back:'B',buy:'십자키 + A',atk:'A',enter:'X',weap:'LB/RB',climb:'RT',desc:'LT',move:'L스틱',drive:'L스틱 + RT',turret:'오른쪽 스틱',next:'A',skip:'B'},
+  touch:{prev:'◀ 왼쪽 탭',run:'스틱 끝까지',horn:'📯 버튼',thumb:'👎',map:'🗺️ 버튼',pause:'⏸ 버튼',help:'⏸ 버튼',ok:'화면 탭',back:'⏸ 버튼',buy:'번호 버튼',atk:'👊 공격 버튼',enter:'✋ 버튼',weap:'🔄 버튼',climb:'▲ 버튼',desc:'▼ 버튼',move:'왼쪽 조이스틱',drive:'왼쪽 조이스틱',turret:'▲ ▼ 버튼',next:'화면 탭',skip:'✕'} };
+/* ⌨️ FIX19 (74): 키보드 안내 키 이름은 지금 배치에서 만들어 씀 (키를 바꾸면 튜토리얼·안내도 바로 바뀜) */
+function tutKeysBuild(){ const mk=(p,mouse,o)=>{ const L=bindLabels(p), B=BIND[p]; return Object.assign({prev:keyName(B.left[0]),run:L.run,horn:L.horn,thumb:L.thumbs,map:'Tab',pause:'Esc',help:'F1',ok:keyName(B.atk[0]),back:'Esc',buy:L.shop,atk:(mouse?'좌클릭/':'')+L.atk,enter:L.enter,weap:L.weap,climb:L.climb,desc:L.desc,move:L.move,drive:L.move,turret:L.climb+' / '+L.desc,next:keyName(B.atk[0]),skip:keyName(B.enter[0])},o); };
+  TUT_KEYS.kb1=mk(SOLO_LAY,true,{prev:'←',pause:'Esc / P',ok:'Enter',buy:'숫자키 · 클릭',next:keyName(BIND[SOLO_LAY].atk[0])+' · 클릭',skip:'Esc'});
+  TUT_KEYS.kbS=mk(SOLO_LAY,false,{buy:'숫자키'});
+  TUT_KEYS.kbA=mk('p1',false,{back:'Q'});
+  TUT_KEYS.kbB=mk('p2',false,{back:'Backspace'}); }
+TUT_READY=true; tutKeysBuild();
+function soloHelpLines(){ const L=bindLabels(SOLO_LAY), c=k=>keyBoundNow(k)?'Ctrl+':'';
+  return ['우클릭 : 그곳으로 이동 (차 우클릭 = 타러 가기)',kt('좌클릭 / {atk} : 공격 (마우스 방향 · 지팡이는 길게 눌러 충전)',L),kt('{weap} · 휠 : 무기 바꾸기 (Shift+{weap} 반대로 · 숫자키는 상점에서만)',L),kt('{move} : 직접 이동 · 운전',L),kt('{enter} : 차 타기 / 내리기 (차 강탈)   {thumbs} : 역따봉 👎',L),
+    kt('차 안 : {atk} 핸드브레이크 · {horn} 경적 (경찰차: 사이렌 · 군용 헬기: EMP) · 근무 중 범인 옆 {enter} = 수갑',L),kt('군용 탱크 안 : 좌클릭/{atk} 포탄 발사 · {climb} / {desc} 포신 돌리기',L),kt('✈🚁 : {move} 속도·방향 · {climb} 상승 · {desc} 하강',L),kt('{run} : 달리기   G : 쉬운 운전 ',L)+(easyDrive?'[ON]':'[OFF]'),
+    c('KeyM')+'M : 소리 '+(muted?'[끔]':'[켬]')+'   '+c('KeyB')+'B : 음악 '+(musicOn?'[켬]':'[끔]')+'   '+c('KeyV')+'V : 목소리 '+(voiceOn?'[켬]':'[끔]'),'P / Esc : 일시정지   Tab : 미니맵 크기   Ctrl+S : 저장 (30초마다 자동)  F9 : 시작 화면 · 슬롯 '+currentSlot]; }
 // ================== 🎮⌨️ 입력 장치에 맞춘 안내 ==================
 // 1인: 마지막으로 쓴 장치(키보드·마우스 ↔ 컨트롤러)에 맞춰 모든 안내가 바뀜 · 2인: 각자 고른 장치(WASD쪽 / 방향키쪽 / 컨트롤러)
 let LAST_IN='kb', _lmx=null, _lmy=null;
 addEventListener('keydown',()=>{ LAST_IN='kb'; },true);
-addEventListener('mousedown',()=>{ LAST_IN='kb'; },true);
+addEventListener('mousedown',()=>{ if(!TOUCH.synth) LAST_IN='kb'; },true);
 addEventListener('wheel',()=>{ LAST_IN='kb'; },{capture:true,passive:true});
 addEventListener('mousemove',e=>{ if(_lmx!==null && Math.hypot(e.clientX-_lmx,e.clientY-_lmy)>14) LAST_IN='kb'; _lmx=e.clientX; _lmy=e.clientY; },true);
 function padTouched(p){ if(!p) return false; for(let i=0;i<17;i++){ const b=p.buttons[i]; if(b&&(b.pressed||b.value>0.5)) return true; } const a=p.axes||[]; for(let i=0;i<4;i++) if(Math.abs(a[i]||0)>0.5) return true; return false; }
-function inDev(){ if(twoP && gp && gp.dev && state!=='title' && state!=='lobby') return gp.dev; if(twoP && state==='play') return 'pad'; return LAST_IN==='pad'?'pad':'kb1'; }
-const isPadUI=()=>{ const d=inDev(); return d==='pad'||d==='kbB'||d==='kb1'; };   // 위아래로 골라서 고르는 방식 (컨트롤러·방향키쪽 키보드)
+function inDev(){ if(twoP && gp && gp.dev && state!=='title' && state!=='lobby') return gp.dev; if(twoP && state==='play') return 'pad'; return LAST_IN==='pad'?'pad':LAST_IN==='touch'?'touch':'kb1'; }
+const isPadUI=()=>{ const d=inDev(); return d==='pad'||(d==='kb1'&&SOLO_LAY==='soloW'); };   /* ⌨️ FIX19: 위아래로 골라서 고르는 방식 (컨트롤러 · 방향키가 비는 WASD 배치) · 나머지는 번호 키/버튼 */   // 위아래로 골라서 고르는 방식 (컨트롤러·방향키쪽 키보드)
 function KL(a){ const K=TUT_KEYS[inDev()]||TUT_KEYS.kb1; return K[a]||a; }
-function NUMK(i,selIdx){ const d=inDev(); if(d==='kbA') return '['+i+'] '; if(d==='kb1') return (selIdx===i?'▶ ':'   ')+'['+i+'] '; return selIdx===i?'▶ ':'   '; }
-function hintPick(n,verb,extra){ const d=inDev();   // 가게·창구 아래 안내
-  if(d==='pad') return '🎮 십자키 ↑↓로 고르고 A로 '+verb+(extra?' · '+extra:'');
-  if(d==='kbB') return '⌨️ [ ] 로 고르고 / 로 '+verb+(extra?' · '+extra:'');
-  if(d==='kbA') return '⌨️ 숫자키 1~'+n+'로 '+verb+(extra?' · '+extra:'');
-  return '⌨️ ↑↓로 고르고 Enter로 '+verb+' · 🖱️ 클릭·숫자키도 돼요'+(extra?' · '+extra:''); }
-function hintOne(verb){ const d=inDev(); return d==='pad'?'🎮 A로 '+verb:d==='kbB'?'⌨️ / 로 '+verb:d==='kbA'?'⌨️ 숫자키 1로 '+verb:'⌨️ Enter로 '+verb+' · 🖱️ 클릭'; }
-function key1(){ const d=inDev(); return d==='pad'?'[A] ':d==='kbB'?'[/] ':d==='kb1'?'[Enter] ':'[1] '; }
-function tutFill(s,dev){ const K=TUT_KEYS[dev]||TUT_KEYS.kb1; return tr(s).replace(/\{(\w+)\}/g,(m,k)=>K[k]?'['+tr(K[k])+']':m); }
+function NUMK(i,selIdx){ const d=inDev(); if(d==='kb1'&&SOLO_LAY==='soloW') return (selIdx===i?'▶ ':'   ')+'['+i+'] '; if(d==='kbA'||d==='kbS'||d==='kb1'||d==='touch') return '['+i+'] '; if(d==='kbB') return '['+keyName(BIND_SHOP.p2[i-1])+'] '; return selIdx===i?'▶ ':'   '; }
+function hintPick(n,verb,extra){ const d=inDev(), x=extra?' · '+extra:'';   // 가게·창구 아래 안내
+  if(d==='pad') return '🎮 십자키 ↑↓로 고르고 A로 '+verb+x;
+  if(d==='touch') return '📱 번호 버튼 1~'+n+'로 '+verb+x;
+  if(d==='kbB') return kt('⌨️ {k} 키로 ',{k:BIND_SHOP.p2.slice(0,n).map(keyName).join(' ')})+verb+x;
+  if(d==='kbA'||d==='kbS') return '⌨️ 숫자키 1~'+n+'로 '+verb+x;
+  if(SOLO_LAY==='soloW') return '⌨️ ↑↓로 고르고 Enter로 '+verb+' · 🖱️ 클릭·숫자키도 돼요'+x;
+  return '⌨️ 숫자키 1~'+n+'로 '+verb+' · 🖱️ 클릭'+x; }
+function hintOne(verb){ const d=inDev(); return d==='pad'?'🎮 A로 '+verb:d==='touch'?'📱 1 버튼으로 '+verb:d==='kbB'?kt('⌨️ {k} 키로 ',{k:keyName(BIND_SHOP.p2[0])})+verb:(d==='kbA'||d==='kbS')?'⌨️ 숫자키 1로 '+verb:SOLO_LAY==='soloW'?'⌨️ Enter로 '+verb+' · 🖱️ 클릭':'⌨️ 숫자키 1로 '+verb+' · 🖱️ 클릭'; }
+function key1(){ const d=inDev(); return d==='pad'?'[A] ':d==='kbB'?'['+keyName(BIND_SHOP.p2[0])+'] ':(d==='kb1'&&SOLO_LAY==='soloW')?'[Enter] ':'[1] '; }
+function josaRo(w){ const c=w.charCodeAt(w.length-1); if(c>=0xAC00&&c<=0xD7A3){ const b=(c-0xAC00)%28; return (b===0||b===8)?'로':'으로'; } return null; }   /* 한국어 키 이름 뒤 로/으로 맞추기 (예: [왼쪽 조이스틱]으로) */
+function tutFill(s,dev){ const K=TUT_KEYS[dev]||TUT_KEYS.kb1; return tr(s).replace(/\{(\w+)\}(으로|로)?/g,(m,k,j)=>{ if(!K[k]) return m; const lab=tr(K[k]); return '['+lab+']'+(j?(josaRo(lab)||j):''); }); }
 // 🐦 투코 동행 안내: 가벼운 안내·잔소리는 화면을 멈추지 않고, 투코가 날아와 옆을 따라다니며 말풍선으로 알려줌
 const TOCO_MINI={w1:1,w2:1,w3:1,mine:1,car:1,merc:1,healer:1,smug:1};   // 이 안내들은 전체 화면 대신 말풍선
 function tocoSay(pages,key){ if(!tutOn||!player) return; const T0=player.toco||(player.toco={q:[],cur:null,x:player.x,y:player.y-60,vx:0,vy:0,st:'off',t:0,face:1});
@@ -9959,7 +10037,7 @@ function updDuel(dt){ const D=DUEL, t0=D.t; D.t+=dt; musicDuck(true); let cx=D.s
   while(D.si<D.steps.length-1 && D.t>=D.steps[D.si+1].at){ D.si++; const x=D.steps[D.si]; D.sub={t0:D.t,n:D.si+(D.kind==='intro'?0:20),who:x.who,txt:x.txt,gloss:x.gloss,E:x.E}; sfx(x.who==='A'?(x.hype?'punch':'tick'):'punch'); if(x.hype) shake=Math.max(shake,0.2);
     if(x.focus) D.focus=x.focus; if(x.cheer&&AC&&!muted) (isVilE(x.focus)?crowdBoo:crowdCheer)(AC.currentTime+0.6,0.3); if(x.pose&&x.focus){ const o=x.focus; o.move=o.kind==='boxer'?'grab':o.kind==='luchador'?'flex':o.kind==='ronin'?'stance':'throw'; o.punchT=1.2; o.moveT=1.2; }
     if(x.E){ dlDirAnim(x.E,x.dir); if(isHeroE(x.E)){ heroSay(x.E,x.txt); x.E.talk.t=1.6; } else if(x.E.isSifu) sifuSay(x.E,x.txt,1.6); else { vilSay(x.E,x.txt); x.E.talk.t=1.6; } if(x.who!=='A'&&(D.kind==='intro'||!(isHeroE(x.E)||isVilE(x.E)))) duelVoice(x.say,x.E.kind||'sifu',x.lang); } }
-  const skip=D.t>D.skipAt&&HUMANS.some(h=>withH(h,()=>mouseDown||K('Space')||K('Enter')||(gp&&gp.on&&(gp.A||gp.START))));   /* ⏭️ 1.5초 뒤부터 건너뛰기 */
+  const skip=D.t>D.skipAt&&HUMANS.some(h=>withH(h,()=>mouseDown||actDown('atk')||K('Enter')||(gp&&gp.on&&(gp.A||gp.START))));   /* ⏭️ 1.5초 뒤부터 건너뛰기 */
   if(D.t>=D.dur||skip){ DUEL=null; musicDuck(false); if(skip||D.kind==='intro'||D.kind==='end') spCancel(); if((D.kind==='join'||D.kind==='awaken')&&D.steps[0]&&D.steps[0].E){ const x=D.steps[0]; SUB_NEXT={gloss:x.gloss||'',pri:3,dur:1.8}; majorSay(x.E,x.txt,3); } if(D.onEnd) D.onEnd(); else if(D.kind==='intro') duelKick(D.F); } }
 function duelIntervene(h,enemyKind){ const F=DFIGHT; if(!F) return; const allyL=(enemyKind==='hero'?F.vils:F.heroes).filter(o=>o.alive), enL=(enemyKind==='hero'?F.heroes:F.vils).filter(o=>o.alive);
   if(allyL[0]) dlSay(allyL[0],'player_intervene.'+allyL[0].kind+'.ally'); else if(enL[0]) dlSay(enL[0],'player_intervene.'+enL[0].kind+'.enemy');
@@ -10615,7 +10693,7 @@ const FDFX=[], NUNFX=[];
 const fdEz=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
 function fdLock(){ const F=player.fd; return !!(F&&player.weapon===10&&(F.ph==='antic'||F.ph==='act')); }
 function fdEnemiesNear(r){ let n=0; for(const [kd,o] of katTargets((x,y)=>Math.hypot(x-player.x,y-player.y)<r)){ if(spxCalm(kd,o)) continue; if(kd==='p'&&!(o.angry>0||o.armed||o.brawler)) continue; if((kd==='h'||kd==='v')&&(!pHit(o)||relOf(o,ACT)!=='enemy')) continue; n++; } return n; }
-function fdPress(){ const P=player, F=P.fd; if(F&&F.ph!=='idle'){ if(F.step<3) F.buf=true; return; } if(kfRank()>=3&&!(time<(P.fdRiseT||0))&&(K('ShiftLeft')||K('ShiftRight')||(gp&&gp.on&&gp.LS))&&(P.kfSpd||0)<25){ P.fdRiseT=time+KF_RISE_CD; fdBegin(3,'rise'); return; }   /* 🐉 FIX12 (47): 3단 비룡승천 (서서 Shift+공격 · 8초) */ let step=1; if(F&&F.ph==='idle'&&F.step<3&&time>=F.endT&&time-F.endT<=FD_WIN) step=F.step+1; fdBegin(step); }
+function fdPress(){ const P=player, F=P.fd; if(F&&F.ph!=='idle'){ if(F.step<3) F.buf=true; return; } if(kfRank()>=3&&!(time<(P.fdRiseT||0))&&(actDown('run')||(gp&&gp.on&&gp.LS))&&(P.kfSpd||0)<25){ P.fdRiseT=time+KF_RISE_CD; fdBegin(3,'rise'); return; }   /* 🐉 FIX12 (47): 3단 비룡승천 (서서 Shift+공격 · 8초) */ let step=1; if(F&&F.ph==='idle'&&F.step<3&&time>=F.endT&&time-F.endT<=FD_WIN) step=F.step+1; fdBegin(step); }
 function fdBegin(step,force){ const P=player, prev=P.fd; let kind=force||(step===1?'jab':step===2?'elbow':'round'), spx=!!force;
   if(step===1&&!force){ P.spxCD=P.spxCD||{}; if(!(time<(P.spxCD.aoe||0))&&fdEnemiesNear(70)>=3){ P.spxCD.aoe=time+SPX.aoeCD; kind='sweep'; step=3; spx=true; SPX_LOG.push('10:aoe'); } else if(!(time<(P.spxCD.run||0))&&spxRunning()){ P.spxCD.run=time+SPX.runCD; kind='fly'; step=3; spx=true; SPX_LOG.push('10:run'); } }   /* ✨ FIX12 (41): 첫 타부터 달리기 공격·포위 광역 */
   if(step===3&&!force&&!spx){ if(fdEnemiesNear(70)>=3) kind='sweep'; else if((P.kfSpd||0)>140) kind='fly'; }
@@ -10762,7 +10840,7 @@ const SPX_DEF={
 const SPX_LOG=[];
 function spxSlow(){ if(!twoP) SLOWMO=Math.max(SLOWMO,SPX.slow); SPX_LOG.push('slow'); }
 function spxMul(w){ return w===9?nunBuffMul():w===10?kfRankMul():1; }
-function spxRunning(){ const s=player.kfSpd||0; return s>SPX.runLo&&s<SPX.runHi&&!!(K('ShiftLeft')||K('ShiftRight')||(gp&&gp.on&&(gp.lm>0.9||gp.LS))); }
+function spxRunning(){ const s=player.kfSpd||0; return s>SPX.runLo&&s<SPX.runHi&&!!(actDown('run')||(gp&&gp.on&&(gp.lm>0.9||gp.LS))); }
 function spxCalm(kd,o){ if(kd==='q') return !(o.st==='fight'||o.st==='hunt'||o.st==='test'); if(kd==='f') return !(o.mad&&o.mad.k==='human'&&o.mad.o===ACT); return false; }
 function spxNotCalm(e){ return !spxCalm(e[0],e[1]); }
 function spxFoe(e){ const kd=e[0], o=e[1]; if(spxCalm(kd,o)) return false; if(kd==='p'&&!(o.angry>0||o.armed||o.brawler)) return false; if((kd==='h'||kd==='v')&&(!pHit(o)||relOf(o,ACT)!=='enemy')) return false; return true; }
@@ -10983,7 +11061,7 @@ function krkWater(x,y){ const tx=Math.floor(x/T), ty=Math.floor(y/T); let best=n
 function krkBeach(x,y){ for(let r=2;r<14;r++) for(let k=0;k<16;k++){ const a=k/16*6.283, px=x+Math.cos(a)*r*T, py=y+Math.sin(a)*r*T, t=tileAt(px,py); if((t===SAND||t===WALK||t===PARK)&&!circleSolid(px,py,9)&&!krkWater(px,py)) return {x:px,y:py}; } return freeSpot(x,y,400); }
 function krkInput(){ return !!(mouseDown||(gp&&(gp.lm>0.15||gp.A||gp.B||gp.X||gp.Y||gp.rm>0.3))); }
 function krkCanFight(){ return player.weapon!==0||kfHasFists(); }
-function krkPress(){ const p=mouseDown||K('Space')||(twoP&&(K('Slash')||K('Enter')))||(gp&&gp.on&&gp.A); const e=p&&!player.krkP; player.krkP=!!p; if(e) rumble('krakenMash'); return e; }
+function krkPress(){ const p=mouseDown||actDown('atk')||(gp&&gp.on&&gp.A); const e=p&&!player.krkP; player.krkP=!!p; if(e) rumble('krakenMash'); return e; }
 function krkHitFx(K){ const w=player.weapon, tx=K.wx, ty=K.wy-26, W=WEAPONS[w]||{}; if(W.katana){ HITFX.push({k:'mark',o:null,x:tx,y:ty,a:rand(-1,1),t:0.25,L:26}); katSfx('hit',1.1); } else if(W.scalpel){ floats.push({x:tx+rand(-8,8),y:ty,text:'슉!',t:0.4}); sfx('swing',tx,ty); } else if(W.staff){ kTracers.push({x1:player.x,y1:player.y,x2:tx,y2:ty,t:0.1,col:'rgba(160,210,255,.9)',w:3}); } else if(W.nunchaku){ puff(tx,ty,4,'#fff',70,0.25,2); sfx('swing',tx,ty); } else if(w===0){ floats.push({x:tx+rand(-8,8),y:ty,text:'타타탓!',t:0.35}); sifuSfx('punch',tx,ty); } else { kTracers.push({x1:player.x,y1:player.y,x2:tx+rand(-6,6),y2:ty+rand(-6,6),t:0.06,col:'rgba(255,230,120,.95)',w:2}); sfx('pistol',player.x,player.y); }
   for(let q=0;q<4;q++) parts.push({x:tx+rand(-6,6),y:ty+rand(-6,6),vx:rand(-80,80),vy:rand(-80,40),life:0.3,max:0.3,color:q%2?'#ce93d8':'#e8f6ff',size:1.6}); }
 function krkShout(x,y){ let best=null, bd=360; for(const p of peds){ if(!p.alive) continue; const d=Math.hypot(p.x-x,p.y-y); if(d<bd){ bd=d; best=p; } } if(best) pedTalk(best,'¡Cuidado! ¡El kraken!',bd); }
@@ -11010,7 +11088,7 @@ function krkDraw(){ for(const h of HUMANS){ const K=hP(h)&&hP(h).krk; if(!K||K.p
     let L=0, tip=null; if(K.ph==='warn'&&t>2) L=10+Math.sin(time*6)*4; else if(K.ph==='grab'){ L=Math.min(1,t/0.25)*46; } else if(K.ph==='under') L=Math.max(0,1-t/0.5)*30; else if(K.ph==='retreat') L=Math.max(0,1-t/0.5)*14;
     if(L>1){ const sw=Math.sin(time*7)*6; ctx.strokeStyle='#6a1b4d'; ctx.lineCap='round'; for(let q=0;q<8;q++){ const f=q/8, f2=(q+1)/8; ctx.lineWidth=11*(1-f)+2.5; ctx.beginPath(); ctx.moveTo(x+Math.sin(f*3+time*3)*sw*f,y-L*f); ctx.lineTo(x+Math.sin(f2*3+time*3)*sw*f2,y-L*f2); ctx.stroke(); } ctx.lineCap='butt'; ctx.fillStyle='#f8bbd0'; for(let q=1;q<5;q++){ const f=q/6; ctx.beginPath(); ctx.arc(x+Math.sin(f*3+time*3)*sw*f+2.5,y-L*f,2*(1-f)+0.8,0,7); ctx.fill(); } } } }
 function krkHud(){ const K=player.krk; if(!K) return; const W=VW, H=VH; if(K.ph==='under'){ const a=Math.min(0.75,K.t*1.5); ctx.fillStyle='rgba(10,40,80,'+a.toFixed(3)+')'; ctx.fillRect(0,0,W,H); return; }
-  if(K.ph==='grab'&&K.str){ const dev=inDev()==='pad'?'Ⓐ':(twoP&&HUMANS.indexOf(ACT)===1?'/':'Space'), fs=clamp(W/22,22,40), g=K.g/KRK_NEED, left=Math.max(0,3-K.t); ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='900 '+fs+'px "Malgun Gothic",sans-serif'; const s=1+0.08*Math.sin(time*30); ctx.translate(W/2,H*0.3); ctx.scale(s,s); ctx.lineWidth=6; ctx.strokeStyle='#000'; const txt=dev+' '+tr('마구 눌러!'); ctx.strokeText(txt,0,0); ctx.fillStyle='#ffeb3b'; ctx.fillText(txt,0,0); ctx.restore();
+  if(K.ph==='grab'&&K.str){ const dev=inDev()==='pad'?'Ⓐ':inDev()==='touch'?'👊':(twoP?(gp.dev&&KB_MAP[gp.dev]?keyName(KB_MAP[gp.dev].atk[0]):'Ⓐ'):keyName(BIND[SOLO_LAY].atk[0])), fs=clamp(W/22,22,40), g=K.g/KRK_NEED, left=Math.max(0,3-K.t); ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='900 '+fs+'px "Malgun Gothic",sans-serif'; const s=1+0.08*Math.sin(time*30); ctx.translate(W/2,H*0.3); ctx.scale(s,s); ctx.lineWidth=6; ctx.strokeStyle='#000'; const txt=dev+' '+tr('마구 눌러!'); ctx.strokeText(txt,0,0); ctx.fillStyle='#ffeb3b'; ctx.fillText(txt,0,0); ctx.restore();
     const bw=Math.min(320,W*0.5), bx=W/2-bw/2, by=H*0.3+fs; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(bx-3,by-3,bw+6,18); ctx.fillStyle=g>0.75?'#76ff03':'#ffca28'; ctx.fillRect(bx,by,bw*g,12); ctx.fillStyle='#fff'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center'; ctx.fillText(left.toFixed(1)+'s',W/2,by+28); ctx.textAlign='left'; } }
 /* 😄 배치4 (72): 2인 — 두 플레이어가 한동안 떨어져 있다가 만나면 상태(수배·파란별·경찰복·군복·쿵후·옷)에 맞춘 짧은 농담 (게임은 멈추지 않음) */
 const BANTER={"copvsrob":[[["날 체포할 거야, 친구?","Gonna arrest me, buddy?","¿Me vas a arrestar, compadre?","Vai me prender, parceiro?"],["오늘은 아니고, 내일은 몰라.","Not today. Tomorrow, maybe.","Hoy no, mañana sí.","Hoje não. Amanhã, talvez."]],[["그 배지 진짜야?","Is that badge even real?","¿Esa placa es de verdad?","Esse distintivo é de verdade?"],["네 수배 전단만큼 진짜지.","As real as your wanted poster.","Tan real como tu cartel de 'Se busca'.","Tão real quanto seu cartaz de procurado."]],[["경찰 아저씨, 길 좀 비켜 줘요.","Officer, could you step aside?","Oficial, ¿me deja pasar?","Seu guarda, dá licença?"],["별 세 개 달고 어디 가시나?","Where are you going with three stars?","¿A dónde vas con tres estrellas?","Aonde vai com três estrelas?"]]],"crime":[[["우리 둘 다 수배 중이네.","We're both wanted.","Los dos estamos buscados.","Nós dois somos procurados."],["그럼 사진이라도 같이 찍자.","Then let's take a photo together.","Entonces tomémonos una foto juntos.","Então vamos tirar uma foto juntos."]],[["경찰이 우릴 너무 좋아해.","The cops really love us.","La policía nos quiere demasiado.","A polícia ama a gente demais."],["사인이라도 해 줄까?","Should we sign autographs?","¿Les damos autógrafos?","Vamos dar autógrafos?"]],[["오늘 계획은?","What's the plan today?","¿Cuál es el plan hoy?","Qual é o plano hoje?"],["도망. 내일 계획도 도망.","Run. Tomorrow's plan: run.","Correr. Mañana también: correr.","Correr. Amanhã também: correr."]]],"heroes":[[["안녕, 동네 영웅!","Hey, neighbourhood hero!","¡Hola, héroe del barrio!","Oi, herói do bairro!"],["망토는 세탁소에 맡겼어.","My cape's at the dry cleaner.","Mi capa está en la tintorería.","Minha capa está na lavanderia."]],[["우리 너무 착한 거 아냐?","Aren't we a little too nice?","¿No somos demasiado buenos?","A gente não é bonzinho demais?"],["착한 척하느라 힘들어 죽겠다.","Being good is exhausting.","Ser bueno cansa muchísimo.","Ser bonzinho cansa demais."]],[["엘 토로가 우릴 질투하겠어.","El Toro must be jealous of us.","El Toro debe tener celos de nosotros.","O El Toro deve ter ciúmes da gente."],["사인 연습 좀 해 둬.","Better practise your autograph.","Practica tu autógrafo.","Treina seu autógrafo."]]],"army":[[["군복 잘 어울리네, 병사!","Nice uniform, soldier!","¡Qué buen uniforme, soldado!","Belo uniforme, soldado!"],["경례는 생략해도 돼.","At ease. Skip the salute.","Descanse. Sin saludo.","À vontade. Sem continência."]],[["점호 늦지 마!","Don't be late for roll call!","¡No llegues tarde a la lista!","Não se atrase pra chamada!"],["점호는 내 인생의 적이야.","Roll call is my nemesis.","La lista es mi peor enemiga.","A chamada é minha inimiga."]]],"kungfu":[[["사형! 인사드립니다!","Senior brother! Greetings!","¡Hermano mayor! ¡Saludos!","Irmão mais velho! Saudações!"],["…그 인사, 장난이지?","...You're joking with that bow, right?","…Esa reverencia es broma, ¿no?","...Essa reverência é brincadeira, né?"]],[["아타타타!","Atatata!","¡Atatata!","Atatata!"],["목인장이나 치러 가라.","Go punch a wooden dummy.","Ve a golpear un muñeco de madera.","Vai bater num boneco de madeira."]]],"outfit":[[["오, 옷 새로 샀어?","Ooh, new clothes?","Uy, ¿ropa nueva?","Opa, roupa nova?"],["멋은 공짜가 아니거든.","Style isn't free.","El estilo no es gratis.","Estilo não é de graça."]],[["그 옷 입고 싸울 수 있어?","Can you even fight in that?","¿Puedes pelear con eso puesto?","Dá pra brigar com isso?"],["난 멋있게 지는 편이야.","I lose in style.","Yo pierdo con estilo.","Eu perco com estilo."]]],"generic":[[["또 만났네, 친구!","We meet again, friend!","¡Otra vez tú, amigo!","Você de novo, amigo!"],["이 도시는 너무 좁아.","This city is too small.","Esta ciudad es muy chiquita.","Essa cidade é pequena demais."]],[["배고프다. 타코 먹을래?","I'm hungry. Tacos?","Tengo hambre. ¿Tacos?","Tô com fome. Tacos?"],["네가 사면.","If you're paying.","Si tú pagas.","Se você pagar."]],[["오늘 날씨 끝내준다.","Great weather today.","Qué buen clima hoy.","Que tempo bom hoje."],["괴물만 안 나오면.","As long as no monster shows up.","Mientras no salga un monstruo.","Desde que não apareça um monstro."]],[["너 차 어디 있어?","Where's your car?","¿Dónde está tu carro?","Cadê seu carro?"],["어제 그 '내 차'는 원래 남의 차였어.","Yesterday's 'my car' was someone else's.","El 'mi carro' de ayer era de otro.","O 'meu carro' de ontem era de outro."]],[["우리 언제 철들까?","When do we grow up?","¿Cuándo vamos a madurar?","Quando a gente vai crescer?"],["다음 생에.","Next life.","En la otra vida.","Na próxima vida."]]]};
@@ -11910,13 +11988,13 @@ function shoulderBump(){ const R=13;   // 멈추지 않고 '툭' 스치며 지�
     const ov=R-d, ux=dx/d, uy=dy/d, k=p.vendor?0.25:0.75; if(!circleSolid(p.x+ux*ov*k,p.y+uy*ov*k,7)){ p.x+=ux*ov*k; p.y+=uy*ov*k; }
     if(!circleSolid(player.x-ux*ov*0.3,player.y-uy*ov*0.3,8)){ player.x-=ux*ov*0.3; player.y-=uy*ov*0.3; }
     if(time>(p.bumpT||0)){ p.bumpT=time+1.5; sfx('bump',p.x,p.y); puff(player.x+ux*8,player.y+uy*8,2,'rgba(255,255,255,.5)',40,0.2,2);
-      p.bumpN=(time-(p.bumpAt||-99)<8?(p.bumpN||0):0)+1; p.bumpAt=time; const run=K('ShiftLeft')||K('ShiftRight')||(gp.on&&(gp.lm>0.9||gp.LS));
+      p.bumpN=(time-(p.bumpAt||-99)<8?(p.bumpN||0):0)+1; p.bumpAt=time; const run=actDown('run')||(gp.on&&(gp.lm>0.9||gp.LS));
       const mad=!(player.duty||fakeCopOn())&&!p.vendor&&!p.criminal&&!p.robber&&!p.armed&&!p.brawler&&Math.random()<(run?0.22:0.06)+(p.bumpN-1)*0.35;   // 😠 뛰다가 치거나 같은 사람을 또 치면 화냄 (👮 경찰복이면 절대 안 화냄)
       if(mad){ p.bumpMad=true; p.fought=true; p.angry=10; p.angryAt=ACT; p.brawler=true; p.flee=0; p.stop=false; maybeRage(p); pedTalk(p,['¡Oye! ¿Qué te pasa?','¡Ahora verás!','¡Fíjate, idiota!'][(Math.random()*3)|0],0); }
       else if(!p.talk&&Math.random()<0.45) pedTalk(p,BUMP_LINES[(Math.random()*BUMP_LINES.length)|0],0); } }
   for(const H of HEROES){ if(!H.alive||H.grab||H.dashT>0||H.fin||H.seq) continue; const R2=15, dx=H.x-player.x, dy=H.y-player.y; if(Math.abs(dx)>R2||Math.abs(dy)>R2) continue; const d=Math.hypot(dx,dy); if(d>=R2||d<0.01) continue;   // 🥊 히어로와도 어깨빵
     const ov=R2-d, ux=dx/d, uy=dy/d; if(!circleSolid(H.x+ux*ov*0.45,H.y+uy*ov*0.45,7)){ H.x+=ux*ov*0.45; H.y+=uy*ov*0.45; } if(!circleSolid(player.x-ux*ov*0.45,player.y-uy*ov*0.45,8)){ player.x-=ux*ov*0.45; player.y-=uy*ov*0.45; }
-    if(time>(H.bumpT||0)){ H.bumpT=time+1.5; sfx('bump',H.x,H.y); puff(player.x+ux*8,player.y+uy*8,2,'rgba(255,255,255,.5)',40,0.2,2); const run=K('ShiftLeft')||K('ShiftRight')||(gp.on&&(gp.lm>0.9||gp.LS));
+    if(time>(H.bumpT||0)){ H.bumpT=time+1.5; sfx('bump',H.x,H.y); puff(player.x+ux*8,player.y+uy*8,2,'rgba(255,255,255,.5)',40,0.2,2); const run=actDown('run')||(gp.on&&(gp.lm>0.9||gp.LS));
       if(stars===0||relOf(H,ACT)!=='enemy') dlSay(H,'bump_hero.'+H.kind+'.friendly')||heroSay(H,'¡Cuidado, amigo!');   // 수배가 없으면(또는 아군이면) 절대 싸움으로 번지지 않음
       else if(!(H.tgt&&H.tgt.kind==='human'&&H.tgt.o===ACT) && Math.random()<(run?0.7:0.4)){ H.aggro=ACT; H.aggroT=12; dlSay(H,'bump_hero.'+H.kind+'.annoyed')||heroSay(H,'¡Me empujaste, criminal!'); }
       else heroSay(H,'¡Fíjate, delincuente!'); } }
@@ -11947,7 +12025,7 @@ function tutNext(){ const U=player.tut; if(!U||U.t<0.35) return; const P=TUTS[U.
 function tutPrev(){ const U=player.tut; if(!U||U.t<0.25||U.page<=0) return; U.page--; U.t=60; sfx('tick'); }   // 이전 장 (글자는 바로 다 보임)
 function tutSkip(){ if(player.tut && player.tut.t>0.25) tutClose(); }
 function tutClose(){ const q=player.tutQ; player.tut=null; if(q&&q.length){ const k=q.shift(); player.tut={key:k,page:0,t:0,dev:tutDev()}; } if(!twoP) for(const k in keys) keys[k]=false; mouseDown=false; }
-function tutFull(U){ return TUTS[U.key].pages[U.page].l.join('').length; }
+function tutFull(U){ return TUTS[U.key].pages[U.page].l.map(l=>tutFill(l,U.dev)).join('').length; }   /* FIX19: 키 이름을 채운 뒤 길이 (키 이름이 {자리}보다 짧으면 '다음'이 안 넘어가던 것) */
 function tutPoll(){ if(!tutOn||state!=='play'||!player.alive&&player.alive!==undefined) return; const S=player.tutSeen||(player.tutSeen={}), c=player.car;
   if(c){ if(c.tank){ if(!S.tank) tutShow('tank'); } else if(c.air){ if(!S.air) tutShow('air'); } else if(!S.car) tutShow('car'); }
   for(let i=1;i<=3;i++) if(player.owned[i]&&!S['w'+i]) tutShow('w'+i);
@@ -12032,6 +12110,7 @@ function drawTutBox(U,x,y,w,h,dt,fadeK){ if(!twoP) U.dev=inDev();   /* 1인: 입
   const K=TUT_KEYS[U.dev]||TUT_KEYS.kb1, last=U.page===D.pages.length-1; g.textAlign='right'; g.font=Math.round(13*s)+'px "Malgun Gothic",sans-serif'; g.fillStyle='rgba(255,255,255,.75)';
   g.fillText((U.page>0?'['+K.prev+'] 이전   ':'')+(typing?'':(Math.floor(U.t*2)%2?'▶ ':'▷ '))+'['+K.next+'] '+(last?'시작!':'다음')+'   ['+K.skip+'] 건너뛰기',bx+bw-14*s,by+bh-12*s);
   g.textAlign='left'; g.fillText(D.pages.map((_,i)=>i===U.page?'●':'○').join(' '),bx+18*s,by+bh-12*s);
+  if(U.dev==='touch'&&!twoP){ const sw=120, sh=38, sx=x+w-sw-12, sy=y+12; g.fillStyle='rgba(255,255,255,.14)'; g.fillRect(sx,sy,sw,sh); g.strokeStyle='#ffd84a'; g.lineWidth=2; g.strokeRect(sx+1,sy+1,sw-2,sh-2); g.fillStyle='#fff'; g.font='bold 15px "Malgun Gothic",sans-serif'; g.textAlign='center'; g.fillText('건너뛰기 ✕',sx+sw/2,sy+25); TOUCH.tutBtn={x:sx,y:sy,w:sw,h:sh}; }   /* 📱 FIX19: 탭 = 다음 · 왼쪽 탭 = 이전 */
   g.restore(); }
 function drawTutorials(){ const W=innerWidth, H=innerHeight; ctx.save(); ctx.setTransform(DPR,0,0,DPR,0,0); const dt=Math.min(0.05,kRealDt||0.016);
   if(!twoP){ if(player&&player.tut) drawTutBox(player.tut,0,0,W,H,paused?0:dt,0); }
@@ -12040,11 +12119,11 @@ function drawTutorials(){ const W=innerWidth, H=innerHeight; ctx.save(); ctx.set
 function tutBlock1P(){ return !twoP && !!(player&&player.tut); }
 // 1인 키보드·마우스: 튜토리얼이 떠 있으면 다른 입력보다 먼저 받음
 addEventListener('keydown',e=>{ if(!tutBlock1P()||paused) return; if(e.repeat){ e.preventDefault(); e.stopImmediatePropagation(); return; }
-  if(['Space','Enter','NumpadEnter','KeyE','ArrowRight','KeyD'].includes(e.code)){ e.preventDefault(); e.stopImmediatePropagation(); tutNext(); }
+  if(['Space','Enter','NumpadEnter','KeyE','ArrowRight','KeyD'].includes(e.code)||actIs('atk',e.code)||actIs('enter',e.code)){ e.preventDefault(); e.stopImmediatePropagation(); tutNext(); }
   else if(['ArrowLeft','KeyA'].includes(e.code)){ e.preventDefault(); e.stopImmediatePropagation(); tutPrev(); }
   else if(e.code==='Escape'||e.code==='Backspace'){ e.preventDefault(); e.stopImmediatePropagation(); tutSkip(); }
   else if(!/^F\d+$/.test(e.code)){ e.preventDefault(); e.stopImmediatePropagation(); } },true);
-addEventListener('mousedown',e=>{ if(!tutBlock1P()||paused) return; e.preventDefault(); e.stopImmediatePropagation(); tutNext(); },true);
+addEventListener('mousedown',e=>{ if(!tutBlock1P()||paused||TOUCH.synth) return; e.preventDefault(); e.stopImmediatePropagation(); tutNext(); },true);
 // 💾 저장 파일 내보내기·가져오기 (파일로 연 게임 ↔ 서버로 연 게임은 저장 공간이 따로라서 옮길 때 사용)
 function saveIO(){ const all={}; try{ for(let i=0;i<localStorage.length;i++){ const k=localStorage.key(i); if(k&&k.startsWith('miniGTA2D')) all[k]=localStorage.getItem(k); } }catch(e){}
   const has=Object.keys(all).some(k=>/slot/i.test(k));
@@ -12074,10 +12153,12 @@ function pollPausePads(){ let pads=[]; try{ pads=navigator.getGamepads?navigator
     else if(edge(9) && canPause()) setPause(!paused);
     else if(paused){ if(up&&!pr.up) pauseMove(-1); if(dn&&!pr.dn) pauseMove(1); if(edge(0)) pauseDo(); if(edge(1)) setPause(false); }   // 십자키·스틱 ↑↓ 고르기 · A 실행 · B 계속
     for(const i of [0,1,9]) pr[i]=B(i); pr.up=up; pr.dn=dn; } }
-function pauseClick(x,y){ for(const b of pauseBtns) if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ b.fn(); return true; } return false; }
+function pauseClick(x,y){ if(REB&&paused){ rebClick(x,y); return true; } for(const b of pauseBtns) if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ b.fn(); return true; } return false; }
 function drawPauseUI(){ const W=innerWidth, H=innerHeight; ctx.save(); ctx.setTransform(DPR,0,0,DPR,0,0); ctx.textAlign='center'; ctx.textBaseline='middle'; pauseBtns=[];
   if(PADLOST&&paused){ try{ drawPadLost(W,H); }catch(e){} ctx.restore(); return; }
   if(!canPause()){ ctx.restore(); return; }
+  if(REB&&paused){ drawRebind(W,H); ctx.restore(); return; }
+  if(!paused&&TOUCH.on){ ctx.restore(); return; }   /* 📱 터치: 화면 버튼의 ⏸ 사용 */
   if(!paused){ const bx=W/2-18, by=6; ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(bx,by,36,28); ctx.fillStyle='#fff'; ctx.fillRect(bx+12,by+7,4,14); ctx.fillRect(bx+20,by+7,4,14);   // ⏸ 버튼
     pauseBtns.push({x:bx,y:by,w:36,h:28,fn:()=>setPause(true)}); ctx.restore(); return; }
   ctx.fillStyle='rgba(8,10,14,.62)'; ctx.fillRect(0,0,W,H);
@@ -12089,16 +12170,147 @@ function drawPauseUI(){ const W=innerWidth, H=innerHeight; ctx.save(); ctx.setTr
   items.push(['🎮 진동: '+(RUMBLE_ON?'켜짐 (끄기)':'꺼짐 (켜기)'),()=>{ RUMBLE_ON=!RUMBLE_ON; try{ localStorage.setItem('miniGTA2D_rb',RUMBLE_ON?'1':'0'); }catch(e){} if(RUMBLE_ON) forHumans(()=>rumble('fistHit')); }]);
   items.push(['🎮 진동 세기: '+Math.round(RUMBLE_K*100)+'% (바꾸기)',()=>{ const L=[0.25,0.5,0.75,1]; RUMBLE_K=L[(L.indexOf(RUMBLE_K)+1)%L.length]; try{ localStorage.setItem('miniGTA2D_rbk',String(RUMBLE_K)); }catch(e){} forHumans(()=>rumble('fistHit')); }]);   /* FIX7 (7) */
   items.push(['📖 튜토리얼: '+(tutOn?'켜짐 (끄기)':'꺼짐 (켜고 처음부터)'),()=>tutSetOn(!tutOn)]);
+  if(TOUCH.on){ items.push(['📱 버튼 투명도: '+Math.round(TOUCH.op*100)+'% (바꾸기)',()=>{ TOUCH.op=TOUCH_OPS[(TOUCH_OPS.indexOf(TOUCH.op)+1)%TOUCH_OPS.length]; touchSave(); }]); items.push(['📱 버튼 크기: '+['작게 (85%)','보통 (100%)','크게 (120%)'][Math.max(0,TOUCH_SZS.indexOf(TOUCH.sz))]+' (바꾸기)',()=>{ TOUCH.sz=TOUCH_SZS[(TOUCH_SZS.indexOf(TOUCH.sz)+1)%TOUCH_SZS.length]; touchSave(); }]); }
+  else items.push(['⌨️ 키 설정 (배치 · 바꾸기)',()=>openRebind()]);   /* ⌨️ FIX19 (74) */
   if(twoP && state==='play') items.push(['👋 2P 나가기 (1인으로)',()=>{ setPause(false); leave2P(); }]);
   items.push(['🏠 저장하고 타이틀 화면으로',()=>{ setPause(false); if(state==='play') saveGame(true); noSave=true; goMainMenu(); }]);
   if(pauseSel>=items.length) pauseSel=items.length-1;
-  const n=items.length, step=Math.max(40,Math.min(60,(H-150)/n)), bh=step-10, top=Math.max(110,(H-(n*step+110))/2+110);   // 📐 항목이 많거나 화면이 작아도 다 들어가게
-  ctx.fillStyle='#ffd84a'; ctx.font='bold '+Math.round(step>52?54:40)+'px "Malgun Gothic",sans-serif'; ctx.fillText('⏸ 일시정지',W/2,top-78);
-  ctx.fillStyle='#ccc'; ctx.font='15px "Malgun Gothic",sans-serif'; ctx.fillText((inDev()==='pad'?'🎮 십자키 ↑↓ 고르기 · A 선택 · B / Start 계속하기':'⌨️ ↑↓ 고르기 · Enter 선택 · Esc / P 계속하기 · 🖱️ 클릭'),W/2,top-34);
-  pauseItems=items; items.forEach(([t,fn],k)=>{ const w=320,h=bh,x=W/2-w/2,y=top+k*step, sel=k===pauseSel; ctx.fillStyle=sel?'#2e7d32':'rgba(255,255,255,.12)'; ctx.fillRect(x,y,w,h); ctx.strokeStyle=sel?'#ffd84a':'rgba(255,255,255,.35)'; ctx.lineWidth=sel?3:1; ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
+  const n=items.length, cols=(TOUCH.on&&n*40+150>H)?2:1, rows=Math.ceil(n/cols), step=cols>1?Math.max(30,Math.min(56,(H-96)/rows)):Math.max(40,Math.min(60,(H-150)/n)), bh=step-(cols>1?6:10), top=cols>1?84:Math.max(110,(H-(n*step+110))/2+110);   /* 📱 FIX19: 작은 가로 화면은 두 줄 */   // 📐 항목이 많거나 화면이 작아도 다 들어가게
+  ctx.fillStyle='#ffd84a'; ctx.font='bold '+Math.round(cols>1?28:step>52?54:40)+'px "Malgun Gothic",sans-serif'; ctx.fillText('⏸ 일시정지',W/2,cols>1?26:top-78);
+  ctx.fillStyle='#ccc'; ctx.font='15px "Malgun Gothic",sans-serif'; ctx.fillText((TOUCH.on?'📱 탭해서 고르기':inDev()==='pad'?'🎮 십자키 ↑↓ 고르기 · A 선택 · B / Start 계속하기':'⌨️ ↑↓ 고르기 · Enter 선택 · Esc / P 계속하기 · 🖱️ 클릭'),W/2,cols>1?58:top-34);
+  pauseItems=items; items.forEach(([t,fn],k)=>{ const w=cols>1?Math.min(320,(W-60)/2):320,h=bh,x=cols>1?W/2+(k<rows?-w-10:10):W/2-w/2,y=top+(cols>1?k%rows:k)*step, sel=k===pauseSel; ctx.fillStyle=sel?'#2e7d32':'rgba(255,255,255,.12)'; ctx.fillRect(x,y,w,h); ctx.strokeStyle=sel?'#ffd84a':'rgba(255,255,255,.35)'; ctx.lineWidth=sel?3:1; ctx.strokeRect(x+0.5,y+0.5,w-1,h-1);
     if(sel){ ctx.fillStyle='#ffd84a'; ctx.font='bold 20px sans-serif'; ctx.fillText('▶',x-22,y+h/2+1); }
-    ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(Math.min(19,h*0.45))+'px "Malgun Gothic",sans-serif'; ctx.fillText(t,W/2,y+h/2+1); pauseBtns.push({x,y,w,h,fn}); });
+    ctx.fillStyle='#fff'; ctx.font='bold '+Math.round(Math.min(19,h*0.45))+'px "Malgun Gothic",sans-serif'; ctx.fillText(t,x+w/2,y+h/2+1,w-8); pauseBtns.push({x,y,w,h,fn}); });
   ctx.restore(); }
+// ================== ⌨️ FIX19 (74): 키 바꾸기 화면 (설정 · 일시정지에서 열기) ==================
+// 배치 4개(혼자 방향키 · 혼자 WASD · 2인 1P · 2인 2P) 탭 → 동작 12개 → Enter/클릭 후 새 키 누르기 · 겹치면 ⚠ 표시 · 기본값으로 · 바로 저장(localStorage)
+var rebBtns=[];
+function openRebind(){ if(TOUCH.on) return; REB={prof:SOLO_LAY,sel:0,wait:false,msg:'',msgCol:'#ccc'}; sfx('tick'); }
+function closeRebind(){ REB=null; for(const k in keys) keys[k]=false; sfx('tick'); }
+function rebItems(){ const L=BIND_ACTS.map(a=>({a})); if(REB.prof==='solo'||REB.prof==='soloW') L.push({b:'use'}); L.push({b:'reset'},{b:'close'}); return L; }
+function rebProfMove(d){ const i=BIND_PROFS.indexOf(REB.prof); REB.prof=BIND_PROFS[(i+d+BIND_PROFS.length)%BIND_PROFS.length]; REB.wait=false; REB.msg=''; const n=rebItems().length; if(REB.sel>=n) REB.sel=n-1; sfx('tick'); }
+function rebDo(i){ const it=rebItems()[i]; if(!it) return; REB.sel=i;
+  if(it.a){ REB.wait=true; REB.msg=kt('「{a}」에 쓸 새 키를 누르세요… (Esc 취소)',{a:BIND_NAMES[it.a]}); REB.msgCol='#ffd84a'; sfx('tick'); return; }
+  if(it.b==='use'){ bindSetLay(REB.prof); REB.msg='✔ 혼자 할 때 이 배치를 써요'; REB.msgCol='#9fe39f'; sfx('buy'); return; }
+  if(it.b==='reset'){ bindReset(REB.prof); REB.msg='↺ 기본값으로 되돌렸어요'; REB.msgCol='#9fe39f'; sfx('buy'); return; }
+  closeRebind(); }
+function rebKey(code){ if(!REB) return;
+  if(REB.wait){ if(code==='Escape'){ REB.wait=false; REB.msg=''; sfx('tick'); return; }
+    const it=rebItems()[REB.sel]; if(!it||!it.a){ REB.wait=false; return; }
+    if(BIND_RESERVED.test(code)){ REB.msg='그 키는 쓸 수 없어요 (Esc · Tab · F키 · Ctrl · Alt · P)'; REB.msgCol='#ff8a80'; sfx('empty'); return; }
+    bindSet(REB.prof,it.a,code); REB.wait=false; const C=bindConflicts(REB.prof)[it.a];
+    if(C&&C.length){ REB.msg=kt('⚠ 겹침: {c} — 다른 키로 바꾸는 걸 권해요',{c:C.join(', ')}); REB.msgCol='#ffab40'; sfx('empty'); } else { REB.msg=kt('✔ {a} = {k}',{a:BIND_NAMES[it.a],k:keyName(code)}); REB.msgCol='#9fe39f'; sfx('buy'); } return; }
+  const n=rebItems().length;
+  if(code==='Escape'||code==='Backspace'){ closeRebind(); return; }
+  if(code==='ArrowUp'||code==='KeyW'){ REB.sel=(REB.sel-1+n)%n; sfx('tick'); }
+  else if(code==='ArrowDown'||code==='KeyS'||code==='Tab'){ REB.sel=(REB.sel+1)%n; sfx('tick'); }
+  else if(code==='ArrowLeft'||code==='KeyA') rebProfMove(-1);
+  else if(code==='ArrowRight'||code==='KeyD') rebProfMove(1);
+  else if(code==='Enter'||code==='Space'||code==='NumpadEnter') rebDo(REB.sel); }
+addEventListener('keydown',e=>{ if(!REB) return; e.preventDefault(); e.stopImmediatePropagation(); if(e.repeat) return; rebKey(e.code); },true);
+function rebClick(x,y){ for(const b of rebBtns) if(x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h){ if(b.prof){ REB.prof=b.prof; REB.wait=false; REB.msg=''; const n=rebItems().length; if(REB.sel>=n) REB.sel=n-1; sfx('tick'); } else rebDo(b.i); return true; } return true; }
+function rebPoll(){ if(!REB) return; let pads=[]; try{ pads=navigator.getGamepads?navigator.getGamepads():[]; }catch(e){} for(const p of pads){ if(!p||!p.connected) continue; const B=!!(p.buttons[1]&&p.buttons[1].pressed); if(B&&!REB.padB) { REB.padB=true; closeRebind(); return; } REB.padB=B; } }
+function drawRebind(W,H){ if(!REB) return; rebBtns=[]; const pw=Math.min(860,W-20), ph=Math.min(H-16,600), px=W/2-pw/2, py=Math.max(8,H/2-ph/2), items=rebItems(), C=bindConflicts(REB.prof), B=BIND[REB.prof];
+  ctx.save(); ctx.textBaseline='alphabetic'; ctx.fillStyle='rgba(0,0,0,.6)'; ctx.fillRect(0,0,W,H); ctx.fillStyle='rgba(10,12,30,.98)'; ctx.fillRect(px,py,pw,ph); ctx.strokeStyle='#ffd23a'; ctx.lineWidth=3; ctx.strokeRect(px+1.5,py+1.5,pw-3,ph-3);
+  ctx.textAlign='center'; ctx.fillStyle='#ffd23a'; ctx.font='bold 26px "Malgun Gothic",sans-serif'; ctx.fillText('⌨️ 키 설정',W/2,py+36);
+  const tw=(pw-40)/4; BIND_PROFS.forEach((p,i)=>{ const tx=px+20+i*tw, on=p===REB.prof; ctx.fillStyle=on?'#2e7d32':'rgba(255,255,255,.08)'; ctx.fillRect(tx+3,py+50,tw-6,34); ctx.strokeStyle=on?'#ffd23a':'rgba(255,255,255,.3)'; ctx.lineWidth=on?2:1; ctx.strokeRect(tx+3.5,py+50.5,tw-7,33);
+    ctx.fillStyle='#fff'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; ctx.fillText(BIND_PNAME[p]+(p===SOLO_LAY?' ✔':''),tx+tw/2,py+72,tw-12); rebBtns.push({x:tx+3,y:py+50,w:tw-6,h:34,prof:p}); });
+  const top=py+96, rows=6, rh=Math.min(46,(ph-200)/rows), cw=(pw-40)/2;
+  BIND_ACTS.forEach((a,i)=>{ const col=i<rows?0:1, r=i%rows, x=px+20+col*cw, y=top+r*rh, sel=REB.sel===i, bad=C[a]&&C[a].length;
+    ctx.fillStyle=sel?(REB.wait?'rgba(255,216,74,.28)':'rgba(255,210,58,.14)'):'rgba(255,255,255,.04)'; ctx.fillRect(x+3,y,cw-6,rh-6); if(sel){ ctx.strokeStyle='#ffd23a'; ctx.lineWidth=2; ctx.strokeRect(x+3,y,cw-6,rh-6); }
+    ctx.textAlign='left'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.fillStyle=bad?'#ffab40':'#ddd'; ctx.fillText((bad?'⚠ ':'')+BIND_NAMES[a],x+12,y+rh/2+2,cw*0.5);
+    ctx.textAlign='right'; ctx.font='bold 15px "Malgun Gothic",sans-serif'; ctx.fillStyle=sel&&REB.wait?'#ffd84a':'#fff'; ctx.fillText(sel&&REB.wait?'…':B[a].map(keyName).join('  /  '),x+cw-14,y+rh/2+2,cw*0.45); rebBtns.push({x:x+3,y,w:cw-6,h:rh-6,i}); });
+  const by=top+rows*rh+8, btn=items.slice(BIND_ACTS.length), bw=Math.min(230,(pw-40)/btn.length-10); let bx=W/2-(btn.length*(bw+10)-10)/2;
+  btn.forEach((it,k)=>{ const i=BIND_ACTS.length+k, sel=REB.sel===i, t=it.b==='use'?(REB.prof===SOLO_LAY?'✔ 혼자 할 때 쓰는 중':'👤 혼자 할 때 이 배치 쓰기'):it.b==='reset'?'↺ 기본값으로':'✖ 닫기';
+    ctx.fillStyle=it.b==='close'?'#5a1414':it.b==='reset'?'#37474f':'#1b5e20'; ctx.fillRect(bx,by,bw,34); ctx.strokeStyle=sel?'#ffd23a':'rgba(255,255,255,.35)'; ctx.lineWidth=sel?3:1; ctx.strokeRect(bx+0.5,by+0.5,bw-1,33);
+    ctx.textAlign='center'; ctx.fillStyle='#fff'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.fillText(t,bx+bw/2,by+22,bw-8); rebBtns.push({x:bx,y:by,w:bw,h:34,i}); bx+=bw+10; });
+  ctx.textAlign='center'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.fillStyle=REB.msgCol||'#ccc'; ctx.fillText(REB.msg||'',W/2,by+58,pw-30);
+  const all=[]; for(const a in C) all.push(BIND_NAMES[a]); ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillStyle=all.length?'#ffab40':'#8a8';
+  ctx.fillText(all.length?kt('⚠ 겹치는 키가 있어요: {l}',{l:all.join(', ')}):'✔ 겹치는 키 없음 · 숫자패드 · 내비 키 없이 모두 됨',W/2,by+78,pw-30);
+  ctx.fillStyle='#999'; ctx.fillText(kt('↑↓ 고르기 · ←→ 배치 바꾸기 · Enter 새 키 · Esc 닫기 · 🖱️ 클릭 · 상점 숫자: {s} · 공용 Esc/Tab/F1/Ctrl+M·B·V는 고정',{s:shopName(REB.prof)}),W/2,py+ph-12,pw-30);
+  ctx.restore(); }
+
+// ================== 📱 FIX19 (75): 모바일 — 가로 화면 + 반투명 화면 게임패드 ==================
+// 터치 기기(pointer: coarse · ontouchstart · maxTouchPoints)면 켜짐. 왼쪽 아래 = 떠오르는 조이스틱(끝까지 밀면 달리기) · 오른쪽 아래 = 공격(가장 큼)·타기·무기·달리기
+// 탈것: 경적 + ▲▼(비행 상승·하강 · 탱크 포신) · 가게 앞: 1~n 번호 · 위: ⏸ 일시정지 · 🗺️ 지도 · 세로 화면이면 멈추고 '가로로 돌려 주세요'
+// 입력은 가상 컨트롤러(touchPad)로 pollGamepad에 들어가서 게임 로직은 컨트롤러와 똑같이 동작 · 2인은 숨김
+const TOUCH_OPS=[0.25,0.4,0.55,0.7], TOUCH_SZS=[0.85,1,1.2];
+const TPAD={index:-2,connected:true,id:'touch',buttons:Array.from({length:17},()=>({pressed:false,value:0})),axes:[0,0,0,0]};
+function touchDetect(){ try{ return !!((typeof matchMedia==='function'&&matchMedia('(pointer: coarse)').matches)||('ontouchstart' in window)||((typeof navigator!=='undefined'&&navigator.maxTouchPoints)>0)); }catch(e){ return false; } }
+function touchEnable(){ if(TOUCH.on) return; TOUCH.on=true; try{ const o=JSON.parse(localStorage.getItem('miniGTA2D_touch')||'null'); if(o){ if(TOUCH_OPS.indexOf(o.op)>=0) TOUCH.op=o.op; if(TOUCH_SZS.indexOf(o.sz)>=0) TOUCH.sz=o.sz; } }catch(e){}
+  try{ document.documentElement.classList.add('touch'); }catch(e){} DPR_CAP=Math.min(DPR_CAP,1.5); try{ resize(); }catch(e){} LAST_IN='touch'; }
+function touchSave(){ try{ localStorage.setItem('miniGTA2D_touch',JSON.stringify({op:TOUCH.op,sz:TOUCH.sz})); }catch(e){} }
+function touchVib(ms){ try{ if(RUMBLE_ON&&navigator.vibrate) navigator.vibrate(ms||12); }catch(e){} }
+function touchFirst(){ if(TOUCH.first) return; TOUCH.first=true; try{ initAudio(); if(AC&&AC.resume) AC.resume(); }catch(e){}
+  try{ const d=document.documentElement, rq=d.requestFullscreen||d.webkitRequestFullscreen, lock=()=>{ try{ const o=screen.orientation; if(o&&o.lock){ const q=o.lock('landscape'); if(q&&q.catch) q.catch(()=>{}); } }catch(e){} };
+    if(rq&&!(document.fullscreenElement||document.webkitFullscreenElement)){ const q=rq.call(d); if(q&&q.then) q.then(lock).catch(()=>{}); else lock(); } else lock(); }catch(e){} }
+const TLB={atk:['공격','Attack','Atacar','Atacar'],enter:['타기','Use','Usar','Usar'],weap:['무기','Weapon','Arma','Arma'],run:['달리기','Run','Correr','Correr'],horn:['경적','Horn','Claxon','Buzina'],up:['상승','Up','Subir','Subir'],down:['하강','Down','Bajar','Descer'],tu:['포신','Turret','Cañón','Torre'],move:['이동','Move','Mover','Mover']};
+function tlb(k){ const T=TLB[k]; if(!T) return k; return LANG==='ko'?T[0]:(T[I18N_IDX[LANG]+1]||T[1]); }   /* 화면 버튼 글자 (짧은 낱말은 번역표에 넣으면 다른 문장 조각 번역을 건드려서 따로 둠) */
+function touchS(){ return TOUCH.sz*clamp(Math.min(innerWidth,innerHeight)/390,0.8,1.5); }
+function touchCtx(){ const c=player&&player.car, P=state==='play'?uiPanel():null; return {c,air:!!(c&&c.air),tank:!!(c&&c.tank),P}; }
+/* 버튼 자리 (화면 CSS 픽셀) — 매 프레임 다시 계산 (화면 크기·설정·탈것·가게에 따라) */
+function touchLayout(){ const W=innerWidth, H=innerHeight, S=touchS(), X=touchCtx(), L=[];
+  L.push({id:'atk',x:W-78*S,y:H-82*S,r:46*S,ic:'👊',lb:tlb('atk')});
+  L.push({id:'enter',x:W-172*S,y:H-50*S,r:31*S,ic:'✋',lb:tlb('enter')});
+  L.push({id:'weap',x:W-58*S,y:H-186*S,r:29*S,ic:'🔄',lb:tlb('weap')});
+  L.push({id:'run',x:W-150*S,y:H-148*S,r:29*S,ic:'🏃',lb:tlb('run'),hold:1});
+  if(X.c){ L.push({id:'horn',x:W-252*S,y:H-46*S,r:26*S,ic:'📯',lb:X.c.air==='heli'&&(X.c.army||X.c.armyHeli)?'EMP':tlb('horn')});
+    if(X.air||X.tank){ L.push({id:'up',x:W-248*S,y:H-178*S,r:25*S,ic:'▲',lb:tlb(X.tank?'tu':'up'),hold:1}); L.push({id:'down',x:W-248*S,y:H-118*S,r:25*S,ic:'▼',lb:tlb(X.tank?'tu':'down'),hold:1}); } }
+  if(X.P){ const n=Math.min(7,X.P.n), r=22*S, gap=52*S, x0=W*0.58-(n-1)*gap/2; for(let i=0;i<n;i++) L.push({id:'n'+(i+1),x:x0+i*gap,y:H-150*S-(X.c?60*S:0),r,ic:String(i+1),lb:'',tap:1,n:i+1}); }
+  L.push({id:'pause',x:W/2-30*S,y:26*S,r:22*S,ic:'⏸',lb:'',tap:1}); L.push({id:'map',x:W/2+30*S,y:26*S,r:22*S,ic:'🗺️',lb:'',tap:1});
+  TOUCH.btns=L; return L; }
+function touchHit(x,y){ for(const b of TOUCH.btns){ const dx=x-b.x, dy=y-b.y; if(dx*dx+dy*dy<=(b.r*1.15)*(b.r*1.15)) return b; } return null; }
+function touchTap(b){ touchVib(14); if(b.id==='pause'){ setPause(true); return; } if(b.id==='map'){ cycleMinimap(); return; } if(b.n){ const P=uiPanel(); if(P&&b.n<=P.n){ P.ok(b.n); sfx('tick'); } } }
+function touchPlayable(){ return state==='play' && !paused && !PADLOST && !TOUCH.rot && !twoP && !(player&&player.tut); }
+function touchPad(){ const b=TPAD.buttons, B=TOUCH.btn, set=(i,v)=>{ b[i].pressed=!!v; b[i].value=v?1:0; };
+  for(let i=0;i<17;i++) set(i,false); const c=player&&player.car, air=!!(c&&c.air), plainCar=!!(c&&!c.air&&!c.tank);
+  if(touchPlayable()){ set(0,B.atk&&!plainCar); set(1,B.atk&&plainCar); set(2,B.enter); set(3,B.horn); set(5,B.weap); set(10,B.run); set(7,air&&B.up); set(6,air&&B.down); }
+  let ax=0, ay=0; const S=TOUCH.stick; if(S&&touchPlayable()){ const R=TOUCH.stickR||60; ax=clamp((S.x-S.ox)/R,-1,1); ay=clamp((S.y-S.oy)/R,-1,1); const m=Math.hypot(ax,ay); if(m>1){ ax/=m; ay/=m; } }
+  TPAD.axes[0]=ax; TPAD.axes[1]=ay; return TPAD; }
+function touchSynth(type,x,y){ TOUCH.synth=true; try{ const ev=new MouseEvent(type,{clientX:x,clientY:y,button:0,buttons:type==='mouseup'?0:1,bubbles:true,cancelable:true}); (type==='mouseup'?window:cv).dispatchEvent(ev); }catch(e){} TOUCH.synth=false; }
+function touchStart(e){ if(e.cancelable) e.preventDefault(); touchEnable(); LAST_IN='touch'; const now=performance.now();
+  for(const t of e.changedTouches){ const x=t.clientX, y=t.clientY, F={id:t.identifier,kind:'none',x,y,ox:x,oy:y};
+    if(TOUCH.rot){ TOUCH.fingers.set(t.identifier,F); continue; }
+    if(PADLOST){ padLostKey(); TOUCH.fingers.set(t.identifier,F); continue; }
+    if(state==='play' && !paused && player && player.tut && !twoP){ const S=TOUCH.tutBtn; if(S&&x>=S.x&&x<=S.x+S.w&&y>=S.y&&y<=S.y+S.h) tutSkip(); else if(x<innerWidth*0.22) tutPrev(); else tutNext(); touchVib(8); TOUCH.fingers.set(t.identifier,F); continue; }
+    if(!touchPlayable()){ F.kind='mouse'; TOUCH.fingers.set(t.identifier,F); touchSynth('mousedown',x,y); continue; }
+    touchLayout(); const b=touchHit(x,y);
+    if(b){ F.kind='btn'; F.b=b.id; TOUCH.fingers.set(t.identifier,F); if(b.tap) touchTap(b); else { TOUCH.btn[b.id]=true; touchVib(12); } continue; }
+    if(shopButtons&&shopButtons.length){ const ux=x/HUD_U, uy=y/HUD_U; if(shopButtons.some(q=>ux>=q.x&&ux<=q.x+q.w&&uy>=q.y&&uy<=q.y+q.h)){ F.kind='mouse'; TOUCH.fingers.set(t.identifier,F); touchSynth('mousedown',x,y); touchSynth('mouseup',x,y); F.kind='none'; continue; } }
+    if(x<innerWidth*0.5 && !TOUCH.stick){ F.kind='stick'; TOUCH.stickR=56*touchS(); TOUCH.stick=F; TOUCH.fingers.set(t.identifier,F); continue; }
+    TOUCH.fingers.set(t.identifier,F); }
+  TOUCH.lastStart=now; }
+function touchMove(e){ if(e.cancelable) e.preventDefault(); for(const t of e.changedTouches){ const F=TOUCH.fingers.get(t.identifier); if(!F) continue; F.x=t.clientX; F.y=t.clientY;
+    if(F.kind==='stick'){ const R=(TOUCH.stickR||56)*1.35, dx=F.x-F.ox, dy=F.y-F.oy, m=Math.hypot(dx,dy); if(m>R){ F.ox=F.x-dx/m*R; F.oy=F.y-dy/m*R; } }   // 손가락이 멀리 가면 조이스틱 받침도 따라옴
+    else if(F.kind==='mouse') { mouseSX=F.x; mouseSY=F.y; } } }
+function touchEnd(e){ if(e.cancelable) e.preventDefault(); for(const t of e.changedTouches){ const F=TOUCH.fingers.get(t.identifier); TOUCH.fingers.delete(t.identifier); if(!F) continue;
+    if(F.kind==='stick'&&TOUCH.stick===F) TOUCH.stick=null; else if(F.kind==='btn'){ let still=false; for(const G of TOUCH.fingers.values()) if(G.kind==='btn'&&G.b===F.b) still=true; if(!still) TOUCH.btn[F.b]=false; } else if(F.kind==='mouse') touchSynth('mouseup',F.x,F.y); }
+  if(e.type==='touchend') touchFirst(); }
+function touchReset(){ TOUCH.fingers.clear(); TOUCH.stick=null; TOUCH.btn={}; }
+if(typeof cv!=='undefined'&&cv.addEventListener){ cv.addEventListener('touchstart',touchStart,{passive:false}); cv.addEventListener('touchmove',touchMove,{passive:false}); cv.addEventListener('touchend',touchEnd,{passive:false}); cv.addEventListener('touchcancel',touchEnd,{passive:false}); }
+if(typeof document!=='undefined'&&document.addEventListener){ document.addEventListener('touchmove',e=>{ if(TOUCH.on&&e.cancelable) e.preventDefault(); },{passive:false}); document.addEventListener('gesturestart',e=>{ if(e.cancelable) e.preventDefault(); }); document.addEventListener('dblclick',e=>{ if(TOUCH.on&&e.cancelable) e.preventDefault(); }); }
+if(touchDetect()) touchEnable();
+/* 매 프레임: 세로 화면이면 멈춤 · 가로로 돌리면 이어서 · 화면 버튼 그리기 (화면 좌표) */
+function touchFrame(){ if(!TOUCH.on) return; const W=innerWidth, H=innerHeight, port=H>W*1.05;
+  if(port&&!TOUCH.rot){ TOUCH.rot=true; touchReset(); if(state==='play'&&!paused&&canPause()){ setPause(true); TOUCH.autoP=true; } }
+  else if(!port&&TOUCH.rot){ TOUCH.rot=false; if(TOUCH.autoP&&paused&&state==='play') setPause(false); TOUCH.autoP=false; }
+  if(!touchPlayable()&&(TOUCH.stick||Object.keys(TOUCH.btn).some(k=>TOUCH.btn[k]))) { TOUCH.stick=null; TOUCH.btn={}; for(const F of TOUCH.fingers.values()) if(F.kind==='stick'||F.kind==='btn') F.kind='none'; }
+  ctx.save(); ctx.setTransform(DPR,0,0,DPR,0,0);
+  if(TOUCH.rot){ ctx.fillStyle='rgba(5,6,12,.94)'; ctx.fillRect(0,0,W,H); const cx=W/2, cy=H*0.42, a=(performance.now()/600)%(Math.PI*2), k=Math.min(1,Math.max(0,Math.sin(a)*1.4))*Math.PI/2;
+    ctx.translate(cx,cy); ctx.rotate(-k); ctx.strokeStyle='#ffd84a'; ctx.lineWidth=4; ctx.strokeRect(-26,-46,52,92); ctx.fillStyle='#ffd84a'; ctx.fillRect(-8,34,16,4); ctx.setTransform(DPR,0,0,DPR,0,0);
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillStyle='#fff'; ctx.font='bold 22px "Malgun Gothic",sans-serif'; ctx.fillText('📱 가로로 돌려 주세요',cx,H*0.66,W-20); ctx.font='14px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; ctx.fillText('게임은 멈춰 있어요 · 돌리면 이어서 해요',cx,H*0.66+30,W-20); ctx.restore(); return; }
+  if(!touchPlayable()){ ctx.restore(); return; }
+  const L=touchLayout(), op=TOUCH.op; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(const b of L){ const on=!!TOUCH.btn[b.id]; ctx.globalAlpha=on?Math.min(1,op+0.35):op; ctx.fillStyle=on?'#ffd84a':b.id==='atk'?'#d84315':b.n?'#1565c0':'#263238'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r*(on?0.94:1),0,7); ctx.fill();
+    ctx.globalAlpha=Math.min(1,op+0.25); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.stroke();
+    ctx.globalAlpha=Math.min(1,op+0.45); ctx.fillStyle='#fff'; ctx.font=(b.n?'bold ':'')+Math.round(b.r*(b.lb?0.7:0.8))+'px "Malgun Gothic",sans-serif'; ctx.fillText(b.ic,b.x,b.y-(b.lb?b.r*0.14:0));
+    if(b.lb){ ctx.font='bold '+Math.round(Math.max(9,b.r*0.3))+'px "Malgun Gothic",sans-serif'; ctx.fillText(b.lb,b.x,b.y+b.r*0.56); } }
+  const S=TOUCH.stick; if(S){ const R=TOUCH.stickR||56, dx=S.x-S.ox, dy=S.y-S.oy, m=Math.hypot(dx,dy), k=m>R?R/m:1, run=m>=R*0.95;
+    ctx.globalAlpha=op; ctx.fillStyle='#263238'; ctx.beginPath(); ctx.arc(S.ox,S.oy,R,0,7); ctx.fill(); ctx.globalAlpha=Math.min(1,op+0.2); ctx.strokeStyle=run?'#ffd84a':'#fff'; ctx.lineWidth=run?4:2; ctx.beginPath(); ctx.arc(S.ox,S.oy,R,0,7); ctx.stroke();
+    ctx.globalAlpha=Math.min(1,op+0.35); ctx.fillStyle=run?'#ffd84a':'#eceff1'; ctx.beginPath(); ctx.arc(S.ox+dx*k,S.oy+dy*k,R*0.42,0,7); ctx.fill(); }
+  else { ctx.globalAlpha=op*0.6; ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.setLineDash([6,6]); const R=46*touchS(), x=110*touchS(), y=H-100*touchS(); ctx.beginPath(); ctx.arc(x,y,R,0,7); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=Math.min(1,op+0.2); ctx.fillStyle='#fff'; ctx.font='bold 12px "Malgun Gothic",sans-serif'; ctx.fillText(tlb('move'),x,y); }
+  ctx.globalAlpha=1; ctx.restore(); }
+function uiFrame(){ try{ rebPoll(); }catch(e){} }
 /* ⚡ FIX17: 글자 미리 굽기 — 한글·한자·가나·이모지를 처음 그릴 때 글꼴 찾기·글자 그리기에 수~수십 ms가 걸려 대사·자막·기합이 처음 뜰 때 멈칫하던 것
    → 게임에 들어 있는 글자를 자주 쓰는 순서로, 화면 밖 작은 캔버스에 프레임마다 조금씩(시작 화면에선 넉넉히) 미리 그려 둠. 게임 화면에는 아무것도 안 그림 */
 const GLYW={st:0,src:'',i:0,cnt:null,q:[],qi:0,g:null};
@@ -12132,6 +12344,8 @@ function frame(now){
   try{ spWatch(); }catch(_){}
   try{ drawTutorials(); }catch(e){ reportErr(e,'tut'); }
   try{ drawPauseUI(); }catch(e){ reportErr(e,'pause'); }
+  try{ touchFrame(); }catch(e){ reportErr(e,'touch'); }
+  try{ uiFrame(); }catch(_){}
   try{ drawErr(); }catch(_){}
 }
 // 화면 분할: 각 플레이어가 고른 쪽(왼쪽/오른쪽)에 그 플레이어의 카메라로 그림
@@ -12154,7 +12368,7 @@ function clockLabel(){ const h=dayT*24, hh=Math.floor(h), mm=Math.floor((h-hh)*6
 let WET=0, rainSrc=null, rainGain=null, dayNum=0;
 // 🪄 번개 지팡이: 에너지를 써서 앞쪽 적에게 번개(최대 3명 연쇄) · 에너지는 천천히 참 · 게임 속 3일 뒤 사라짐 · 들고 있으면 마법사 망토
 function staffOwned(){ return !!(player.owned&&player.owned[6]); }
-function giveStaff(){ player.owned[6]=true; player.staff={energy:100,until:dayNum+3}; player.weapon=6; showBanner('🪄 번개 지팡이 획득! ('+(inDev()==='pad'?'LB/RB':'7번')+' · 3일간)','#bfe3ff',4); sfx('coin'); }
+function giveStaff(){ player.owned[6]=true; player.staff={energy:100,until:dayNum+3}; player.weapon=6; showBanner('🪄 번개 지팡이 획득! ('+KL('weap')+' · 3일간)','#bfe3ff',4); sfx('coin'); }
 function updStaff(dt){ if(!staffOwned()) return; const S=player.staff||(player.staff={energy:100,until:dayNum+3}); S.energy=Math.min(100,S.energy+(time-(S.lastFire||0)>0.8?7:2)*dt);
   if(dayNum>=S.until){ player.owned[6]=false; if(player.weapon===6) player.weapon=0; player.staff=null; showBanner('🪄 지팡이의 힘이 다했어요','#bfe3ff',3); } }
 const STAFF_EVA={ronin:0.45,doctor:0.3,hero:0.15}, STAFF_LOG=[];   /* ⚡ 번개: 로닌 45% 칼로 받아냄(FIX17 71: 15→45 · 감전 중엔 못 막음) · 닥터 30% 안개 회피(15→30) · 히어로 15% */
