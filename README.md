@@ -1,5 +1,7 @@
 # Amigos Paraíso
 
+만든 사람: **백선우** · 20261208
+
 브라우저에서 바로 하는 2D 오픈월드 액션 게임 (한국어 · English · Español · Português).
 
 ▶ **플레이: https://potatowhite.github.io/AmigosParaiso/**
