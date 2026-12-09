@@ -45,6 +45,7 @@ const HANGUL=/[가-힣]/;
 function trBuild(){ const keys=Object.keys(I18N_DATA).filter(k=>HANGUL.test(k)&&!/^\d+일$/.test(k)).sort((a,b)=>b.length-a.length); TR_RE=keys.length?new RegExp(keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null; }
 Object.assign(I18N_DATA,{"헌병 연행": ["MP escort", "Escolta de la PM", "Escolta da PE"], "수배 먼저": ["clear wanted first", "primero quita la búsqueda", "primeiro tire a procura"], "탈주병": ["Rogue", "Prófugo", "Foragido"], "탈영": ["AWOL", "Desertor", "Desertor"], "점호": ["Roll call", "Pase de lista", "Chamada"], "체포 중!": ["Being arrested!", "¡Te arrestan!", "Sendo preso!"], "의심": ["Suspicion", "Sospecha", "Suspeita"]});   /* 📱 b20 모바일 띠 */
 Object.assign(I18N_DATA,{"⚡ 번개 구슬!":["⚡ Lightning orb!","⚡ ¡Orbe de rayo!","⚡ Orbe de raio!"]});   /* ⚡ FIX16 (69) */
+Object.assign(I18N_DATA,{"핸드브레이크 (차)": ["Handbrake (car)", "Freno de mano (auto)", "Freio de mão (carro)"], "핸드브레이크": ["Handbrake", "Freno de mano", "Freio de mão"], "⌨️ {move} 이동 · {atk} 공격/구매 · {enter} 타기 · 차: {hb} 핸드브레이크": ["⌨️ {move} move · {atk} attack/buy · {enter} get in · car: {hb} handbrake", "⌨️ {move} mover · {atk} atacar/comprar · {enter} subir · auto: {hb} freno de mano", "⌨️ {move} mover · {atk} atacar/comprar · {enter} entrar · carro: {hb} freio de mão"], "{run} 달리기 · 차 안 {atkc} 창밖 사격(총) · 비행 {climb}/{desc} 상승·하강 · 탱크 {climb}/{desc} 포신": ["{run} run · in car {atkc} drive-by (gun) · flying {climb}/{desc} climb·descend · tank {climb}/{desc} turret", "{run} correr · en auto {atkc} disparar por la ventana (arma) · vuelo {climb}/{desc} subir·bajar · tanque {climb}/{desc} cañón", "{run} correr · no carro {atkc} atirar pela janela (arma) · voo {climb}/{desc} subir·descer · tanque {climb}/{desc} torre"], "🎮 L스틱 이동(끝까지=달리기) · A 공격/구매(차: 창밖 사격) · X 타기·내리기": ["🎮 L-stick move (push fully = run) · A attack/buy (car: drive-by) · X get in/out", "🎮 Stick izq. mover (a fondo = correr) · A atacar/comprar (auto: disparar por la ventana) · X subir/bajar", "🎮 Analógico esq. mover (até o fim = correr) · A atacar/comprar (carro: atirar pela janela) · X entrar/sair"], "RT/LT 가속·브레이크/후진(비행: 상승·하강) · 십자키 ↑↓ 상점 선택": ["RT/LT gas·brake/reverse (flying: climb·descend) · D-pad ↑↓ shop select", "RT/LT acelerar·frenar/reversa (vuelo: subir·bajar) · Cruceta ↑↓ elegir en tienda", "RT/LT acelerar·frear/ré (voo: subir·descer) · Direcional ↑↓ escolher na loja"], "차 안: 스틱 방향으로 운전 (반대로 당기면 브레이크 → 후진) · RT 가속 · LT 브레이크/후진": ["In a car: drive toward the stick (pull back = brake → reverse) · RT gas · LT brake/reverse", "En auto: maneja hacia el stick (jalar atrás = frenar → reversa) · RT acelerar · LT frenar/reversa", "No carro: dirija para onde o analógico aponta (puxar para trás = frear → ré) · RT acelerar · LT frear/ré"], "차 안 : A 창밖 사격(총) · B 핸드브레이크 · Y 경적(경찰차: 사이렌) · 근무 중 범인 옆 X = 수갑  /  Back : 조작 안내 숨기기": ["In a car: A drive-by (gun) · B handbrake · Y horn (police car: siren) · on duty next to suspect X = cuff  /  Back: hide controls", "En auto: A disparar por la ventana (arma) · B freno de mano · Y claxon (patrulla: sirena) · de servicio junto al sospechoso X = esposar  /  Back: ocultar controles", "No carro: A atirar pela janela (arma) · B freio de mão · Y buzina (viatura: sirene) · em serviço perto do suspeito X = algemar  /  Back: ocultar controles"], "차 안 : {atkc} 창밖 사격 (총을 들고 있을 때) · {hb} 핸드브레이크 · {down} 브레이크·후진 · {horn} 경적 (경찰차: 사이렌 · 군용 헬기: EMP) · 근무 중 범인 옆 {enter} = 수갑": ["In a car: {atkc} drive-by (while holding a gun) · {hb} handbrake · {down} brake·reverse · {horn} horn (police car: siren · army heli: EMP) · on duty next to suspect {enter} = cuff", "En auto: {atkc} disparar por la ventana (con arma) · {hb} freno de mano · {down} frenar·reversa · {horn} claxon (patrulla: sirena · helicóptero militar: EMP) · de servicio junto al sospechoso {enter} = esposar", "No carro: {atkc} atirar pela janela (com arma) · {hb} freio de mão · {down} frear·ré · {horn} buzina (viatura: sirene · helicóptero militar: EMP) · em serviço perto do suspeito {enter} = algemar"], "{rev}로 브레이크, 계속 누르면 후진이야. 내릴 땐 {enter}.": ["{rev} to brake — keep holding to reverse. {enter} to get out.", "{rev} para frenar — mantenlo para ir en reversa. {enter} para bajar.", "{rev} para frear — segure para dar ré. {enter} para sair."], "총을 들고 있으면 {atkc}으로 창밖으로 쏠 수 있어.": ["Holding a gun? {atkc} shoots out the window.", "¿Llevas un arma? {atkc} dispara por la ventana.", "Com uma arma na mão, {atkc} atira pela janela."], "가까운 적을 자동으로 노려. {hb}는 핸드브레이크야, 투코.": ["It auto-aims at the nearest enemy. {hb} is the handbrake, Tuco.", "Apunta solo al enemigo más cercano. {hb} es el freno de mano, Tuco.", "Mira sozinho no inimigo mais próximo. {hb} é o freio de mão, Tuco."], "창밖 사격": ["Drive-by", "Disparar por la ventana", "Atirar pela janela"], "브레이크·후진": ["Brake·reverse", "Frenar·reversa", "Frear·ré"], "LT · 스틱 반대로": ["LT · stick backward", "LT · stick hacia atrás", "LT · analógico para trás"], "⬇ 버튼 · 스틱 반대로": ["⬇ button · stick backward", "Botón ⬇ · stick hacia atrás", "Botão ⬇ · analógico para trás"], "왼쪽 조이스틱 · ⬆⬇ 버튼": ["Left joystick · ⬆⬇ buttons", "Joystick izq. · botones ⬆⬇", "Joystick esq. · botões ⬆⬇"], "👊 공격 버튼 (총)": ["👊 Attack button (gun)", "👊 Botón de ataque (arma)", "👊 Botão de ataque (arma)"], "🅿 버튼": ["🅿 button", "Botón 🅿", "Botão 🅿"], "입어 본 모습": ["Preview", "Vista previa", "Prévia"]});   /* b22 */
 function tr(s){ if(LANG==='ko'||typeof s!=='string'||!HANGUL.test(s)) return s; let r=TR_CACHE.get(s); if(r!==undefined) return r;
   if(!TR_RE) trBuild(); const i=I18N_IDX[LANG]; const ex=I18N_DATA[s]; r=ex?(ex[i]||ex[0]):(TR_RE?s.replace(TR_RE,m=>{ const e=I18N_DATA[m]; return e?(e[i]||e[0]):m; }):s);
   if(TR_CACHE.size>4000) TR_CACHE.clear(); TR_CACHE.set(s,r); return r; }
@@ -2906,7 +2907,7 @@ function playerAttack(dt){ KF_COLL=false; if(player.stc&&((player.kf&&player.kf.
   player.atkT-=dt; if(player.nunT>0) player.nunT-=dt; if(player.aimLock&&(player.aimLock.t-=dt)<=0) player.aimLock=null; if(player.punchT>0) player.punchT-=dt; if(player.flashT>0) player.flashT-=dt; if(player.slashT>0) player.slashT-=dt; if(player.throwT>0) player.throwT-=dt; if(player.spinT>0) player.spinT-=dt; if(player.stormT>0) player.stormT-=dt; if(player.dashFx&&(player.dashFx.t-=dt)<=0) player.dashFx=null; /* 연출 타이머는 여기서 (2인 화면 나눔이면 그림이 두 번 그려져 두 배로 빨리 줄던 문제) */
   if(player.car && player.car.air==='heli' && state==='play'){ heliGun(dt); return; }
   if(player.car && player.car.tank && state==='play'){ playerTank(dt); return; }
-  if(player.car || state!=='play') { mouseDown=false; player.kat=null; player.scal=null; player.fd=null; player.spx=null; player.nunFl=null; return; }
+  if(player.car || state!=='play') { mouseDown=false; player.kat=null; player.scal=null; player.fd=null; player.spx=null; player.nunFl=null; if(player.car&&state==='play'&&!player.car.air&&!player.car.tank&&carGun()) driveBy(dt); return; }
   katTick(dt); scalTick(dt); fdTick(dt); nunFlTick(dt); if(spxTick(dt)) return;   /* ✨ FIX12 (41) */
   const m=mouseWorld();
   if(fdLock()){}   /* 🐉 비룡권: 치는 동안은 방향 고정 */
@@ -2970,6 +2971,20 @@ function playerAttack(dt){ KF_COLL=false; if(player.stc&&((player.kf&&player.kf.
   player.flashT=0.06; if(player.weapon===2){ shake=Math.max(shake,0.1); const nx=player.x-Math.cos(ang)*4, ny=player.y-Math.sin(ang)*4; if(!circleSolid(nx,ny,8)){ player.x=nx; player.y=ny; } }   // 샷건 반동
   scare(player.x,player.y,350); if(!nearGangFight()) crimeSeen(W.illegal?2:1); if(Math.random()<0.35) panicScream(player.x,player.y,300);   // 🏜️ 불법 총은 경찰이 보면 ★2
 }
+/* 🚗 b22: 창밖 사격 — 총을 들고 차 안에서 공격 (키보드 공격 키 중 핸드브레이크 키가 아닌 것 · 패드 A · 터치 👊) → 양옆 창문 쪽(±72°) 가장 가까운 적을 자동 조준 · 없으면 차 앞쪽 · 오른쪽 스틱이면 그 방향
+   탄약·피해·아군 규칙은 걸어서 쏠 때와 같은 shoot() · 마우스 좌클릭은 차 안에서 예전처럼 이동 */
+const DB_CFG={cone:1.25,range:380,hostile:true};
+function driveByPick(c){ if(!AIM_ON) return null; const L=aimPick(c.x,c.y,c.a-Math.PI/2,DB_CFG), R=aimPick(c.x,c.y,c.a+Math.PI/2,DB_CFG); if(!L) return R; if(!R) return L; return Math.hypot(L.x-c.x,L.y-c.y)<=Math.hypot(R.x-c.x,R.y-c.y)?L:R; }
+function driveBy(dt){ const c=player.car; if(!c||c.wreck) return;
+  const fire=((gp.on&&gp.A&&!gp.aLock)||atkShootDown()) && !inInteract(); if(!fire||player.atkT>0) return;
+  const w=player.weapon, W=wStat(w);
+  if(!(player.ammo[w]>0)){ showBanner('탄약이 없어요! 총포상에서 사세요','#ff6b6b',1.5); sfx('empty'); player.weapon=0; player.atkT=0.3; return; }
+  let ang=c.a; if(gp.on&&gp.rm>0.3) ang=Math.atan2(gp.ry,gp.rx); else { const tg=driveByPick(c); if(tg){ ang=Math.atan2(tg.y-c.y,tg.x-c.x); player.aimLock={x:tg.x,y:tg.y,o:tg.o,t:0.35}; } }
+  player.atkT=W.cd; player.mFireT=time; player.ammo[w]--; DRIVEBY_N++;
+  const mx=c.x+Math.cos(ang)*20, my=c.y+Math.sin(ang)*20;
+  shoot(mx,my,ang,W,'player',c); sfx(['','pistol','shotgun','smg'][w],c.x,c.y); if(w!==3||((player.rbSN=(player.rbSN||0)+1)%3===1)) rumbleW(w,'use');
+  puff(mx,my,3,'#ffe066',60,0.08,2);
+  scare(c.x,c.y,350); if(!nearGangFight()) crimeSeen(W.illegal?2:1); if(Math.random()<0.35) panicScream(c.x,c.y,300); }
 function updPoison(dt){   // 🧪 메스 독: 맞은 사람에게 초록 거품, 1초마다 3 피해 (3초)
   const H0p=ACT; const tick=(arr,hurt)=>{ for(const o of arr){ if(!o.poisonT||!o.alive) continue; o.poisonT-=dt; o.poisonTick-=dt; if(Math.random()<dt*6) puff(o.x+rand(-4,4),o.y-6,1,Math.random()<0.5?'#7CFC00':'#3fbf3f',14,0.6,2.2);
     if(o.poisonTick<=0){ o.poisonTick=1; if(twoP&&o.poisonBy&&HUMANS.includes(o.poisonBy)) useH(o.poisonBy); HR_CLS='poison'; hurt(o,3,0,0,true); HR_CLS=null; floats.push({x:o.x,y:o.y-18,text:'☠3',t:0.6,color:'#7CFC00'}); HITFX.push({k:'ring',o,x:o.x,y:o.y,t:0.35}); o.stunT=Math.max(o.stunT||0,0.18); if(o.alive) knock(o,rand(-40,40),rand(-40,40)); else { puff(o.x,o.y,18,'#5fbf3f',70,1.2,7); puff(o.x,o.y,10,'#9cff7a',40,0.9,5); o.stuck=null; } }   /* 🧪 독 고리 + 휘청 · 독으로 쓰러지면 초록 연기 */
@@ -4174,16 +4189,16 @@ function stick(x,y){ const m=Math.hypot(x,y); if(m<0.2) return [0,0,0]; const k=
 //   설정에서 'WASD 배치'로 바꿀 수 있음: WASD + J(공격) K(타기) L(무기) · 예전 키 Space/E/Q/H/T/R/F도 그대로
 // 2인 한 키보드: 1P WASD + G H Y B R F T · 왼쪽 Shift · 1~6  /  2P 방향키 + K L J I O . ; · 오른쪽 Shift · 7 8 9 0 - =
 // 키보드 1명 + 컨트롤러 1명: 키보드 쪽은 혼자 배치(kbS) · 바꾼 키는 localStorage(miniGTA2D_bind)에 저장
-const BIND_ACTS=['up','down','left','right','atk','enter','weap','run','horn','climb','desc','thumbs'];
+const BIND_ACTS=['up','down','left','right','atk','enter','weap','run','horn','climb','desc','thumbs','hb'];   /* 🚗 b22: hb = 핸드브레이크 (차 안 전용 · 공격 키와 겹쳐도 됨: 걸어 다닐 땐 공격, 차 안에선 핸드브레이크) */
 const BIND_DEF={
-  solo:{up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],atk:['KeyZ','Space'],enter:['KeyX'],weap:['KeyC'],run:['ShiftLeft','ShiftRight'],horn:['KeyV'],climb:['KeyA'],desc:['KeyS'],thumbs:['KeyD']},
-  soloW:{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],atk:['KeyJ','Space'],enter:['KeyK','KeyE'],weap:['KeyL','KeyQ'],run:['ShiftLeft','ShiftRight'],horn:['KeyH'],climb:['KeyR'],desc:['KeyF'],thumbs:['KeyT']},
-  p1:{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],atk:['KeyG'],enter:['KeyH'],weap:['KeyY'],run:['ShiftLeft'],horn:['KeyB'],climb:['KeyR'],desc:['KeyF'],thumbs:['KeyT']},
-  p2:{up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],atk:['KeyK','Slash','Enter'],enter:['KeyL'],weap:['KeyJ'],run:['ShiftRight'],horn:['KeyI'],climb:['KeyO'],desc:['Period'],thumbs:['Semicolon']} };
+  solo:{up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],atk:['KeyZ','Space'],enter:['KeyX'],weap:['KeyC'],run:['ShiftLeft','ShiftRight'],horn:['KeyV'],climb:['KeyA'],desc:['KeyS'],thumbs:['KeyD'],hb:['Space']},
+  soloW:{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],atk:['KeyJ','Space'],enter:['KeyK','KeyE'],weap:['KeyL','KeyQ'],run:['ShiftLeft','ShiftRight'],horn:['KeyH'],climb:['KeyR'],desc:['KeyF'],thumbs:['KeyT'],hb:['Space']},
+  p1:{up:['KeyW'],down:['KeyS'],left:['KeyA'],right:['KeyD'],atk:['KeyG'],enter:['KeyH'],weap:['KeyY'],run:['ShiftLeft'],horn:['KeyB'],climb:['KeyR'],desc:['KeyF'],thumbs:['KeyT'],hb:['KeyV']},
+  p2:{up:['ArrowUp'],down:['ArrowDown'],left:['ArrowLeft'],right:['ArrowRight'],atk:['KeyK','Slash','Enter'],enter:['KeyL'],weap:['KeyJ'],run:['ShiftRight'],horn:['KeyI'],climb:['KeyO'],desc:['Period'],thumbs:['Semicolon'],hb:['KeyU']} };
 const D19=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9'];
 const BIND_SHOP={solo:D19, soloW:D19, p1:D19.slice(0,6), p2:['Digit7','Digit8','Digit9','Digit0','Minus','Equal']};
 const BIND_PROFS=['solo','soloW','p1','p2'], BIND_RESERVED=/^(Escape|Tab|F\d+|Control(Left|Right)|Alt(Left|Right)|Meta(Left|Right)|OS(Left|Right)|ContextMenu|CapsLock|KeyP)$/;
-const BIND_NAMES={up:'위로',down:'아래로',left:'왼쪽으로',right:'오른쪽으로',atk:'공격 · 구매 (지팡이: 길게)',enter:'타기·내리기 · 말 걸기',weap:'무기 바꾸기',run:'달리기',horn:'경적 · 사이렌 · EMP',climb:'상승 · 포신 ↻',desc:'하강 · 포신 ↺',thumbs:'역따봉 👎'};
+const BIND_NAMES={up:'위로',down:'아래로',left:'왼쪽으로',right:'오른쪽으로',atk:'공격 · 구매 (지팡이: 길게)',enter:'타기·내리기 · 말 걸기',weap:'무기 바꾸기',run:'달리기',horn:'경적 · 사이렌 · EMP',climb:'상승 · 포신 ↻',desc:'하강 · 포신 ↺',thumbs:'역따봉 👎',hb:'핸드브레이크 (차)'};
 const BIND_PNAME={solo:'혼자 · 방향키 배치',soloW:'혼자 · WASD 배치',p1:'2인 · 1P (왼쪽)',p2:'2인 · 2P (오른쪽)'};
 let BIND={}, SOLO_LAY='solo';
 function bindLoad(){ BIND={}; for(const p of BIND_PROFS){ BIND[p]={}; for(const a of BIND_ACTS) BIND[p][a]=BIND_DEF[p][a].slice(); } SOLO_LAY='solo';
@@ -4199,12 +4214,17 @@ function bindSet(p,a,code){ if(!BIND[p]||BIND_ACTS.indexOf(a)<0||!code||BIND_RES
 function bindConflicts(p){ const out={}, B=BIND[p], add=(a,s)=>{ (out[a]||(out[a]=[])).push(s); };
   const other=p==='p1'?'p2':p==='p2'?'p1':null;
   for(const a of BIND_ACTS) for(const c of B[a]){
-    for(const b of BIND_ACTS) if(b!==a&&B[b].indexOf(c)>=0) add(a,keyName(c)+' = '+BIND_NAMES[b]);
+    for(const b of BIND_ACTS) if(b!==a&&B[b].indexOf(c)>=0&&!((a==='atk'&&b==='hb')||(a==='hb'&&b==='atk'))) add(a,keyName(c)+' = '+BIND_NAMES[b]);
     if(BIND_SHOP[p].indexOf(c)>=0) add(a,keyName(c)+' = 상점 번호 '+(BIND_SHOP[p].indexOf(c)+1));
     if(other){ for(const b of BIND_ACTS) if(BIND[other][b].indexOf(c)>=0) add(a,keyName(c)+' = '+(other==='p1'?'1P ':'2P ')+BIND_NAMES[b]); if(BIND_SHOP[other].indexOf(c)>=0) add(a,keyName(c)+' = '+(other==='p1'?'1P ':'2P ')+'상점 번호'); } }
   return out; }
 /* 혼자 할 때(키보드·마우스): 지금 배치에서 그 동작 키가 눌려 있나 · 그 키가 그 동작인가 · 상점 몇 번인가 */
 function actDown(a){ if(twoP) return false; const L=BIND[SOLO_LAY][a]; for(let i=0;i<L.length;i++) if(keys[L[i]]) return true; return false; }
+/* 🚗 b22: 차 안 입력 — 총(권총·샷건·기관단총)을 들고 있으면 공격 = 창밖 사격 · 핸드브레이크는 따로 (키보드 hb 키 · 패드 B · 터치 🅿) · 근접 무기면 공격 = 핸드브레이크 (예전 그대로) */
+function carGun(){ const w=player.weapon; return w>=1&&w<=3&&!!player.owned[w]; }
+function atkShootDown(){ if(twoP) return false; const A=BIND[SOLO_LAY].atk, H=BIND[SOLO_LAY].hb||[]; for(let i=0;i<A.length;i++) if(keys[A[i]]&&H.indexOf(A[i])<0) return true; return false; }
+function kbHbDown(){ return actDown('hb')||(!carGun()&&actDown('atk')); }
+let DRIVEBY_N=0;
 function actIs(a,code){ return BIND[SOLO_LAY][a].indexOf(code)>=0; }
 function soloShopN(code){ const i=BIND_SHOP[SOLO_LAY].indexOf(code); return i>=0?i+1:0; }
 function keyBoundNow(code){ const ps=twoP?['p1','p2']:[SOLO_LAY]; for(const p of ps){ for(const a of BIND_ACTS) if(BIND[p][a].indexOf(code)>=0) return true; } return false; }
@@ -4213,23 +4233,23 @@ function keyName(c){ if(!c) return '-'; if(KEY_NM[c]) return KEY_NM[c]; let m=/^
 function keysName(L,n){ const a=L.slice(0,n||2); if(a.length===2&&a.indexOf('ShiftLeft')>=0&&a.indexOf('ShiftRight')>=0) return 'Shift'; return a.map(keyName).join('/'); }
 function moveName(B){ const s=B.up[0]+B.left[0]+B.down[0]+B.right[0]; if(s==='ArrowUpArrowLeftArrowDownArrowRight') return '방향키'; if(s==='KeyWKeyAKeySKeyD') return 'WASD'; return [B.up[0],B.left[0],B.down[0],B.right[0]].map(keyName).join(''); }
 function shopName(p){ const L=BIND_SHOP[p]; return p==='p2'?L.map(keyName).join(' '):'1~'+(p==='p1'?6:9); }
-function bindLabels(p){ const B=BIND[p]; return {move:moveName(B),atk:keysName(B.atk),enter:keysName(B.enter),weap:keysName(B.weap,1),run:keysName(B.run),horn:keysName(B.horn,1),climb:keysName(B.climb,1),desc:keysName(B.desc,1),thumbs:keysName(B.thumbs,1),shop:shopName(p)}; }
+function bindLabels(p){ const B=BIND[p]; return {move:moveName(B),atk:keysName(B.atk),enter:keysName(B.enter),weap:keysName(B.weap,1),run:keysName(B.run),horn:keysName(B.horn,1),climb:keysName(B.climb,1),desc:keysName(B.desc,1),thumbs:keysName(B.thumbs,1),hb:keysName(B.hb,1),atkc:(()=>{ const f=B.atk.filter(k=>B.hb.indexOf(k)<0); return keysName(f.length?f:B.atk); })(),shop:shopName(p)}; }
 /* 🌐 안내 틀: 한국어 틀을 번역한 뒤 {키} 자리에 키 이름을 넣음 (키 이름에 한국어가 있으면 그것도 번역) */
 function kt(tpl,map){ return tr(tpl).replace(/\{(\w+)\}/g,(m,k)=>map[k]!=null?tr(String(map[k])):m); }
 const KB_MAP={kbA:{},kbB:{},kbS:{}};
-const KB_HELP={pad:['🎮 L스틱 이동(끝까지=달리기) · A 공격/구매 · X 타기·내리기','LB/RB 무기 · Y 경적/사이렌 · B 역따봉(차: 핸드브레이크) · 범인 옆 X 수갑','RT/LT 가속·브레이크(비행: 상승·하강) · 십자키 ↑↓ 상점 선택'],kbA:[],kbB:[],kbS:[]};
+const KB_HELP={pad:['🎮 L스틱 이동(끝까지=달리기) · A 공격/구매(차: 창밖 사격) · X 타기·내리기','LB/RB 무기 · Y 경적/사이렌 · B 역따봉(차: 핸드브레이크) · 범인 옆 X 수갑','RT/LT 가속·브레이크/후진(비행: 상승·하강) · 십자키 ↑↓ 상점 선택'],kbA:[],kbB:[],kbS:[]};
 var TUT_READY=false;
 var REB=null, TOUCH={on:false,op:0.4,sz:1,fingers:new Map(),stick:null,btn:{},btns:[],rot:false,autoP:false,first:false,synth:false,tutBtn:null,lastStart:0,stickR:56};   /* 📱 FIX19 (75) 터치 상태 (자세한 건 아래 터치 모듈) */
-function kbRebuild(){ const mk=(p,o)=>{ const B=BIND[p]; return Object.assign(KB_MAP[o.dev],{prof:p,up:B.up[0],down:B.down[0],left:B.left[0],right:B.right[0],ups:B.up,downs:B.down,lefts:B.left,rights:B.right,atk:B.atk,enter:B.enter,horn:B.horn,thumbs:B.thumbs,weap:B.weap,run:B.run,climb:B.climb,desc:B.desc,shop:BIND_SHOP[p]},o); };
+function kbRebuild(){ const mk=(p,o)=>{ const B=BIND[p]; return Object.assign(KB_MAP[o.dev],{prof:p,up:B.up[0],down:B.down[0],left:B.left[0],right:B.right[0],ups:B.up,downs:B.down,lefts:B.left,rights:B.right,atk:B.atk,enter:B.enter,horn:B.horn,thumbs:B.thumbs,hb:B.hb,weap:B.weap,run:B.run,climb:B.climb,desc:B.desc,shop:BIND_SHOP[p]},o); };
   mk('p1',{dev:'kbA',name:'⌨️ 키보드 (WASD)',join:BIND.p1.atk.concat(['Space']),cancel:['KeyQ']});
   mk('p2',{dev:'kbB',name:'⌨️ 키보드 (방향키)',join:BIND.p2.atk.slice(),cancel:['Backspace']});
   mk(SOLO_LAY,{dev:'kbS',name:'⌨️ 키보드 (혼자 배치)',join:BIND[SOLO_LAY].atk.slice(),cancel:['Backspace']});
   for(const [dev,p] of [['kbA','p1'],['kbB','p2'],['kbS',SOLO_LAY]]){ const L=bindLabels(p);
-    KB_HELP[dev]=[kt('⌨️ {move} 이동 · {atk} 공격/구매(차: 핸드브레이크) · {enter} 타기',L),kt('{weap} 무기 바꾸기({run}+{weap} 반대로) · {shop} 상점 · {horn} 경적/사이렌(군용 헬기: EMP) · {thumbs} 역따봉',L),kt('{run} 달리기 · 비행 {climb}/{desc} 상승·하강 · 탱크 {climb}/{desc} 포신',L),'공용: Esc 일시정지 · Tab 지도 · F1 도움말 · Ctrl+M/B/V 소리']; }
+    KB_HELP[dev]=[kt('⌨️ {move} 이동 · {atk} 공격/구매 · {enter} 타기 · 차: {hb} 핸드브레이크',L),kt('{weap} 무기 바꾸기({run}+{weap} 반대로) · {shop} 상점 · {horn} 경적/사이렌(군용 헬기: EMP) · {thumbs} 역따봉',L),kt('{run} 달리기 · 차 안 {atkc} 창밖 사격(총) · 비행 {climb}/{desc} 상승·하강 · 탱크 {climb}/{desc} 포신',L),'공용: Esc 일시정지 · Tab 지도 · F1 도움말 · Ctrl+M/B/V 소리']; }
   if(TUT_READY) tutKeysBuild(); }
 bindLoad();
 /* 🎮 FIX7 (9) 연결 끊김 화면 · 로비 등에서 쓰는 키 목록 (지금 배치 그대로) */
-function kbKeymap(p,mouse){ const L=bindLabels(p); return [[L.move,'이동'],[L.atk+(mouse?' · 클릭':''),'공격'],[L.weap+(mouse?' · 휠':''),'무기'],[L.enter,'타기·내리기'],[L.run,'달리기'],[L.thumbs,'역따봉'],[L.horn,'경적']]; }
+function kbKeymap(p,mouse){ const L=bindLabels(p); return [[L.move,'이동'],[L.atk+(mouse?' · 클릭':''),'공격'],[L.weap+(mouse?' · 휠':''),'무기'],[L.enter,'타기·내리기'],[L.run,'달리기'],[L.thumbs,'역따봉'],[L.horn,'경적'],[L.hb,'핸드브레이크']]; }
 let showKeys=false; try{ const v=localStorage.getItem('miniGTA2D_keys'); if(v!==null) showKeys=v==='1'; }catch(e){}   // 조작 안내 보이기/숨기기는 저장됨
 let showKeysSaved=showKeys; function keysPersist(){ if(showKeys!==showKeysSaved){ showKeysSaved=showKeys; try{ localStorage.setItem('miniGTA2D_keys',showKeys?'1':'0'); }catch(e){} } }
 addEventListener('keydown',e=>{ if(!e.repeat && e.code==='F1'){ e.preventDefault(); showKeys=!showKeys; } });
@@ -4237,8 +4257,9 @@ function kbPad(dev){
   const M=KB_MAP[dev], k=c=>!!keys[c], any=a=>a.some(k);
   const b=Array.from({length:17},()=>({pressed:false,value:0})), set=(i,v)=>{ b[i].pressed=!!v; b[i].value=v?1:0; };
   const c=player.car, air=!!(c&&c.air), plainCar=!!(c&&!c.air&&!c.tank), run=any(M.run), P=state==='play'&&typeof uiPanel==='function'?uiPanel():null, menu=!!(P&&P.n>1&&!c);
-  set(0, any(M.atk) && !plainCar);              // A: 공격 · 구매
-  set(1, (plainCar && any(M.atk)) || (!c && any(M.thumbs)));   // B: 핸드브레이크 / 역따봉
+  const hbL=M.hb||[], atkShoot=M.atk.some(q=>k(q)&&hbL.indexOf(q)<0), gun=plainCar&&carGun();   /* 🚗 b22 */
+  set(0, plainCar ? (gun&&atkShoot) : any(M.atk));              // A: 공격 · 구매 · 차 안 총 = 창밖 사격
+  set(1, (c && !c.air && any(hbL)) || (plainCar && !gun && any(M.atk)) || (!c && any(M.thumbs)));   // B: 핸드브레이크 / 역따봉
   set(2, any(M.enter)); set(3, any(M.horn)); set(10, run);
   if(menu) set(13, any(M.weap)); else { set(5, any(M.weap) && !run); set(4, any(M.weap) && run); }   /* ⌨️ FIX19: 무기 키 · 달리기+무기 키 = 반대로 · 가게 앞에선 무기 키로 메뉴 고르기 */
   set(6, air && any(M.desc)); set(7, air && any(M.climb));
@@ -4260,7 +4281,7 @@ function pollGamepad(){
   const val=i=>pad.buttons[i]?pad.buttons[i].value:0;
   [gp.lx,gp.ly,gp.lm]=stick(pad.axes[0]||0,pad.axes[1]||0);
   [gp.rx,gp.ry,gp.rm]=stick(pad.axes[2]||0,pad.axes[3]||0);
-  gp.A=btn(0); gp.B=btn(1); gp.LS=btn(10); gp.LT=val(6); gp.RT=val(7);
+  gp.A=btn(0); gp.B=btn(1); gp.LS=btn(10); gp.LT=val(6); gp.RT=val(7); gp.touch=pad===TPAD;
   if(gp.A && !gp.prevA && inInteract()) gp.aLock=true;   // 가게에서 누른 A는 손을 뗄 때까지 사격으로 안 이어짐
   if(!gp.A) gp.aLock=false; gp.prevA=gp.A;
   const now=[]; for(let i=0;i<17;i++) now[i]=btn(i);
@@ -4324,7 +4345,7 @@ let rbContT=0; function rumbleCont(dt){ if((rbContT-=dt)>0) return; rbContT=0.15
 function aimDev(){ if(gp.on&&(twoP||LAST_IN==='pad')) return 'pad'; if(twoP) return 'kb'; const mv=window.lastMouseMv||-1e9; return (performance.now()-mv<4000||mouseDown)?'mouse':'kb'; }
 const AIM_CFG={mouse:{cone:0.2,blend:0.55,range:360},pad:{cone:0.5,blend:1,range:400},kb:{cone:0.85,blend:1,range:430}};
 function aimPick(ox,oy,ang,cfg){ let best=null, bs=1e9; const me=ACT;
-  const test=(x,y,o,thr)=>{ const dx=x-ox, dy=y-oy, d=Math.hypot(dx,dy); if(d>cfg.range||d<4) return; const da=Math.abs(angN(Math.atan2(dy,dx)-ang)); if(da>cfg.cone) return; const sc=da/cfg.cone+d/cfg.range*0.6-thr*0.45; if(sc<bs&&los(ox,oy,x,y)){ bs=sc; best={x,y,o}; } };
+  const test=(x,y,o,thr)=>{ if(cfg.hostile&&thr<=0) return; const dx=x-ox, dy=y-oy, d=Math.hypot(dx,dy); if(d>cfg.range||d<4) return; const da=Math.abs(angN(Math.atan2(dy,dx)-ang)); if(da>cfg.cone) return; const sc=da/cfg.cone+d/cfg.range*0.6-thr*0.45; if(sc<bs&&los(ox,oy,x,y)){ bs=sc; best={x,y,o}; } };
   for(const p of peds) if(p.alive) test(p.x,p.y,p,(p.armed||p.robber)&&p.angry>0?1:p.angry>0?0.6:p.robber?0.5:-0.3);
   for(const o of cops) if(o.alive&&!(o.gang&&nearGangFight())) test(o.x,o.y,o,stars>0?0.8:-0.2);
   for(const o of soldiers) if(o.alive) test(o.x,o.y,o,o.alarm>0?0.9:-0.2);
@@ -4712,7 +4733,7 @@ function playerTank(dt){
     else if(AIM_ON){ const tg=aimPick(c.x,c.y,c.turretA,AIM_CFG[gp.on?'pad':twoP?'kb':aimDev()]); if(tg){ aim=Math.atan2(tg.y-c.y,tg.x-c.x); player.aimLock={x:tg.x,y:tg.y,o:tg.o,t:0.35}; } }   /* 🎯 포탑이 목표 쪽으로 천천히 돌아감 */
     if(aim!==null) c.turretA=angN(c.turretA+clamp(angN(aim-c.turretA),-3*dt,3*dt)); }
   c.pCannonT=(c.pCannonT||0)-dt; if(c.flash>0) c.flash-=dt;
-  const fire=(mouseDown||(gp.on&&gp.A&&!gp.aLock)) && !inInteract();   // 가게·창구 안에서는 A가 '구매/선택'만 (총 안 나감)
+  const fire=(mouseDown||(gp.on&&gp.A&&!gp.aLock)||atkShootDown()) && !inInteract();   // 가게·창구 안에서는 A가 '구매/선택'만 (총 안 나감) · 🚗 b22: 키보드 공격 키(핸드브레이크 키 제외)도 포탄
   if(fire && c.pCannonT<=0){
     c.pCannonT=1.0; c.flash=0.12;
     const bx=c.x+Math.cos(c.turretA)*36, by=c.y+Math.sin(c.turretA)*36, sp=650;
@@ -6281,7 +6302,7 @@ function heliGun(dt){
   else { const m=mouseWorld(); aim=Math.atan2(m.y-c.y,m.x-c.x); if(mouseDown||aimDev()==='mouse') aim=aimAssist(aim,c.x,c.y,'mouse'); else aim=aimAssist(c.a,c.x,c.y,'kb'); }
   c.gunA=aim;
   if(c.medic){ if((mouseDown||(gp.on&&gp.A)) && !c.tipNoGun){ c.tipNoGun=true; showBanner('🚑 병원 헬기에는 총이 없어요','#ccc',1.5); } return; }
-  const fire=(mouseDown||(gp.on&&gp.A&&!gp.aLock)) && c.alt>0.03 && !inInteract();
+  const fire=(mouseDown||(gp.on&&gp.A&&!gp.aLock)||atkShootDown()) && c.alt>0.03 && !inInteract();
   if(fire && player.atkT<=0){
     player.atkT=0.09; c.flash=0.05; if(c.fuel!=null) c.fuel=Math.max(0,c.fuel-0.0007);
     shoot(c.x+Math.cos(aim)*26,c.y+Math.sin(aim)*26,aim,{dmg:12,carDmg:6,spread:0.06,pellets:1,auto:true},'player',c);
@@ -6427,30 +6448,34 @@ function drawClothesShop(C,x,y,w,h){
 }
 function drawClothesPanel(){
   const si=inClothes(); if(si<0) return;
-  const C=CLOTHES[si], pw=460, ph=210, px=VW/2-pw/2, py=VH-ph-PB();
+  const C=CLOTHES[si], ph=210, py=VH-ph-PB();
+  /* 📱 b22: 모바일은 상점 창이 버튼을 피해 왼쪽으로 밀려서(mobPanelShift) 왼쪽 미리보기가 화면 밖으로 잘렸음 → 미리보기를 화면 왼쪽 안에 두고 옷 목록을 그 오른쪽에 (오른쪽 끝은 원래 자리 그대로) */
+  let pw=460, px=VW/2-pw/2, pvw=170, pvx=px-pvw-10;
+  if(MOBH()){ const sh=mobPanelShift(), L0=8-sh, R0=VW/2+230; if(pvx<L0){ pvw=Math.max(112,Math.min(150,Math.round((R0-L0)*0.3))); pvx=L0; px=pvx+pvw+8; pw=Math.max(300,R0-px); } }
+  const cx0=px+pw/2;
   ctx.fillStyle='rgba(22,14,28,.93)'; ctx.fillRect(px,py,pw,ph); ctx.strokeStyle=C.awn; ctx.lineWidth=2; ctx.strokeRect(px,py,pw,ph);
-  ctx.textAlign='center'; ctx.fillStyle=C.awn; ctx.font='bold 20px "Malgun Gothic",sans-serif'; ctx.fillText('👕 '+C.name+(stars>0?'   (갈아입으면 수배 ★-2)':'')+repDiscTag(),VW/2,py+30);
+  ctx.textAlign='center'; ctx.fillStyle=C.awn; ctx.font='bold 20px "Malgun Gothic",sans-serif'; ctx.fillText('👕 '+C.name+(stars>0?'   (갈아입으면 수배 ★-2)':'')+repDiscTag(),cx0,py+30,pw-16);
   C.items.forEach((it,k)=>{ const i=k+1, by=py+44+k*48, wearing=it.armor?player.armor>=100:player.outfit===it, ownedW=!it.armor&&(it.id==='casual'||(player.wardrobe&&player.wardrobe[it.id])), pr=ownedW?0:repPrice(it.price), can=player.money>=pr&&!wearing;
     ctx.fillStyle=can?'rgba(206,147,216,.15)':'rgba(255,255,255,.05)'; ctx.fillRect(px+14,by,pw-28,40);
     shopButtons.push({x:px+14,y:by,w:pw-28,h:40,i,kind:'clothes',shop:si});
     if(isPadUI() && shopSel===i){ ctx.strokeStyle='#7fd4ff'; ctx.lineWidth=2; ctx.strokeRect(px+14,by,pw-28,40); }
     ctx.fillStyle=it.color; ctx.fillRect(px+22,by+12,16,16); ctx.strokeStyle='#fff'; ctx.lineWidth=1; ctx.strokeRect(px+22,by+12,16,16);
-    ctx.textAlign='left'; ctx.font='bold 15px "Malgun Gothic",sans-serif'; ctx.fillStyle='#fff'; ctx.fillText(NUMK(i,shopSel)+it.icon+' '+it.name+(wearing?' (입는 중)':''),px+46,by+19);
-    ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; ctx.fillText(it.desc,px+46,by+35);
+    ctx.textAlign='left'; ctx.font='bold 15px "Malgun Gothic",sans-serif'; ctx.fillStyle='#fff'; ctx.fillText(NUMK(i,shopSel)+it.icon+' '+it.name+(wearing?' (입는 중)':''),px+46,by+19,pw-46-96);
+    ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; ctx.fillText(it.desc,px+46,by+35,pw-46-80);
     ctx.textAlign='right'; ctx.font='bold 16px sans-serif'; ctx.fillStyle=player.money>=pr?(pr<it.price?'#6fb6ff':'#5fd35f'):'#a55'; ctx.fillText(ownedW?(wearing?'입는 중':'보유 · 무료'):'$'+pr,px+pw-26,by+26); if(pr<it.price&&!ownedW){ ctx.font='11px sans-serif'; ctx.fillStyle='#889'; ctx.fillText('$'+it.price,px+pw-26,by+38); } });
   ctx.textAlign='center'; ctx.font='12px "Malgun Gothic",sans-serif'; ctx.fillStyle='#aaa';
-  ctx.fillText(hintPick(3,'구매','옷은 한 벌만 입을 수 있어요'),VW/2,py+ph-10);
+  ctx.fillText(hintPick(3,'구매','옷은 한 벌만 입을 수 있어요'),cx0,py+ph-10,pw-12);
   ctx.textAlign='left';
-  { const sel=C.items[Math.min(C.items.length,Math.max(1,shopSel))-1]; if(sel){ const bw=170, bh=ph, bx=px-bw-10, by2=py;   // 👕 입어 본 모습 미리보기
+  { const sel=C.items[Math.min(C.items.length,Math.max(1,shopSel))-1]; if(sel){ const bw=pvw, bh=ph, bx=pvx, by2=py, psc=2.6*Math.min(1,bw/150);   // 👕 입어 본 모습 미리보기
     ctx.fillStyle='rgba(22,14,28,.93)'; ctx.fillRect(bx,by2,bw,bh); ctx.strokeStyle=C.awn; ctx.lineWidth=2; ctx.strokeRect(bx,by2,bw,bh);
     const g2=ctx.createRadialGradient?ctx.createRadialGradient(bx+bw/2,by2+bh*0.48,10,bx+bw/2,by2+bh*0.48,90):null; if(g2&&g2.addColorStop){ g2.addColorStop(0,'rgba(255,220,150,.25)'); g2.addColorStop(1,'rgba(255,220,150,0)'); ctx.fillStyle=g2; ctx.fillRect(bx,by2,bw,bh); }
     const base=player.look||PLAYER_LOOK, lk=sel.armor?outfitLook(player):(base.style==='alien'?Object.assign({},base,sel.look||{},{style:'alien'}):Object.assign({},base,sel.look||{})), shirt=sel.armor?(player.outfit?player.outfit.color:(player.shirt||'#ff8c00')):sel.color;
-    ctx.save(); ctx.translate(bx+bw/2,by2+bh*0.52); ctx.scale(2.6,2.6); ctx.rotate(Math.sin(time*0.8)*0.25);
+    ctx.save(); ctx.translate(bx+bw/2,by2+bh*0.52); ctx.scale(psc,psc); ctx.rotate(Math.sin(time*0.8)*0.25);
     const sv=ctx.translate; drawPerson(0,0,-Math.PI/2,sel.fakeCop?'#1d3a7a':shirt,player.skin||'#f1c27d',time*40,false,lk);
     if(sel.armor){ ctx.save(); ctx.rotate(-Math.PI/2); ctx.scale(PSC,PSC); ctx.fillStyle='rgba(90,105,120,.92)'; if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(-4.2,-6.6,8,13.2,2); ctx.fill(); } else ctx.fillRect(-4.2,-6.6,8,13.2); ctx.fillStyle='#ffd23a'; ctx.fillRect(-1,-1,2,2); ctx.restore(); }
     if(sel.fakeCop){ ctx.save(); ctx.rotate(-Math.PI/2); ctx.scale(PSC,PSC); ctx.fillStyle='#0f1f44'; ctx.beginPath(); ctx.arc(1,0,4.4,0,7); ctx.fill(); ctx.fillStyle='#ffd23a'; ctx.fillRect(4.2,-1,2,2); ctx.restore(); }
     ctx.restore();
-    ctx.textAlign='center'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; ctx.fillStyle='#fff'; ctx.fillText(sel.icon+' '+sel.name,bx+bw/2,by2+22,bw-12); ctx.font='11px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; ctx.fillText('입어 본 모습',bx+bw/2,by2+bh-10); ctx.textAlign='left'; } }
+    ctx.textAlign='center'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; ctx.fillStyle='#fff'; ctx.fillText(sel.icon+' '+sel.name,bx+bw/2,by2+22,bw-12); ctx.font='11px "Malgun Gothic",sans-serif'; ctx.fillStyle='#bbb'; ctx.fillText('입어 본 모습',bx+bw/2,by2+bh-10,bw-8); ctx.textAlign='left'; } }
 }
 
 // ================== 정비소: 차 수리 · 용병 치료 ==================
@@ -6977,18 +7002,23 @@ function controlPlayer(dt){
   if(player.car) player.car.auto=false;
   if(autoPath){ if(player.car) followCar(dt); else followFoot(dt); return; }
   if(player.car){
-    const c=player.car; c.thr=(up?1:0)-(dn?1:0); c.steer=(rt?1:0)-(lf?1:0); c.hb=actDown('atk')||gp.B;
+    const c=player.car; c.thr=(up?1:0)-(dn?1:0); c.steer=(rt?1:0)-(lf?1:0); c.hb=(c.tank?actDown('hb'):kbHbDown())||gp.B||(!c.tank&&gp.on&&gp.A&&!carGun()&&!inInteract());   /* 🚗 b22: 총을 들면 공격 키 = 창밖 사격 · 핸드브레이크는 hb 키/B */
     if(c.air){                                      // ✈🚁 조종: 이동 키 속도·방향 · 상승 키(기본 A) 상승 · 하강 키(기본 S) 하강 (FIX19)
       c.hb=false; c.climb=(actDown('climb')?1:0)-(actDown('desc')?1:0);
       if(gp.on){ if(Math.abs(gp.ly)>0.2) c.thr=-gp.ly; if(Math.abs(gp.lx)>0.2) c.steer=gp.lx; if(gp.RT>0.1||gp.LT>0.1) c.climb=gp.RT-gp.LT; }
     } else
     if(gp.on && (gp.RT>0.1||gp.LT>0.1)){            // 트리거 운전: RT 가속, LT 브레이크/후진, 스틱 좌우로 핸들
-      c.thr=gp.RT-gp.LT; c.steer=gp.lx;
+      c.thr=gp.RT-gp.LT; c.steer=gp.lx; c.revS=false;
+      if(gp.touch && gp.lm>0.15){ const fs=c.vx*Math.cos(c.a)+c.vy*Math.sin(c.a), sa=Math.atan2(gp.ly,gp.lx); c.auto=true;   /* 📱 b22: ⬆/⬇ 버튼 + 조이스틱 = 조이스틱 방향으로 핸들 (후진이면 차 뒤쪽이 조이스틱 방향으로) */
+        c.steer = (c.thr<0&&fs<30) ? clamp(-angN(sa-c.a-Math.PI)*2.2,-1,1) : clamp(angN(sa-c.a)*2.2,-1,1); }
     } else if(gp.on && gp.lm>0){                    // 스틱 방향 운전: 스틱을 기울인 방향으로 차가 알아서 감
-      const fs=c.vx*Math.cos(c.a)+c.vy*Math.sin(c.a), diff=angN(Math.atan2(gp.ly,gp.lx)-c.a);
-      c.auto=true; c.steer=clamp(diff*2.2,-1,1);
-      c.thr = Math.abs(diff)<1.2 ? gp.lm : (fs>120 ? -0.6 : 0.5*gp.lm);
-    }
+      const fs=c.vx*Math.cos(c.a)+c.vy*Math.sin(c.a), sa=Math.atan2(gp.ly,gp.lx), diff=angN(sa-c.a);
+      c.auto=true;
+      if(Math.abs(diff)>2.4 || (c.revS && Math.abs(diff)>1.6 && fs<40)){   /* 🚗 b22: 스틱을 차 반대쪽으로 당기면 브레이크 → 멈추면 후진 (뒤쪽이 스틱 방향으로) */
+        c.revS=true; if(fs>25){ c.thr=-1; c.steer=0; } else { c.thr=-Math.max(0.5,gp.lm); c.steer=clamp(-angN(sa-c.a-Math.PI)*2.2,-1,1); } }
+      else { c.revS=false; c.steer=clamp(diff*2.2,-1,1);
+        c.thr = Math.abs(diff)<1.2 ? gp.lm : (fs>120 ? -0.6 : 0.5*gp.lm); }
+    } else c.revS=false;
   } else if(gp.on && gp.lm>0){                       // 왼쪽 스틱으로 걷기 (끝까지 밀거나 스틱 누르면 달리기)
     const sp=((gp.lm>0.9||gp.LS||actDown('run'))?165:50+gp.lm*55)*BOOST()*(tileAt(player.x,player.y)===DESERT?0.55:1), l=Math.hypot(gp.lx,gp.ly);
     const dx=gp.lx/l*sp*dt, dy=gp.ly/l*sp*dt;
@@ -9509,7 +9539,7 @@ function drawHUDInner(U){
     ctx.fillStyle=bigText.color; ctx.fillText(bigText.text,VW/2,VH/2); if(player.kfRefShow) drawKfRefShow(true); }
   // 조작법
   ctx.textAlign='left'; ctx.font='13px "Malgun Gothic",sans-serif'; ctx.fillStyle='rgba(255,255,255,.75)';
-  const help=inDev()==='pad'?['🎮 컨트롤러 조작','왼쪽 스틱 : 걷기 (끝까지 밀면 달리기)','A : 총 쏘기 / 주먹 (자동 조준)','오른쪽 스틱 : 직접 조준','X : 차 타기 / 내리기   B : 역따봉 👎   Start : 일시정지   R3 : 미니맵','LB / RB : 무기 바꾸기','차 안: 스틱 방향으로 운전, RT 가속 · LT 브레이크','차 안 : B 핸드브레이크 · Y 경적(경찰차: 사이렌) · 근무 중 범인 옆 X = 수갑  /  Back : 조작 안내 숨기기','군용 탱크 안 : A 포탄 발사 · 오른쪽 스틱 포신 방향 (놓아도 유지)','✈🚁 : 스틱 속도·방향 · RT 상승 · LT 하강 · 헬기 A 기관총','30초마다 자동 저장 (슬롯 '+currentSlot+') · 키보드 F9 : 시작 화면']:soloHelpLines();
+  const help=inDev()==='pad'?['🎮 컨트롤러 조작','왼쪽 스틱 : 걷기 (끝까지 밀면 달리기)','A : 총 쏘기 / 주먹 (자동 조준)','오른쪽 스틱 : 직접 조준','X : 차 타기 / 내리기   B : 역따봉 👎   Start : 일시정지   R3 : 미니맵','LB / RB : 무기 바꾸기','차 안: 스틱 방향으로 운전 (반대로 당기면 브레이크 → 후진) · RT 가속 · LT 브레이크/후진','차 안 : A 창밖 사격(총) · B 핸드브레이크 · Y 경적(경찰차: 사이렌) · 근무 중 범인 옆 X = 수갑  /  Back : 조작 안내 숨기기','군용 탱크 안 : A 포탄 발사 · 오른쪽 스틱 포신 방향 (놓아도 유지)','✈🚁 : 스틱 속도·방향 · RT 상승 · LT 하강 · 헬기 A 기관총','30초마다 자동 저장 (슬롯 '+currentSlot+') · 키보드 F9 : 시작 화면']:soloHelpLines();
   keysPersist(); const shopOpen=inInteract(), helpOn=showKeys && !TOUCH.on && !shopOpen && !DUEL && !LASTW && !(twoP && kaiju && (kaiju.phase==='fight'||kaiju.phase==='rage'));   /* 🎬 대결 연출·마지막 대사 중엔 조작 안내를 숨김 (자막 띠와 겹침) */   // 상점 창이 열려 있으면(2인 보스전 포함) 안내는 접어 둠
   if(!twoP){ if(helpOn){ help.push('👥 2P 난입: 두 번째 컨트롤러 Start · 또는 F2 (방향키)'); ctx.fillStyle='rgba(0,0,0,.45)'; ctx.fillRect(10,VH-248,460,238);
   ctx.fillStyle='rgba(255,255,255,.85)'; help.forEach((h,i)=>ctx.fillText(h,20,VH-226+i*19,440)); }
@@ -9612,7 +9642,8 @@ const TUTS={
   w3:{icon:'⚡',title:'기관단총',pages:[
     {d:'smg', l:['기관단총! {atk}을 누르고 있으면 계속 쏴.','탄이 빨리 닳으니 넉넉히 사 둬, 투코.']} ]},
   car:{icon:'🚗',title:'운전',pages:[
-    {d:'drive', l:['차에 탔구나! {drive}로 달리고 방향을 틀어.','내릴 땐 {enter}.']},
+    {d:'drive', l:['차에 탔구나! {drive}로 달리고 방향을 틀어.','{rev}로 브레이크, 계속 누르면 후진이야. 내릴 땐 {enter}.']},
+    {d:'drive', l:['총을 들고 있으면 {atkc}으로 창밖으로 쏠 수 있어.','가까운 적을 자동으로 노려. {hb}는 핸드브레이크야, 투코.']},
     {d:'stars', l:['사람을 치거나 경찰 앞에서 차를 뺏으면 수배야.','부서진 차는 정비소에서 고칠 수 있어, 투코.']} ]},
   staff:{icon:'🪄',title:'번개 지팡이',pages:[
     {d:'bolt', l:['라 요로나가 남긴 마법 지팡이야, 투코!','{atk}을 누르면 앞쪽 적에게 번개가 꽂혀.']},
@@ -9654,10 +9685,10 @@ const TUTS={
 };
 function tutDev(){ return inDev(); }
 const TUT_KEYS={
-  pad:{prev:'←',run:'L스틱 끝까지',horn:'Y',thumb:'B',map:'R3',pause:'Start',help:'Back',ok:'A',back:'B',buy:'십자키 + A',atk:'A',enter:'X',weap:'LB/RB',climb:'RT',desc:'LT',move:'L스틱',drive:'L스틱 + RT',turret:'오른쪽 스틱',next:'A',skip:'B'},
-  touch:{prev:'◀ 왼쪽 탭',run:'🏃 버튼 · 스틱 끝까지',horn:'📯',thumb:'👎',map:'🗺️',pause:'⏸',help:'⏸',ok:'화면 탭',back:'⏸',buy:'번호 버튼',atk:'👊 공격 버튼',enter:'✋',weap:'🔄',climb:'▲',desc:'▼',move:'왼쪽 조이스틱',drive:'왼쪽 조이스틱',turret:'▲ ▼',next:'화면 탭',skip:'✕'} };
+  pad:{prev:'←',run:'L스틱 끝까지',horn:'Y',thumb:'B',map:'R3',pause:'Start',help:'Back',ok:'A',back:'B',buy:'십자키 + A',atk:'A',enter:'X',weap:'LB/RB',climb:'RT',desc:'LT',move:'L스틱',drive:'L스틱 + RT',turret:'오른쪽 스틱',next:'A',skip:'B',atkc:'A',hb:'B',rev:'LT · 스틱 반대로'},
+  touch:{prev:'◀ 왼쪽 탭',run:'🏃 버튼 · 스틱 끝까지',horn:'📯',thumb:'👎',map:'🗺️',pause:'⏸',help:'⏸',ok:'화면 탭',back:'⏸',buy:'번호 버튼',atk:'👊 공격 버튼',enter:'✋',weap:'🔄',climb:'▲',desc:'▼',move:'왼쪽 조이스틱',drive:'왼쪽 조이스틱 · ⬆⬇ 버튼',turret:'▲ ▼',next:'화면 탭',skip:'✕',atkc:'👊 공격 버튼 (총)',hb:'🅿 버튼',rev:'⬇ 버튼 · 스틱 반대로'} };
 /* ⌨️ FIX19 (74): 키보드 안내 키 이름은 지금 배치에서 만들어 씀 (키를 바꾸면 튜토리얼·안내도 바로 바뀜) */
-function tutKeysBuild(){ const mk=(p,mouse,o)=>{ const L=bindLabels(p), B=BIND[p]; return Object.assign({prev:keyName(B.left[0]),run:L.run,horn:L.horn,thumb:L.thumbs,map:'Tab',pause:'Esc',help:'F1',ok:keyName(B.atk[0]),back:'Esc',buy:L.shop,atk:(mouse?'좌클릭/':'')+L.atk,enter:L.enter,weap:L.weap,climb:L.climb,desc:L.desc,move:L.move,drive:L.move,turret:L.climb+' / '+L.desc,next:keyName(B.atk[0]),skip:keyName(B.enter[0])},o); };
+function tutKeysBuild(){ const mk=(p,mouse,o)=>{ const L=bindLabels(p), B=BIND[p]; return Object.assign({prev:keyName(B.left[0]),run:L.run,horn:L.horn,thumb:L.thumbs,map:'Tab',pause:'Esc',help:'F1',ok:keyName(B.atk[0]),back:'Esc',buy:L.shop,atk:(mouse?'좌클릭/':'')+L.atk,enter:L.enter,weap:L.weap,climb:L.climb,desc:L.desc,move:L.move,drive:L.move,turret:L.climb+' / '+L.desc,next:keyName(B.atk[0]),skip:keyName(B.enter[0]),atkc:L.atkc,hb:L.hb,rev:keyName(B.down[0])},o); };
   TUT_KEYS.kb1=mk(SOLO_LAY,true,{prev:'←',pause:'Esc / P',ok:'Enter',buy:'숫자키 · 클릭',next:keyName(BIND[SOLO_LAY].atk[0])+' · 클릭',skip:'Esc'});
   TUT_KEYS.kbS=mk(SOLO_LAY,false,{buy:'숫자키'});
   TUT_KEYS.kbA=mk('p1',false,{back:'Q'});
@@ -9665,7 +9696,7 @@ function tutKeysBuild(){ const mk=(p,mouse,o)=>{ const L=bindLabels(p), B=BIND[p
 TUT_READY=true; tutKeysBuild();
 function soloHelpLines(){ const L=bindLabels(SOLO_LAY), c=k=>keyBoundNow(k)?'Ctrl+':'';
   return ['우클릭 : 그곳으로 이동 (차 우클릭 = 타러 가기)',kt('좌클릭 / {atk} : 공격 (마우스 방향 · 지팡이는 길게 눌러 충전)',L),kt('{weap} · 휠 : 무기 바꾸기 (Shift+{weap} 반대로 · 숫자키는 상점에서만)',L),kt('{move} : 직접 이동 · 운전',L),kt('{enter} : 차 타기 / 내리기 (차 강탈)   {thumbs} : 역따봉 👎',L),
-    kt('차 안 : {atk} 핸드브레이크 · {horn} 경적 (경찰차: 사이렌 · 군용 헬기: EMP) · 근무 중 범인 옆 {enter} = 수갑',L),kt('군용 탱크 안 : 좌클릭/{atk} 포탄 발사 · {climb} / {desc} 포신 돌리기',L),kt('✈🚁 : {move} 속도·방향 · {climb} 상승 · {desc} 하강',L),kt('{run} : 달리기   G : 쉬운 운전 ',L)+(easyDrive?'[ON]':'[OFF]'),
+    kt('차 안 : {atkc} 창밖 사격 (총을 들고 있을 때) · {hb} 핸드브레이크 · {down} 브레이크·후진 · {horn} 경적 (경찰차: 사이렌 · 군용 헬기: EMP) · 근무 중 범인 옆 {enter} = 수갑',Object.assign({down:keyName(BIND[SOLO_LAY].down[0])},L)),kt('군용 탱크 안 : 좌클릭/{atk} 포탄 발사 · {climb} / {desc} 포신 돌리기',L),kt('✈🚁 : {move} 속도·방향 · {climb} 상승 · {desc} 하강',L),kt('{run} : 달리기   G : 쉬운 운전 ',L)+(easyDrive?'[ON]':'[OFF]'),
     c('KeyM')+'M : 소리 '+(muted?'[끔]':'[켬]')+'   '+c('KeyB')+'B : 음악 '+(musicOn?'[켬]':'[끔]')+'   '+c('KeyV')+'V : 목소리 '+(voiceOn?'[켬]':'[끔]'),'P / Esc : 일시정지   Tab : 미니맵 크기   Ctrl+S : 저장 (30초마다 자동)  F9 : 시작 화면 · 슬롯 '+currentSlot]; }
 // ================== 🎮⌨️ 입력 장치에 맞춘 안내 ==================
 // 1인: 마지막으로 쓴 장치(키보드·마우스 ↔ 컨트롤러)에 맞춰 모든 안내가 바뀜 · 2인: 각자 고른 장치(WASD쪽 / 방향키쪽 / 컨트롤러)
@@ -12237,7 +12268,7 @@ function drawRebind(W,H){ if(!REB) return; rebBtns=[]; const pw=Math.min(860,W-2
   ctx.textAlign='center'; ctx.fillStyle='#ffd23a'; ctx.font='bold 26px "Malgun Gothic",sans-serif'; ctx.fillText('⌨️ 키 설정',W/2,py+36);
   const tw=(pw-40)/4; BIND_PROFS.forEach((p,i)=>{ const tx=px+20+i*tw, on=p===REB.prof; ctx.fillStyle=on?'#2e7d32':'rgba(255,255,255,.08)'; ctx.fillRect(tx+3,py+50,tw-6,34); ctx.strokeStyle=on?'#ffd23a':'rgba(255,255,255,.3)'; ctx.lineWidth=on?2:1; ctx.strokeRect(tx+3.5,py+50.5,tw-7,33);
     ctx.fillStyle='#fff'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; ctx.fillText(BIND_PNAME[p]+(p===SOLO_LAY?' ✔':''),tx+tw/2,py+72,tw-12); rebBtns.push({x:tx+3,y:py+50,w:tw-6,h:34,prof:p}); });
-  const top=py+96, rows=6, rh=Math.min(46,(ph-200)/rows), cw=(pw-40)/2;
+  const top=py+96, rows=Math.ceil(BIND_ACTS.length/2), rh=Math.min(46,(ph-200)/rows), cw=(pw-40)/2;
   BIND_ACTS.forEach((a,i)=>{ const col=i<rows?0:1, r=i%rows, x=px+20+col*cw, y=top+r*rh, sel=REB.sel===i, bad=C[a]&&C[a].length;
     ctx.fillStyle=sel?(REB.wait?'rgba(255,216,74,.28)':'rgba(255,210,58,.14)'):'rgba(255,255,255,.04)'; ctx.fillRect(x+3,y,cw-6,rh-6); if(sel){ ctx.strokeStyle='#ffd23a'; ctx.lineWidth=2; ctx.strokeRect(x+3,y,cw-6,rh-6); }
     ctx.textAlign='left'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.fillStyle=bad?'#ffab40':'#ddd'; ctx.fillText((bad?'⚠ ':'')+BIND_NAMES[a],x+12,y+rh/2+2,cw*0.5);
@@ -12266,17 +12297,20 @@ function touchVib(ms){ try{ if(RUMBLE_ON&&navigator.vibrate) navigator.vibrate(m
 function touchFirst(){ if(TOUCH.first) return; TOUCH.first=true; if(IOS_PHONE){ try{ initAudio(); if(AC&&AC.resume) AC.resume(); }catch(e){} return; } try{ initAudio(); if(AC&&AC.resume) AC.resume(); }catch(e){}
   try{ const d=document.documentElement, rq=d.requestFullscreen||d.webkitRequestFullscreen, lock=()=>{ try{ const o=screen.orientation; if(o&&o.lock){ const q=o.lock('landscape'); if(q&&q.catch) q.catch(()=>{}); } }catch(e){} };
     if(rq&&!(document.fullscreenElement||document.webkitFullscreenElement)){ const q=rq.call(d); if(q&&q.then) q.then(lock).catch(()=>{}); else lock(); } else lock(); }catch(e){} }
-const TLB={atk:['공격','Attack','Atacar','Atacar'],enter:['타기','Use','Usar','Usar'],weap:['무기','Weapon','Arma','Arma'],run:['달리기','Run','Correr','Correr'],horn:['경적','Horn','Claxon','Buzina'],up:['상승','Up','Subir','Subir'],down:['하강','Down','Bajar','Descer'],tu:['포신','Turret','Cañón','Torre'],move:['이동','Move','Mover','Mover']};
+const TLB={atk:['공격','Attack','Atacar','Atacar'],enter:['타기','Use','Usar','Usar'],weap:['무기','Weapon','Arma','Arma'],run:['달리기','Run','Correr','Correr'],horn:['경적','Horn','Claxon','Buzina'],up:['상승','Up','Subir','Subir'],down:['하강','Down','Bajar','Descer'],tu:['포신','Turret','Cañón','Torre'],move:['이동','Move','Mover','Mover'],gas:['가속','Gas','Acelerar','Acelerar'],brk:['브레이크·후진','Brake·Rev','Freno·Atrás','Freio·Ré'],hb:['사이드','E-brake','Freno mano','Freio mão'],dby:['창밖 사격','Drive-by','Disparar','Atirar']};
 function tlb(k){ const T=TLB[k]; if(!T) return k; return LANG==='ko'?T[0]:(T[I18N_IDX[LANG]+1]||T[1]); }   /* 화면 버튼 글자 (짧은 낱말은 번역표에 넣으면 다른 문장 조각 번역을 건드려서 따로 둠) */
 function touchS(){ return TOUCH.sz*clamp(Math.min(innerWidth,innerHeight)/390,0.8,1.5); }
 function touchCtx(){ const c=player&&player.car, P=state==='play'?uiPanel():null; return {c,air:!!(c&&c.air),tank:!!(c&&c.tank),P}; }
 /* 버튼 자리 (화면 CSS 픽셀) — 매 프레임 다시 계산 (화면 크기·설정·탈것·가게에 따라) */
 function touchLayout(){ const W=innerWidth, H=innerHeight, S=touchS(), X=touchCtx(), L=[];
-  L.push({id:'atk',x:W-78*S,y:H-82*S,r:46*S,ic:'👊',lb:tlb('atk')});
+  const plain=!!(X.c&&!X.air&&!X.tank), dby=plain&&carGun();   /* 🚗 b22: 일반 차 = ⬆ 가속 · ⬇ 브레이크·후진 · 🅿 핸드브레이크 (달리기 자리) · 총을 들면 👊 = 창밖 사격 */
+  L.push({id:'atk',x:W-78*S,y:H-82*S,r:46*S,ic:plain?(dby?'🔫':'🅿'):'👊',lb:plain?(dby?tlb('dby'):tlb('hb')):tlb('atk')});
   L.push({id:'enter',x:W-172*S,y:H-50*S,r:31*S,ic:'✋',lb:tlb('enter')});
   L.push({id:'weap',x:W-58*S,y:H-186*S,r:29*S,ic:'🔄',lb:tlb('weap')});
-  L.push({id:'run',x:W-150*S,y:H-148*S,r:29*S,ic:'🏃',lb:tlb('run'),hold:1});
+  if(X.c&&!X.air) L.push({id:'hb',x:W-150*S,y:H-148*S,r:26*S,ic:'🅿',lb:tlb('hb'),hold:1});
+  else L.push({id:'run',x:W-150*S,y:H-148*S,r:29*S,ic:'🏃',lb:tlb('run'),hold:1});
   if(X.c){ L.push({id:'horn',x:W-252*S,y:H-46*S,r:26*S,ic:'📯',lb:X.c.air==='heli'&&(X.c.army||X.c.armyHeli)?'EMP':tlb('horn')});
+    if(plain){ L.push({id:'gas',x:W-248*S,y:H-178*S,r:27*S,ic:'⬆',lb:tlb('gas'),hold:1}); L.push({id:'brk',x:W-248*S,y:H-116*S,r:27*S,ic:'⬇',lb:tlb('brk'),hold:1}); }
     if(X.air||X.tank){ L.push({id:'up',x:W-248*S,y:H-178*S,r:25*S,ic:'▲',lb:tlb(X.tank?'tu':'up'),hold:1}); L.push({id:'down',x:W-248*S,y:H-118*S,r:25*S,ic:'▼',lb:tlb(X.tank?'tu':'down'),hold:1}); } }
   { const T4=TOP_IDS.slice(0,isStandalone()?3:4); T4.forEach((q,i)=>L.push({id:q[0],x:W-MOB_BTN/2-(T4.length-1-i)*MOB_BTN,y:MOB_TOP/2,r:13,hr:MOB_BTN/2+1,ic:q[1],lb:'',tap:1,top:1})); }   /* 📱 b20: ⏸ 🗺 🌍 ⛶ = 위 띠 오른쪽 끝 작은 아이콘 (⛶ 는 홈 화면 앱이면 없음) */
   const SA=TOUCH.sa||(TOUCH.sa=safeInsets()); for(const b of L){ b.x+=b.x>W/2?-SA.r:SA.l; b.y+=b.y>H/2?-SA.b:SA.t; }   /* 노치·홈 막대(safe-area)만큼 안쪽으로 */
@@ -12286,7 +12320,7 @@ function touchTap(b){ touchVib(14); if(b.id==='fs'){ fsAction(); return; } if(b.
 function touchPlayable(){ return state==='play' && !paused && !PADLOST && !TOUCH.rot && !twoP && !(player&&player.tut); }
 function touchPad(){ const b=TPAD.buttons, B=TOUCH.btn, set=(i,v)=>{ b[i].pressed=!!v; b[i].value=v?1:0; };
   for(let i=0;i<17;i++) set(i,false); const c=player&&player.car, air=!!(c&&c.air), plainCar=!!(c&&!c.air&&!c.tank);
-  if(touchPlayable()){ set(0,B.atk&&!plainCar); set(1,B.atk&&plainCar); set(2,B.enter); set(3,B.horn); set(5,B.weap); set(10,B.run); set(7,air&&B.up); set(6,air&&B.down); }
+  if(touchPlayable()){ const gun=plainCar&&carGun(); set(0,B.atk&&(!plainCar||gun)); set(1,(B.atk&&plainCar&&!gun)||(c&&!air&&B.hb)); set(2,B.enter); set(3,B.horn); set(5,B.weap); set(10,B.run&&!c); set(7,(air&&B.up)||(plainCar&&B.gas)); set(6,(air&&B.down)||(plainCar&&B.brk)); }   /* 🚗 b22: ⬆ = RT · ⬇ = LT · 🅿 = B · 총이면 👊 = A (창밖 사격) */
   let ax=0, ay=0; const S=TOUCH.stick; if(S&&touchPlayable()){ const R=TOUCH.stickR||60; ax=clamp((S.x-S.ox)/R,-1,1); ay=clamp((S.y-S.oy)/R,-1,1); const m=Math.hypot(ax,ay); if(m>1){ ax/=m; ay/=m; } }
   TPAD.axes[0]=ax; TPAD.axes[1]=ay; return TPAD; }
 function touchSynth(type,x,y){ TOUCH.synth=true; try{ const ev=new MouseEvent(type,{clientX:x,clientY:y,button:0,buttons:type==='mouseup'?0:1,bubbles:true,cancelable:true}); (type==='mouseup'?window:cv).dispatchEvent(ev); }catch(e){} TOUCH.synth=false; }
@@ -12334,7 +12368,7 @@ function touchFrame(){ if(!TOUCH.on) return; const W=innerWidth, H=innerHeight, 
     const on=!!TOUCH.btn[b.id]; ctx.globalAlpha=on?Math.min(1,op+0.35):op; ctx.fillStyle=on?'#ffd84a':b.id==='atk'?'#d84315':b.n?'#1565c0':'#263238'; ctx.beginPath(); ctx.arc(b.x,b.y,b.r*(on?0.94:1),0,7); ctx.fill();
     ctx.globalAlpha=Math.min(1,op+0.25); ctx.strokeStyle='#fff'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,7); ctx.stroke();
     ctx.globalAlpha=Math.min(1,op+0.45); ctx.fillStyle='#fff'; ctx.font=(b.n?'bold ':'')+Math.round(b.r*(b.lb?0.7:0.8))+'px "Malgun Gothic",sans-serif'; ctx.fillText(b.ic,b.x,b.y-(b.lb?b.r*0.14:0));
-    if(b.lb){ ctx.font='bold '+Math.round(Math.max(9,b.r*0.3))+'px "Malgun Gothic",sans-serif'; ctx.fillText(b.lb,b.x,b.y+b.r*0.56); }
+    if(b.lb){ ctx.font='bold '+Math.round(Math.max(9,b.r*0.3))+'px "Malgun Gothic",sans-serif'; ctx.fillText(b.lb,b.x,b.y+b.r*0.56,b.r*1.8); }
     if(b.id==='mm'&&mmSize===3&&mmAlert()){ ctx.globalAlpha=0.6+0.4*Math.sin(performance.now()/160); ctx.fillStyle='#ff3b3b'; ctx.beginPath(); ctx.arc(b.x+b.r*0.7,b.y-b.r*0.7,b.r*0.28,0,7); ctx.fill(); } }   /* 숨긴 미니맵에 알림 표시가 있으면 깜빡이는 점 */
   const S=TOUCH.stick; if(S){ const R=TOUCH.stickR||56, dx=S.x-S.ox, dy=S.y-S.oy, m=Math.hypot(dx,dy), k=m>R?R/m:1, run=m>=R*0.95;
     ctx.globalAlpha=op; ctx.fillStyle='#263238'; ctx.beginPath(); ctx.arc(S.ox,S.oy,R,0,7); ctx.fill(); ctx.globalAlpha=Math.min(1,op+0.2); ctx.strokeStyle=run?'#ffd84a':'#fff'; ctx.lineWidth=run?4:2; ctx.beginPath(); ctx.arc(S.ox,S.oy,R,0,7); ctx.stroke();
@@ -12360,7 +12394,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b21';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b22';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
