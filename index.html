@@ -7566,8 +7566,8 @@ function kReinforce(k,dt){
   k.reinT-=dt; if(k.reinT<=0){ k.reinT=12;
     const copsNear=cops.filter(o=>o.alive&&Math.hypot(o.x-k.x,o.y-k.y)<900).length;
     if(copsNear<8){ for(let i=0;i<2;i++){ const c=spawnTraffic('police',650,1200,kGoal); if(c){ c.dispatch=kGoal; } } }
-    if(thugs.filter(o=>o.alive&&o.role==='kaiju').length<4){ const p=kWalkSpot(k,520); if(p){ for(let i=0;i<3;i++){ const g=makeThug(p.x+rand(-20,20),p.y+rand(-20,20),'kaiju'); thugs.push(g); } if(!k.gangSaid){ k.gangSaid=true; showBannerAll('🟣 보라 갱단도 괴수와 싸우러 왔다!','#d28cff',2.5); } } }
-    if(soldiers.filter(o=>o.alive&&o.squad).length<4){ const p=kWalkSpot(k,560); if(p){ for(let i=0;i<3;i++){ spawnSoldier(-1,(p.x+rand(-20,20))/T,(p.y+rand(-20,20))/T); const s=soldiers[soldiers.length-1]; s.squad=true; } if(!k.armySaid){ k.armySaid=true; showBannerAll('🪖 군부대 분대 투입!','#9acd32',2.5); } } } }
+    if(thugs.filter(o=>o.alive&&o.role==='kaiju').length<4){ const p=kWalkSpot(k,520); if(p){ for(let i=0;i<3;i++){ const q=kNearSpot(p), g=makeThug(q.x,q.y,'kaiju'); thugs.push(g); } if(!k.gangSaid){ k.gangSaid=true; showBannerAll('🟣 보라 갱단도 괴수와 싸우러 왔다!','#d28cff',2.5); } } }
+    if(soldiers.filter(o=>o.alive&&o.squad).length<4){ const p=kWalkSpot(k,560); if(p){ for(let i=0;i<3;i++){ const q=kNearSpot(p); spawnSoldier(-1,q.x/T,q.y/T); const s=soldiers[soldiers.length-1]; s.squad=true; } if(!k.armySaid){ k.armySaid=true; showBannerAll('🪖 군부대 분대 투입!','#9acd32',2.5); } } } }
   k.artT-=dt; if(k.artT<=0){ k.artT=20; showBannerAll('🪖 포격 지원 — 머리를 숙여요!','#9acd32',2); kSfx('whistle'); for(let q=0;q<3;q++) setTimeout0(1.3+q*0.35,()=>{ if(!kAlive()) return; const p=kaiju.pts[(Math.random()*kaiju.pts.length)|0]; puff(p.x,p.y,24,'#ff9a2e',200,0.6,8); puff(p.x,p.y,14,'#555',100,1.2,10); kSfx('boom',p.x,p.y); shake=Math.max(shake,0.15); kaijuDamage(90,{weak:false,x:p.x,y:p.y},null,null,null,true); }); }
   for(const c of cars){ if(!c.tank||c.wreck||isHumanCar(c)) continue; if(Math.hypot(c.x-k.x,c.y-k.y)>700) continue; c.kCanT=(c.kCanT==null?rand(1,3):c.kCanT)-dt;
     if(c.kCanT<=0){ c.kCanT=rand(2.6,3.6); c.turretA=Math.atan2(k.y-c.y,k.x-c.x); const p=k.pts[(Math.random()*Math.min(5,k.pts.length))|0]; kTracers.push({x1:c.x,y1:c.y,x2:p.x,y2:p.y,t:0.12,col:'rgba(255,150,40,.95)',w:5}); puff(p.x,p.y,14,'#ff9a2e',150,0.4,6); kSfx('boom',p.x,p.y); kaijuDamage(110,{weak:false,x:p.x,y:p.y},null,null,null,true); } }
@@ -7585,7 +7585,9 @@ function kHeliAI(c,dt){ c.climb=c.alt<0.55?1:(c.alt>0.65?-1:0); if(c.flash>0) c.
   if(d<520){ c.fireT-=dt; if(c.fireT<=0){ const p=k.pts[(Math.random()*Math.min(6,k.pts.length))|0]; c.gunA=Math.atan2(p.y-c.y,p.x-c.x);
     if(c.armyHeli){ c.fireT=2.6; kTracers.push({x1:c.x,y1:c.y,x2:p.x,y2:p.y,t:0.15,col:'rgba(255,150,40,.95)',w:4}); puff(p.x,p.y,16,'#ff9a2e',160,0.5,7); kSfx('boom',p.x,p.y); kaijuDamage(120,{weak:false,x:p.x,y:p.y},null,c.x,c.y,true); }   // 로켓
     else { c.burst=(c.burst||0)+1; c.fireT=c.burst%6?0.12:1.2; c.flash=0.05; kTracers.push({x1:c.x,y1:c.y,x2:p.x+rand(-10,10),y2:p.y+rand(-10,10),t:0.06,col:'rgba(140,190,255,.9)'}); sfx('smg',c.x,c.y); kaijuDamage(9,{weak:false,x:p.x,y:p.y},null,c.x,c.y,false); } } } }
-function kWalkSpot(k,R){ for(let q=0;q<30;q++){ const a=rand(0,6.28), x=k.x+Math.cos(a)*R, y=k.y+Math.sin(a)*R; const t=tileAt(x,y); if(t===WALK||t===ROAD||t===SAND||t===PARK) return {x,y}; } return null; }
+function kSpotOk(x,y){ if(!(x>T&&y>T&&x<(N-1)*T&&y<(NY-1)*T)) return false; const t=tileAt(x,y); return (t===WALK||t===ROAD||t===SAND||t===PARK)&&!circleSolid(x,y,10)&&onMain(x,y); }   /* 🧱 b25: 괴수 지원 병력 자리 = 맵 안 · 걷는 칸 · 벽/건물/잔해 없음 · 본 연결 지역 */
+function kWalkSpot(k,R){ for(const f of [1,0.8,1.25,0.6]) for(let q=0;q<30;q++){ const a=rand(0,6.28), x=k.x+Math.cos(a)*R*f, y=k.y+Math.sin(a)*R*f; if(kSpotOk(x,y)) return {x,y}; } return null; }
+function kNearSpot(p){ for(let q=0;q<10;q++){ const x=p.x+rand(-20,20), y=p.y+rand(-20,20); if(kSpotOk(x,y)) return {x,y}; } return {x:p.x,y:p.y}; }   /* 졸개·분대원 하나하나: 흩어 놓되 벽 속이면 다시, 안 되면 중심 자리(이미 검사됨) */
 // 🚧 경찰 저지선: 괴수와 플레이어 사이에 경찰차를 비스듬히 세우고 콘을 깔고 그 뒤에서 사격
 function kBarricade(){ const k=kaiju; if(!kAlive()) return; const tg=kTarget(k), a=Math.atan2(tg.y-k.y,tg.x-k.x), dist=Math.hypot(tg.x-k.x,tg.y-k.y); if(dist<360){ k.barT=6; return; } const d=Math.min(dist*0.55,420);
   const bx=k.x+Math.cos(a)*d, by=k.y+Math.sin(a)*d, px=-Math.sin(a), py=Math.cos(a); let made=0;
@@ -7741,7 +7743,7 @@ function drawBodies(x0,x1,y0,y1){ for(const b of bodies){ if(b.x<x0-30||b.x>x1+3
   const hair=(b.look&&b.look.hair)||'#2b1d14'; ctx.fillStyle=b.kind==='cop'?'#1d3a7a':b.kind==='soldier'?'#4a6b2f':hair; ctx.beginPath(); ctx.arc(10.6,0,3.9,Math.PI*1.45,Math.PI*0.55,true); ctx.fill();
   ctx.restore(); } ctx.globalAlpha=1; }
 function reviveBody(inc){ const b=inc.body; if(b){ const i=bodies.indexOf(b); if(i>=0) bodies.splice(i,1); }
-  const k=b?b.kind:'ped', x=inc.x, y=inc.y;
+  const k=b?b.kind:'ped', fs=(circleSolid(inc.x,inc.y,8)||!onMain(inc.x,inc.y))?toMain(freeSpot(inc.x,inc.y)):inc, x=fs.x, y=fs.y;   /* 🧱 b25: 벽 속에서 되살아나지 않게 */
   if(k==='cop'){ cops.push({x,y,a:0,hp:45,car:null,fireT:1,state:'fight',walk:0,alive:true,path:null,pathT:0,stuck:0,lx:x,ly:y,gang:kAlive(),walkAway:!kAlive(),leaveT:14}); }   // 살아난 경찰: 보스전이면 같이 싸우고, 평소엔 걸어서 복귀 (화면 밖에서 사라짐)
   else if(k==='soldier'){ spawnSoldier(-1,x/T,y/T); const s2=soldiers[soldiers.length-1]; s2.hp=80; s2.squad=true; s2.leaveT=kAlive()?60:14; }   // 살아난 군인도 걸어서 부대로 복귀
   else if(k==='merc' && b && b.merc){ const m=b.merc, own=m.owner, ownOk=!twoP||!own||HUMANS.includes(own), n=mercs.filter(o=>o.alive&&o.owner===own).length;
@@ -12506,7 +12508,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b24';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b25';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
