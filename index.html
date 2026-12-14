@@ -25,6 +25,30 @@
 <canvas id="c"></canvas>
 <div id="sa"></div>
 <script>
+/* 🌐 b28: 메신저 앱(카카오톡·인스타·페북·라인·네이버 등) 안의 브라우저로 열리면 소리·전체 화면·저장이 막히거나 예전 판이 남음 → 휴대폰 기본 브라우저로 넘김 */
+(function(){ try{
+  const ua=navigator.userAgent||'', url=location.href; if(/^file:/.test(url)) return;
+  const L=(navigator.language||'ko').slice(0,2), M={ko:['메신저 앱 안에서는 소리·저장이 잘 안 돼요','Safari나 Chrome으로 열어 주세요 (⋯ 또는 공유 → 다른 브라우저로 열기)','주소 복사','그냥 여기서 하기','복사됨!'],en:['Sound and saving may not work inside messenger apps','Please open in Safari or Chrome (⋯ or Share → Open in browser)','Copy link','Play here anyway','Copied!'],es:['Dentro de apps de mensajería el sonido y el guardado pueden fallar','Ábrelo en Safari o Chrome (⋯ o Compartir → Abrir en navegador)','Copiar enlace','Jugar aquí igual','¡Copiado!'],pt:['Dentro de apps de mensagens o som e o salvamento podem falhar','Abra no Safari ou Chrome (⋯ ou Compartilhar → Abrir no navegador)','Copiar link','Jogar aqui mesmo','Copiado!']}[L]||null;
+  const T=M||['메신저 앱 안에서는 소리·저장이 잘 안 돼요','Safari나 Chrome으로 열어 주세요','주소 복사','그냥 여기서 하기','복사됨!'];
+  const kakao=/KAKAOTALK/i.test(ua), line=/\bLine\//i.test(ua), android=/Android/i.test(ua), ios=/iPhone|iPad|iPod/i.test(ua);
+  const inapp=kakao||line||/FBAN|FBAV|FB_IAB|Instagram|NAVER\(inapp|everytimeApp|DaumApps|BAND\/|Snapchat|Twitter|; wv\)/i.test(ua);
+  if(!inapp) return;
+  if(sessionStorage.getItem('ap_inapp_tried')){ /* 이미 한 번 넘기려 했는데 그대로면 안내만 */ }
+  else { sessionStorage.setItem('ap_inapp_tried','1');
+    if(line){ location.href=url+(url.indexOf('?')<0?'?':'&')+'openExternalBrowser=1'; return; }
+    const go=kakao?'kakaotalk://web/openExternal?url='+encodeURIComponent(url):android?'intent://'+url.replace(/^https?:\/\//,'')+'#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end':null;
+    if(go) addEventListener('load',()=>setTimeout(()=>{ try{ location.href=go; }catch(e){} },300)); }   /* 게임을 다 불러온 뒤에 넘김 → 넘기기가 안 되면 여기서 그대로 할 수 있음 */
+  const show=()=>{ if(document.getElementById('ap_inapp')) return; const d=document.createElement('div'); d.id='ap_inapp';
+    d.style.cssText='position:fixed;left:0;right:0;top:0;z-index:99999;background:rgba(20,10,0,.94);color:#fff;font:600 15px/1.4 sans-serif;padding:12px 14px;text-align:center;border-bottom:3px solid #ffcc33';
+    d.innerHTML='<div>🔇 '+T[0]+'</div><div style="font-weight:400;font-size:13px;margin:4px 0 8px;color:#ffe9a8">'+T[1]+'</div>';
+    const b=(txt,fn)=>{ const e=document.createElement('button'); e.textContent=txt; e.style.cssText='margin:0 6px;padding:8px 14px;border-radius:8px;border:0;font:700 14px sans-serif;background:#ffcc33;color:#000'; e.onclick=fn; d.appendChild(e); return e; };
+    const c=b('📋 '+T[2],()=>{ const done=()=>{ c.textContent='✅ '+T[4]; }; try{ navigator.clipboard.writeText(url).then(done,()=>{ prompt('',url); }); }catch(e){ try{ prompt('',url); }catch(_){} } });
+    b(T[3],()=>d.remove()).style.background='#555';
+    (document.body||document.documentElement).appendChild(d); };
+  if(document.body) show(); else addEventListener('DOMContentLoaded',show);
+}catch(e){} })();
+</script>
+<script>
 if(typeof CanvasRenderingContext2D!=='undefined'){ const P=CanvasRenderingContext2D.prototype, A=P.arc, E=P.ellipse; P.arc=function(x,y,r,a0,a1,cc){ return A.call(this,x,y,r>0?r:0,a0,a1,cc); }; if(E) P.ellipse=function(x,y,rx,ry,rot,a0,a1,cc){ return E.call(this,x,y,rx>0?rx:0,ry>0?ry:0,rot,a0,a1,cc); }; }   // 🛡️ 반지름이 음수가 되어도 그림이 깨지지 않게
 
 // ================== 🌐 다국어 (한국어 · English · Español · Português) ==================
@@ -12533,7 +12557,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b27';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b28';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
