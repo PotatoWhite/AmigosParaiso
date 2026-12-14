@@ -3101,8 +3101,23 @@ function initAudio(){
   engSubG=AC.createGain(); engSubG.gain.value=0; engSub.connect(engSubG); engSubG.connect(master); engSub.start();
 }
 addEventListener('keydown',initAudio); addEventListener('mousedown',initAudio);
+/* 🔊 b26: 모바일 소리 깨우기 — ① 손가락을 뗄 때마다(touchend/pointerup/click) 멈춘 소리를 다시 켬: 아이폰은 진짜 손 터치 안에서만 소리를 켜 주고, 전화·알림·다른 앱 뒤에는 'interrupted'로 멈춰 있음
+   ② 아이폰 무음 스위치가 켜져 있어도 게임 소리가 나게(audioSession 'playback', 옛 iOS는 소리 없는 오디오를 함께 틀어 두는 방법) ③ 아이폰 음성은 첫 말을 손 터치 안에서 해야 열림 → 소리 없는 한 마디로 미리 엶 */
+const IOS_ANY=(()=>{ try{ const u=navigator.userAgent||''; return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1); }catch(e){ return false; } })();
+let silentEl=null;
+function silentLoop(){ if(silentEl||!IOS_ANY) return; try{ if(navigator.audioSession){ navigator.audioSession.type='playback'; return; } }catch(e){}
+  try{ const n=4410, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,str)=>{ for(let i=0;i<str.length;i++) v.setUint8(o+i,str.charCodeAt(i)); };
+    w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,44100,true); v.setUint32(28,88200,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
+    silentEl=document.createElement('audio'); silentEl.setAttribute('playsinline',''); silentEl.setAttribute('x-webkit-airplay','deny'); silentEl.loop=true; silentEl.preload='auto'; silentEl.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
+    const q=silentEl.play(); if(q&&q.catch) q.catch(()=>{ silentEl=null; }); }catch(e){ silentEl=null; } }
+let spUnlocked=false;
+function spUnlock(){ if(spUnlocked||muted||!voiceOn) return; try{ const S=window.speechSynthesis; if(!S||typeof SpeechSynthesisUtterance==='undefined') return; if(S.speaking||S.pending){ spUnlocked=true; return; } const u=new SpeechSynthesisUtterance(' '); u.volume=0; u.rate=2; S.speak(u); spUnlocked=true; }catch(e){} }
+function audioKick(){ try{ if(!AC) initAudio(); else if((AC.state==='suspended'||AC.state==='interrupted')&&!(typeof paused!=='undefined'&&paused)) AC.resume(); }catch(e){}
+  silentLoop(); if(silentEl&&silentEl.paused&&!(typeof paused!=='undefined'&&paused)){ try{ const q=silentEl.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} }
+  if(IOS_ANY||(typeof TOUCH!=='undefined'&&TOUCH.on)) spUnlock(); }
+['touchend','pointerup','click'].forEach(ev=>addEventListener(ev,audioKick,{capture:true,passive:true}));
 // 다른 탭으로 가면 소리를 멈춤 (화면이 멈춘 동안 사이렌·엔진 소리가 계속 나는 것 방지)
-document.addEventListener&&document.addEventListener('visibilitychange',()=>{ if(!AC) return; try{ if(document.hidden) AC.suspend(); else if(!paused) AC.resume(); }catch(e){} });   /* 81: 일시정지 중이면 돌아와도 소리는 일시정지를 풀 때 */
+document.addEventListener&&document.addEventListener('visibilitychange',()=>{ try{ if(document.hidden&&silentEl) silentEl.pause(); }catch(e){} if(!AC) return; try{ if(document.hidden) AC.suspend(); else if(!paused) AC.resume(); }catch(e){} });   /* 81: 일시정지 중이면 돌아와도 소리는 일시정지를 풀 때 */
 addEventListener('keydown',e=>{
   if((e.ctrlKey||e.metaKey) && e.code==='KeyS'){ e.preventDefault(); if(state==='play'){ saveGame(false); } }
   if(e.code==='F9' && state!=='title'){ e.preventDefault(); if(state==='play') saveGame(true); noSave=true; goMainMenu(); }   // 저장 후 시작 화면으로
@@ -12223,7 +12238,8 @@ let paused=false, pauseBtns=[], pausePrev={}, pauseSel=0, pauseItems=[];
 function canPause(){ return state!=='title' && state!=='lobby'; }
 function setPause(on){ if(on && !canPause()) return; paused=on; if(on) pauseSel=0; for(const k in keys) keys[k]=false; mouseDown=false;
   try{ if(AC){ if(on) AC.suspend(); else AC.resume(); } }catch(e){}
-  try{ if(window.speechSynthesis){ if(on) speechSynthesis.pause(); else { speechSynthesis.resume(); SPQ.last=performance.now(); } } }catch(e){} }
+  try{ if(silentEl){ if(on) silentEl.pause(); } }catch(e){}   /* 🔊 b26 */
+  try{ if(window.speechSynthesis){ if(on&&(IOS_ANY||(typeof TOUCH!=='undefined'&&TOUCH.on))) spCancel(); else if(on) speechSynthesis.pause(); else {   /* 🔊 b26: 휴대폰 음성은 pause() 뒤 resume()이 자주 먹통 → 휴대폰은 일시정지 때 말을 끊음 */ speechSynthesis.resume(); SPQ.last=performance.now(); } } }catch(e){} }
 addEventListener('keydown',e=>{ if(e.repeat) return;
   if(PADLOST){ e.preventDefault(); padLostKey(); return; }   /* 🎮 FIX7 (9) */
   if((e.code==='Escape'||e.code==='KeyP') && canPause()){ e.preventDefault(); setPause(!paused); return; }
@@ -12508,7 +12524,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b25';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b26';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
