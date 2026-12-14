@@ -3105,14 +3105,23 @@ addEventListener('keydown',initAudio); addEventListener('mousedown',initAudio);
    ② 아이폰 무음 스위치가 켜져 있어도 게임 소리가 나게(audioSession 'playback', 옛 iOS는 소리 없는 오디오를 함께 틀어 두는 방법) ③ 아이폰 음성은 첫 말을 손 터치 안에서 해야 열림 → 소리 없는 한 마디로 미리 엶 */
 const IOS_ANY=(()=>{ try{ const u=navigator.userAgent||''; return /iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1); }catch(e){ return false; } })();
 let silentEl=null;
-function silentLoop(){ if(silentEl||!IOS_ANY) return; try{ if(navigator.audioSession){ navigator.audioSession.type='playback'; return; } }catch(e){}
+function silentLoop(){ if(silentEl||!IOS_ANY) return; try{ if(navigator.audioSession){ navigator.audioSession.type='playback'; } }catch(e){}   /* b27: audioSession이 있어도 소리 없는 오디오를 함께 틀어 둠 (일부 iOS에서 audioSession만으론 무음 스위치를 못 넘음) */
   try{ const n=4410, b=new ArrayBuffer(44+n*2), v=new DataView(b), w=(o,str)=>{ for(let i=0;i<str.length;i++) v.setUint8(o+i,str.charCodeAt(i)); };
     w(0,'RIFF'); v.setUint32(4,36+n*2,true); w(8,'WAVE'); w(12,'fmt '); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,44100,true); v.setUint32(28,88200,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,'data'); v.setUint32(40,n*2,true);
     silentEl=document.createElement('audio'); silentEl.setAttribute('playsinline',''); silentEl.setAttribute('x-webkit-airplay','deny'); silentEl.loop=true; silentEl.preload='auto'; silentEl.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));
     const q=silentEl.play(); if(q&&q.catch) q.catch(()=>{ silentEl=null; }); }catch(e){ silentEl=null; } }
 let spUnlocked=false;
 function spUnlock(){ if(spUnlocked||muted||!voiceOn) return; try{ const S=window.speechSynthesis; if(!S||typeof SpeechSynthesisUtterance==='undefined') return; if(S.speaking||S.pending){ spUnlocked=true; return; } const u=new SpeechSynthesisUtterance(' '); u.volume=0; u.rate=2; S.speak(u); spUnlocked=true; }catch(e){} }
-function audioKick(){ try{ if(!AC) initAudio(); else if((AC.state==='suspended'||AC.state==='interrupted')&&!(typeof paused!=='undefined'&&paused)) AC.resume(); }catch(e){}
+/* 🔊 b27: 효과음만 안 나는 경우 — 휴대폰(특히 아이폰)에서 전화·알림·백그라운드 뒤 오디오가 'running'이라면서 시계가 멈춰 소리를 안 내거나, 다시 켜기(resume)가 끝내 안 되는 경우가 있음
+   → 1초마다 오디오 시계를 살펴서 멈췄으면 표시해 두고, 다음 터치 때 오디오를 통째로 새로 만듦 (음성은 다른 길이라 멀쩡했던 것) */
+const AUD_HP={ct:-1,stuck:0,off:0,rebuilt:0};
+try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}   /* 무음 스위치 대응은 오디오를 만들기 전에 정해 둬야 확실 */
+setInterval(()=>{ try{ if(!AC||(typeof paused!=='undefined'&&paused)||document.hidden){ AUD_HP.ct=-1; AUD_HP.stuck=0; AUD_HP.off=0; return; }
+  if(AC.state==='running'){ AUD_HP.off=0; const c=AC.currentTime; if(AUD_HP.ct>=0&&c-AUD_HP.ct<0.3) AUD_HP.stuck++; else AUD_HP.stuck=0; AUD_HP.ct=c; }
+  else { AUD_HP.off++; AUD_HP.ct=-1; try{ AC.resume(); }catch(e){} } }catch(e){} },1000);
+function audioRebuild(){ try{ const old=AC; try{ if(mus.timer){ clearInterval(mus.timer); mus.timer=null; } }catch(e){} try{ rainSrc=null; rainGain=null; }catch(e){}
+    AC=null; try{ old&&old.close&&old.close().catch(()=>{}); }catch(e){} initAudio(); try{ if(AC&&AC.resume) AC.resume(); }catch(e){} AUD_HP.ct=-1; AUD_HP.stuck=0; AUD_HP.off=0; AUD_HP.rebuilt++; }catch(e){ if(typeof reportErr==='function') reportErr(e,'audioRebuild'); } }
+function audioKick(){ try{ const P=typeof paused!=='undefined'&&paused; if(!AC) initAudio(); else if(!P&&(AUD_HP.stuck>=2||AUD_HP.off>=3)) audioRebuild(); else if((AC.state==='suspended'||AC.state==='interrupted')&&!P) AC.resume(); }catch(e){}
   silentLoop(); if(silentEl&&silentEl.paused&&!(typeof paused!=='undefined'&&paused)){ try{ const q=silentEl.play(); if(q&&q.catch) q.catch(()=>{}); }catch(e){} }
   if(IOS_ANY||(typeof TOUCH!=='undefined'&&TOUCH.on)) spUnlock(); }
 ['touchend','pointerup','click'].forEach(ev=>addEventListener(ev,audioKick,{capture:true,passive:true}));
@@ -12524,7 +12533,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b26';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b27';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
