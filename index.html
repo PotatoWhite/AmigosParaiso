@@ -9751,7 +9751,7 @@ const TUT_KEYS={
    SA 차: A(RT) 가속 · X(LT) 브레이크·후진 · B 창밖 사격(총) · RB 핸드브레이크 · LB(L3) 경적·사이렌 · Y 내리기 · 십자키 ←→ 무기
    SA 헬기·비행기: B 기관총 · A(RT) 상승 · X(LT) 하강 · LB 경적/EMP · Y 내리기 · SA 탱크: B 포탄 · A/X 가속·후진 · RB 핸드브레이크 · 오른쪽 스틱 포신
    메뉴(타이틀·일시정지·가게 창·튜토리얼)에선 바꾸지 않음 = A 선택 · B 취소 */
-let PAD_LAY='sa'; try{ if(localStorage.getItem('miniGTA2D_padLay')==='std') PAD_LAY='std'; }catch(e){}
+let PAD_LAY='std'; try{ if(localStorage.getItem('miniGTA2D_padLay')==='sa') PAD_LAY='sa'; }catch(e){}   /* 🎮 b29: 컨트롤러 기본을 원래 배치(A 공격)로 되돌림 — 클래식 배치는 설정에서 고르면 계속 쓸 수 있음 */
 const PADK_STD=TUT_KEYS.pad, PADK_SA={prev:'←',run:'A (누르고 있기)',horn:'LB',thumb:'X',map:'R3',pause:'Start',help:'Back',ok:'A',back:'B',buy:'십자키 + A',atk:'B',enter:'Y',weap:'십자키 ←→',climb:'A / RT',desc:'X / LT',move:'L스틱',drive:'L스틱 + A',turret:'오른쪽 스틱',next:'A',skip:'B',atkc:'B',hb:'RB',rev:'X · 스틱 반대로'};
 const KBH_STD=KB_HELP.pad, KBH_SA=['🎮 L스틱 이동 · A 달리기 · B 공격(차: 창밖 사격) · Y 타기·내리기','십자키 ←→ / LB 무기 · RB 조준 고정 · X 역따봉 · 범인 옆 Y 수갑','차: A 가속 · X 브레이크·후진 · RB 핸드브레이크 · LB 경적 · 비행: A 상승 · X 하강 · 십자키 ↑↓ 상점'];
 function padLayApply(){ TUT_KEYS.pad=PAD_LAY==='sa'?PADK_SA:PADK_STD; KB_HELP.pad=PAD_LAY==='sa'?KBH_SA:KBH_STD; }
@@ -12557,7 +12557,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b28';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b29';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
