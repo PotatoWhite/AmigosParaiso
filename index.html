@@ -8651,7 +8651,7 @@ function genericLot(bi,bj,lx,ly){
 }
 
 // ================== 🧱 바닥 캐시: 블록(10×10칸)마다 바닥·연석·차선을 한 번만 그려 두고 이미지로 붙임 (빠름) ==================
-let LOD_FAR=false, PLOD=false; const GUARD_LOD_LOOK={hair:'#111'}; const GCH=new Map(), GCH2=new Map(); const CHW=BL*T;
+let LOD_FAR=false, PLOD=false, DRV_FAR=false; const DRV_FAR_ON=300, DRV_FAR_OFF=150; const GUARD_LOD_LOOK={hair:'#111'}; const GCH=new Map(), GCH2=new Map(); const CHW=BL*T;
 function groundChunk(ci,cj){
   const c=document.createElement('canvas'); c.width=c.height=CHW; const g=c.getContext('2d'); if(!g) return null;
   g.translate(-ci*CHW,-cj*CHW);
@@ -9057,7 +9057,7 @@ const CROWD_N=26, CROWD_R=0.36; let FRAMEN=0, LSN_ON=true, LSN_F=-1, LSN_B=0, LS
 function lsnScale(){ const zz=curZ*DPR; return zz>0.8?1:zz>0.55?0.75:0.5; }
 function farChunk(ci,cj,peek){ const k=ci*100+cj, s=lsnScale(); let e=LSN.get(k); const ok=!!(e&&e.s===s);
   if(ok && FRAMEN-e.f<LSN_AGE) return e;
-  if(LSN_F!==FRAMEN){ LSN_F=FRAMEN; LSN_B=LSN_BUD; }
+  if(LSN_F!==FRAMEN){ LSN_F=FRAMEN; LSN_B=LOD_FAR?LSN_BUD:(FRAMEN%4===0?1:0); }
   if(LSN_B<=0) return ok?e:null;
   LSN_B--;
   let G=GCH.get(k); if(G===undefined){ G=groundChunk(ci,cj); GCH.set(k,G); }
@@ -9081,9 +9081,9 @@ function farChunk(ci,cj,peek){ const k=ci*100+cj, s=lsnScale(); let e=LSN.get(k)
   }catch(err){} finally{ try{ g.restore(); }catch(_){} ctx=pc; HPV=ph; }
   e.f=FRAMEN; return e; }
 function drawFarChunks(tx0,tx1,ty0,ty1){ const ci0=Math.max(0,Math.floor(tx0/BL)), ci1=Math.min(NB-1,Math.floor(tx1/BL)), cj0=Math.max(0,Math.floor(ty0/BL)), cj1=Math.min(NBY-1,Math.floor(ty1/BL)), sc=lsnScale(), V=[];
-  if(LSN_F!==FRAMEN){ LSN_F=FRAMEN; LSN_B=LSN_BUD; }
+  if(LSN_F!==FRAMEN){ LSN_F=FRAMEN; LSN_B=LOD_FAR?LSN_BUD:(FRAMEN%4===0?1:0); }
   for(let ci=ci0;ci<=ci1;ci++) for(let cj=cj0;cj<=cj1;cj++){ if(HPV && !hpVis((ci*BL+BL/2)*T,(cj*BL+BL/2)*T,CHW*0.75)) continue; V.push(ci,cj); const e=LSN.get(ci*100+cj); if(e) e.used=FRAMEN; }
-  let miss=false; if(LSN_MF!==FRAMEN){ LSN_MF=FRAMEN; LSN_MB=8; } for(let i=0;i<V.length;i+=2){ const e=LSN.get(V[i]*100+V[i+1]); if(!e){ if(LSN_MB>0){ LSN_MB--; LSN_B++; } if(!farChunk(V[i],V[i+1])) miss=true; } }   // 없는 조각부터 먼저 만듦 (프레임당 최대 8장 더 — 예전 방식으로 한 프레임 그리는 것보다 쌈)
+  let miss=false; if(LSN_MF!==FRAMEN){ LSN_MF=FRAMEN; LSN_MB=LOD_FAR?8:2; } for(let i=0;i<V.length;i+=2){ const e=LSN.get(V[i]*100+V[i+1]); if(!e){ if(LSN_MB>0){ LSN_MB--; LSN_B++; } if(!farChunk(V[i],V[i+1])) miss=true; } }   // 없는 조각부터 먼저 만듦 (프레임당 최대 8장 더 — 예전 방식으로 한 프레임 그리는 것보다 쌈)
   if(miss) return false;   // 하나라도 아직 없으면 이번 프레임은 예전 방식으로 그림
   if(LSN_B>0){ const S=[]; for(let i=0;i<V.length;i+=2){ const e=LSN.get(V[i]*100+V[i+1]); if(e&&(e.s!==sc||FRAMEN-e.f>=LSN_AGE)) S.push(e.s!==sc?-1e9:e.f,V[i],V[i+1]); }   // 오래된 조각부터 새로 그림 (골고루 돌아가며) · 확대가 바뀐 조각은 먼저 (그 전까지는 예전 조각을 늘려서 씀)
     const ord=[]; for(let i=0;i<S.length;i+=3) ord.push(i); ord.sort((a,b)=>S[a]-S[b]); for(let j=0;j<ord.length&&LSN_B>0;j++) farChunk(S[ord[j]+1],S[ord[j]+2]); }
@@ -9102,7 +9102,8 @@ function draw(){
     HPV={x:CAMX+sx,y:CAMY+sy,nx:SPLIT_N.nx,ny:SPLIT_N.ny}; }
   const tx0=Math.max(0,Math.floor(x0/T)), tx1=Math.min(N-1,Math.floor(x1/T)), ty0=Math.max(0,Math.floor(y0/T)), ty1=Math.min(NY-1,Math.floor(y1/T));
   drawDesert(x0,x1,y0,y1); try{ drawOffRail(x0,x1,y0,y1); drawCollLot(x0,x1,y0,y1); }catch(e){ reportErr(e,'b5off'); } drawMirages(x0,x1,y0,y1); drawOcean(x0,x1,y0,y1); drawSeaLife(x0,x1,y0,y1);
-  const far=LOD_FAR&&LSN_ON&&drawFarChunks(tx0,tx1,ty0,ty1); FAR_NOGYM=far;   /* ⚡ 높이 날 때: 땅+건물+지붕+가로등+소품을 한 장으로 합친 조각 그림 → 그리기 명령 수가 크게 줄어듦 */
+  { const c=player.car, sp=c&&!c.air?Math.hypot(c.vx,c.vy):0; if(!c||c.air||twoP) DRV_FAR=false; else if(sp>DRV_FAR_ON) DRV_FAR=true; else if(sp<DRV_FAR_OFF) DRV_FAR=false; }   /* 🚗 b32: 빠르게 달릴 땐 땅+건물+지붕+소품을 합친 조각 그림으로 (그리기 명령 수↓) */
+  const far=(LOD_FAR||DRV_FAR)&&LSN_ON&&drawFarChunks(tx0,tx1,ty0,ty1); FAR_NOGYM=far;   /* ⚡ 높이 날 때: 땅+건물+지붕+가로등+소품을 한 장으로 합친 조각 그림 → 그리기 명령 수가 크게 줄어듦 */
   if(!far) drawGround(tx0,tx1,ty0,ty1);
   const bi0=Math.floor(tx0/BL), bi1=Math.floor(tx1/BL), bj0=Math.floor(ty0/BL), bj1=Math.floor(ty1/BL);
   if(!far){
@@ -12584,7 +12585,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b31';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b32';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
