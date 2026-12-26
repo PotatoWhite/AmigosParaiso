@@ -70,6 +70,7 @@ const HANGUL=/[가-힣]/;
 function trBuild(){ const keys=Object.keys(I18N_DATA).filter(k=>HANGUL.test(k)&&!/^\d+일$/.test(k)).sort((a,b)=>b.length-a.length); TR_RE=keys.length?new RegExp(keys.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null; }
 Object.assign(I18N_DATA,{"헌병 연행": ["MP escort", "Escolta de la PM", "Escolta da PE"], "수배 먼저": ["clear wanted first", "primero quita la búsqueda", "primeiro tire a procura"], "탈주병": ["Rogue", "Prófugo", "Foragido"], "탈영": ["AWOL", "Desertor", "Desertor"], "점호": ["Roll call", "Pase de lista", "Chamada"], "체포 중!": ["Being arrested!", "¡Te arrestan!", "Sendo preso!"], "의심": ["Suspicion", "Sospecha", "Suspeita"]});   /* 📱 b20 모바일 띠 */
 Object.assign(I18N_DATA,{"⚡ 번개 구슬!":["⚡ Lightning orb!","⚡ ¡Orbe de rayo!","⚡ Orbe de raio!"]});   /* ⚡ FIX16 (69) */
+Object.assign(I18N_DATA,{"🚂 기차에 탔다 — ":["🚂 On the train — ","🚂 Subiste al tren — ","🚂 Entrou no trem — "]," 내리기":[" get off"," bajar"," descer"],"🚂 달리는 기차에서 뛰어내렸다!":["🚂 Jumped off a moving train!","🚂 ¡Saltaste de un tren en marcha!","🚂 Pulou de um trem em movimento!"],"🚉 기차에서 내렸다":["🚉 Got off the train","🚉 Bajaste del tren","🚉 Desceu do trem"],"🔁 기차가 돌아 나오는 중…":["🔁 The train is turning around…","🔁 El tren está dando la vuelta…","🔁 O trem está fazendo a volta…"]," 기차 타기":[" board train"," subir al tren"," embarcar no trem"],"💥 타고 있던 기차가 탈선했다!":["💥 Your train derailed!","💥 ¡Tu tren descarriló!","💥 Seu trem descarrilou!"]});
 Object.assign(I18N_DATA,{"🎮 컨트롤러 배치: ":["🎮 Controller layout: ","🎮 Distribución del mando: ","🎮 Layout do controle: "]});
 Object.assign(I18N_DATA,{"수집 차고 헬기장":["Collection garage helipad","Helipuerto del garaje de colección","Heliponto da garagem de coleção"],"% · 헬기장에 내려앉으면 무료 급유":["% · land on a helipad for free fuel","% · aterriza en un helipuerto para repostar gratis","% · pouse no heliponto para abastecer grátis"]});
 Object.assign(I18N_DATA,{"핸드브레이크 (차)": ["Handbrake (car)", "Freno de mano (auto)", "Freio de mão (carro)"], "핸드브레이크": ["Handbrake", "Freno de mano", "Freio de mão"], "⌨️ {move} 이동 · {atk} 공격/구매 · {enter} 타기 · 차: {hb} 핸드브레이크": ["⌨️ {move} move · {atk} attack/buy · {enter} get in · car: {hb} handbrake", "⌨️ {move} mover · {atk} atacar/comprar · {enter} subir · auto: {hb} freno de mano", "⌨️ {move} mover · {atk} atacar/comprar · {enter} entrar · carro: {hb} freio de mão"], "{run} 달리기 · 차 안 {atkc} 창밖 사격(총) · 비행 {climb}/{desc} 상승·하강 · 탱크 {climb}/{desc} 포신": ["{run} run · in car {atkc} drive-by (gun) · flying {climb}/{desc} climb·descend · tank {climb}/{desc} turret", "{run} correr · en auto {atkc} disparar por la ventana (arma) · vuelo {climb}/{desc} subir·bajar · tanque {climb}/{desc} cañón", "{run} correr · no carro {atkc} atirar pela janela (arma) · voo {climb}/{desc} subir·descer · tanque {climb}/{desc} torre"], "🎮 L스틱 이동(끝까지=달리기) · A 공격/구매(차: 창밖 사격) · X 타기·내리기": ["🎮 L-stick move (push fully = run) · A attack/buy (car: drive-by) · X get in/out", "🎮 Stick izq. mover (a fondo = correr) · A atacar/comprar (auto: disparar por la ventana) · X subir/bajar", "🎮 Analógico esq. mover (até o fim = correr) · A atacar/comprar (carro: atirar pela janela) · X entrar/sair"], "RT/LT 가속·브레이크/후진(비행: 상승·하강) · 십자키 ↑↓ 상점 선택": ["RT/LT gas·brake/reverse (flying: climb·descend) · D-pad ↑↓ shop select", "RT/LT acelerar·frenar/reversa (vuelo: subir·bajar) · Cruceta ↑↓ elegir en tienda", "RT/LT acelerar·frear/ré (voo: subir·descer) · Direcional ↑↓ escolher na loja"], "차 안: 스틱 방향으로 운전 (반대로 당기면 브레이크 → 후진) · RT 가속 · LT 브레이크/후진": ["In a car: drive toward the stick (pull back = brake → reverse) · RT gas · LT brake/reverse", "En auto: maneja hacia el stick (jalar atrás = frenar → reversa) · RT acelerar · LT frenar/reversa", "No carro: dirija para onde o analógico aponta (puxar para trás = frear → ré) · RT acelerar · LT frear/ré"], "차 안 : A 창밖 사격(총) · B 핸드브레이크 · Y 경적(경찰차: 사이렌) · 근무 중 범인 옆 X = 수갑  /  Back : 조작 안내 숨기기": ["In a car: A drive-by (gun) · B handbrake · Y horn (police car: siren) · on duty next to suspect X = cuff  /  Back: hide controls", "En auto: A disparar por la ventana (arma) · B freno de mano · Y claxon (patrulla: sirena) · de servicio junto al sospechoso X = esposar  /  Back: ocultar controles", "No carro: A atirar pela janela (arma) · B freio de mão · Y buzina (viatura: sirene) · em serviço perto do suspeito X = algemar  /  Back: ocultar controles"], "차 안 : {atkc} 창밖 사격 (총을 들고 있을 때) · {hb} 핸드브레이크 · {down} 브레이크·후진 · {horn} 경적 (경찰차: 사이렌 · 군용 헬기: EMP) · 근무 중 범인 옆 {enter} = 수갑": ["In a car: {atkc} drive-by (while holding a gun) · {hb} handbrake · {down} brake·reverse · {horn} horn (police car: siren · army heli: EMP) · on duty next to suspect {enter} = cuff", "En auto: {atkc} disparar por la ventana (con arma) · {hb} freno de mano · {down} frenar·reversa · {horn} claxon (patrulla: sirena · helicóptero militar: EMP) · de servicio junto al sospechoso {enter} = esposar", "No carro: {atkc} atirar pela janela (com arma) · {hb} freio de mão · {down} frear·ré · {horn} buzina (viatura: sirene · helicóptero militar: EMP) · em serviço perto do suspeito {enter} = algemar"], "{rev}로 브레이크, 계속 누르면 후진이야. 내릴 땐 {enter}.": ["{rev} to brake — keep holding to reverse. {enter} to get out.", "{rev} para frenar — mantenlo para ir en reversa. {enter} para bajar.", "{rev} para frear — segure para dar ré. {enter} para sair."], "총을 들고 있으면 {atkc}으로 창밖으로 쏠 수 있어.": ["Holding a gun? {atkc} shoots out the window.", "¿Llevas un arma? {atkc} dispara por la ventana.", "Com uma arma na mão, {atkc} atira pela janela."], "가까운 적을 자동으로 노려. {hb}는 핸드브레이크야, 투코.": ["It auto-aims at the nearest enemy. {hb} is the handbrake, Tuco.", "Apunta solo al enemigo más cercano. {hb} es el freno de mano, Tuco.", "Mira sozinho no inimigo mais próximo. {hb} é o freio de mão, Tuco."], "창밖 사격": ["Drive-by", "Disparar por la ventana", "Atirar pela janela"], "브레이크·후진": ["Brake·reverse", "Frenar·reversa", "Frear·ré"], "LT · 스틱 반대로": ["LT · stick backward", "LT · stick hacia atrás", "LT · analógico para trás"], "⬇ 버튼 · 스틱 반대로": ["⬇ button · stick backward", "Botón ⬇ · stick hacia atrás", "Botão ⬇ · analógico para trás"], "왼쪽 조이스틱 · ⬆⬇ 버튼": ["Left joystick · ⬆⬇ buttons", "Joystick izq. · botones ⬆⬇", "Joystick esq. · botões ⬆⬇"], "👊 공격 버튼 (총)": ["👊 Attack button (gun)", "👊 Botón de ataque (arma)", "👊 Botão de ataque (arma)"], "🅿 버튼": ["🅿 button", "Botón 🅿", "Botão 🅿"], "입어 본 모습": ["Preview", "Vista previa", "Prévia"]});   /* b22 */
@@ -6479,7 +6480,7 @@ function drawAirport(){
 
 // ================== 👕 옷가게: 변장(별 -2) · 방탄복 · 가짜 경찰복 ==================
 function fakeCopOn(){ return !!(player.outfit && player.outfit.fakeCop) && !player.duty; }
-function hurtPlayer(amt){ if(player.spxInv!=null&&time<player.spxInv&&time>player.spxInv-1) return; if(state==='play'&&mercs.length) markAggr(ACT,player.car?player.car.x:player.x,player.car?player.car.y:player.y); if(player.boostT>0||player.tut||cineInv()) return; if(amt>0) rumble('hurt',clamp(amt/40,0,1)); player.lastHurtT=time; player.lastHurtT=time; if(player.armor>0){ const ab=amt*0.5; amt-=ab; player.armor=Math.max(0,player.armor-ab*0.8); if(player.armor<=0){ player.armor=0; showBanner('🦺 방탄복이 다 닳았어요','#ff9f6b',2); } } if(player.kf&&player.kf.test){ if(KF_TEST_HIT){ if(player.hp-amt<=1){ amt=Math.max(0,player.hp-1); player.kf.test.lose=true; } } else if(amt>0) player.kf.test.intr='hurt'; } player.hp-=amt; }   // 🦺 방탄복: 피해 절반을 막고 그만큼 내구도가 닳음 (오른쪽 위 회색 막대)
+function hurtPlayer(amt){ if(player.train) return;   /* 🚂 b31: 객차 안은 안전 */ if(player.spxInv!=null&&time<player.spxInv&&time>player.spxInv-1) return; if(state==='play'&&mercs.length) markAggr(ACT,player.car?player.car.x:player.x,player.car?player.car.y:player.y); if(player.boostT>0||player.tut||cineInv()) return; if(amt>0) rumble('hurt',clamp(amt/40,0,1)); player.lastHurtT=time; player.lastHurtT=time; if(player.armor>0){ const ab=amt*0.5; amt-=ab; player.armor=Math.max(0,player.armor-ab*0.8); if(player.armor<=0){ player.armor=0; showBanner('🦺 방탄복이 다 닳았어요','#ff9f6b',2); } } if(player.kf&&player.kf.test){ if(KF_TEST_HIT){ if(player.hp-amt<=1){ amt=Math.max(0,player.hp-1); player.kf.test.lose=true; } } else if(amt>0) player.kf.test.intr='hurt'; } player.hp-=amt; }   // 🦺 방탄복: 피해 절반을 막고 그만큼 내구도가 닳음 (오른쪽 위 회색 막대)
 function armorLoad(v,old){ if(typeof v==='number') return clamp(v,0,100); return (v||old)?100:0; }   // 예전 저장(참/거짓)도 읽음
 function inClothes(){ if(state!=='play'||player.car) return -1; for(let i=0;i<CLOTHES.length;i++) if(Math.hypot(player.x-CLOTHES[i].x,player.y-CLOTHES[i].y)<36) return i; return -1; }
 function buyOutfit(si,i){ if(uniformLock()) return;
@@ -7039,6 +7040,7 @@ function drawDownPlayer(){ const d=player.down, o=outfitLook(player), shirt=play
   if(d.rev>0){ ctx.strokeStyle='#7dff9a'; ctx.lineWidth=3; ctx.beginPath(); ctx.arc(player.x,player.y-30,15,a0,a0+Math.PI*2*Math.min(1,d.rev/2.5)); ctx.stroke(); }
   ctx.fillStyle='#fff'; ctx.font='bold 11px sans-serif'; ctx.textAlign='center'; ctx.fillText(Math.ceil(left),player.x,player.y-26); ctx.textAlign='left'; }
 function controlPlayer(dt){
+  if(player.train){ autoPath=null; mouseDown=false; if(wantEnter){ wantEnter=false; leaveTrain(false); } wantHorn=false; return; }   /* 🚂 b31: 기차 안 */
   if(player.down){ wantEnter=false; mouseDown=false; autoPath=null; return; }
   if(player.kf&&player.kf.train){ wantEnter=false; mouseDown=false; autoPath=null; return; }   /* 🥋 FIX7 (3): 수련 중엔 못 움직임 */
   if(player.incT>0){ wantEnter=false; mouseDown=false; autoPath=null; return; }   /* 🙏 FIX10 (29): 향 올리는 중 */
@@ -7046,6 +7048,7 @@ function controlPlayer(dt){
   if(wantEnter && player.duty && crime && crime.stage==='run' && crime.cuffable && !player.car){ wantEnter=false; crime.cuffNow=true; }   // 범인 옆에서 E/X = 수갑
   if(wantEnter&&!player.car&&altarNear()){ wantEnter=false; autoPath=null; offerIncense(); }
   if(wantEnter&&!player.car&&kfRankNear()){ wantEnter=false; autoPath=null; kfRankAsk(); }   /* 🐉 FIX12 (47): 사부 앞 E/X = 승단 수련을 청함 */   /* 🙏 FIX10 (29): 제단 앞 E/X = 향 올리기 */
+  if(wantEnter&&!player.car){ const b=trainBoardable(); if(b){ wantEnter=false; autoPath=null; boardTrain(b); } }   /* 🚂 b31 */
   if(wantEnter){ wantEnter=false; autoPath=null;
     if(player.car){ const sp=Math.hypot(player.car.vx,player.car.vy); if(sp<260||player.car.air) exitCar(false); else showBanner('너무 빨라서 내릴 수 없어요','#ccc',1.2); }
     else { const c=nearestCar(); if(c) enterCar(c); else if(gangCarNear) showBanner('🟣 보라색 차는 갱단만 탈 수 있어요!','#ce93d8',1.8); } }
@@ -8971,6 +8974,7 @@ function drawFire(x0,x1,y0,y1){
 
 function drawMe(viewer){ const hq=!player.car&&hrPre(player); drawMe0(viewer); if(hq) hrPost(player); }   /* 💥 FIX17 (72): 플레이어는 흔들림·번쩍임 + 공격 손맛(내딛기·반동) */
 function drawMe0(viewer){ if(player.krk&&player.krk.hide&&player.krk.ph==='under') return;
+  if(player.train){ if(viewer) drawTrainRider(); return; }   /* 🚂 b31: 기차 안에선 몸을 그리지 않음 */
   if(!player.car&&player.kf&&player.kf.train){ kfDrawTrainee(); return; }
   if(!player.car&&player.incT>0){ drawIncKneel(); return; }   /* 🙏 FIX10 (29): 향 올리기 */
   if(!player.car && state==='play' && player.down){ drawDownPlayer(); return; }
@@ -9027,6 +9031,7 @@ function drawMe0(viewer){ if(player.krk&&player.krk.hide&&player.krk.ph==='under
     else { drawGun(ctx,['','pistol','shotgun','smg'][player.weapon]||'pistol',player.flashT,player.skin); if(hasIllegal(player.weapon)){ ctx.fillStyle='rgba(255,200,40,.75)'; ctx.fillRect(3.5,1.6,player.weapon===1?9:13,1.1); ctx.fillStyle='rgba(255,245,200,'+(0.5+0.5*Math.sin(time*8))+')'; ctx.fillRect(player.weapon===1?10:13,1.5,1.5,1.3); } }   // 🏜️ 불법 총: 금빛 줄 + 반짝임
     ctx.restore(); if(FDJ) ctx.restore();
     if(viewer){ altarPrompt(); kfRankPrompt(); }
+    { const b=viewer?trainBoardable():null; if(b){ const t=KL('enter')+' 기차 타기'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; const w=ctx.measureText(t).width+16, X=player.x, Y=player.y-40; ctx.fillStyle='rgba(0,0,0,.7)'; rrect(X-w/2,Y-16,w,22,6); tapRegWorld(X-w/2,Y-16,w,22,tapEnter); ctx.fillStyle='#ffd27a'; ctx.textAlign='center'; ctx.fillText(t,X,Y); ctx.textAlign='left'; } }   /* 🚂 b31 */
     const c=viewer?nearestCar():null;
     if(c){ const t=KL('enter')+' 타기'; ctx.font='bold 13px "Malgun Gothic",sans-serif'; const w=ctx.measureText(t).width+16; ctx.fillStyle='rgba(0,0,0,.7)'; rrect(c.x-w/2,c.y-46,w,22,6); tapRegWorld(c.x-w/2,c.y-46,w,22,tapEnter); ctx.fillStyle='#fff'; ctx.textAlign='center'; ctx.fillText(t,c.x,c.y-30); ctx.textAlign='left'; }   // 🚗 타기 안내 (쓰는 장치 키로: E / X / .)
   } else if(player.car && viewer){
@@ -11419,6 +11424,7 @@ var TAG_K=1.55;   // 2v2 균형 보정 (시뮬로 맞춤)
 var TRAIN_HIT=false;
 const TRAINS=[], TR_X0=-96*T, TR_X1=(N+96)*T, TR_HW=15;
 const TRN={next:40, dir:1, n:0, hold:{'1':0,'-1':0}};
+const TRAIN_MAX=2, STA_STOP=8;   /* 🔁🚉 b30: 기차 2대가 계속 순환 · 중앙역(승강장 x33~37) 8초 정차 */
 const TRAIN_GAP=[30,60];   /* 🚂 FIX7 (16): 열차 간격 (초, 예전 60~120의 절반) · 상·하행 번갈아 · 선로마다 한 대씩 */
 const trBz=(a,b,c,d,t)=>{ const u=1-t; return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d; };
 function trackY(x,off){ const tx=x/T; if(tx<=31) return (22.5+off)*T; if(tx>=33) return (20.5+off)*T; let lo=0,hi=1; for(let i=0;i<12;i++){ const m=(lo+hi)/2; if(trBz(31,32,32,33,m)<tx) lo=m; else hi=m; } const t=(lo+hi)/2; return trBz(22.5+off,22.5+off,20.5+off,20.5+off,t)*T; }
@@ -11435,11 +11441,11 @@ function trainSpan(tr){ const h=s2xy(tr.s,tr.off)[0], t=s2xy(tr.s-tr.dir*tr.L,tr
 function mkTrain(dir){ const n=4+((Math.random()*3)|0), cars=[{k:'loco',len:78},{k:'tender',len:42}]; const pal=Math.random()<0.5?['#1f4d3a','#6b1e1e']:['#6b1e1e','#2a3b5c'];
   for(let i=0;i<n;i++){ const fr=i===n-1&&Math.random()<0.5; cars.push({k:fr?'box':'coach',len:fr?62:70,col:fr?'#7a4a2a':pal[i%2]}); }
   let L=0; for(const c of cars){ c.o=L; L+=c.len+6; } L-=6;
-  const x=dir>0?TR_X0:TR_X1; return {dir,off:dir>0?1:0,x,s:x2s(x),v:330,cars,L,hornCD:0,hornT:0,smokeT:0,chuffT:0,id:++TRN.n,t:0}; }
+  const x=dir>0?TR_X0:TR_X1; return {dir,off:dir>0?1:0,x,s:x2s(x),v:330,cars,L,hornCD:0,hornT:0,smokeT:0,chuffT:0,id:++TRN.n,t:0,stopT:0,stopDone:false}; }
 function bossOn(){ return !!kaiju||kOmen>=0; }
 /* 🚂💥 FIX7 (15): 열차 탈선 — 기관차에서 큰 폭발 → 객차가 차례로 연쇄 폭발 · 주변 피해 · 잔해는 잠시 남았다 사라짐 · 그 선로의 다음 열차 지연 */
 const TRAIN_DERAIL_HOLD=180, TRAIN_DEBRIS_T=45, TRAIN_WRECKS=[], TR_DEBRIS=[];
-function trainDerail(tr,m){ const i=TRAINS.indexOf(tr); if(i<0) return; const S=trainSegs(tr); TRAINS.splice(i,1); const byH=m&&m.owner&&HUMANS.includes(m.owner)?m.owner:null;
+function trainDerail(tr,m){ const i=TRAINS.indexOf(tr); if(i<0) return; forHumans(()=>{ if(player.train&&player.train.id===tr.id){ leaveTrain(true); player.boostT=0; player.hp-=35; player.hurtT=0.6; sfx('phurt'); showBanner('💥 타고 있던 기차가 탈선했다!','#ff6b6b',2.5); } }); const S=trainSegs(tr); TRAINS.splice(i,1); const byH=m&&m.owner&&HUMANS.includes(m.owner)?m.owner:null;
   TRAIN_WRECKS.push({segs:S.map(q=>({x:q.x,y:q.y,a:q.a+rand(-0.45,0.45),hl:q.hl,col:q.c.col||'#222',k:q.c.k})),t:0,i:0,byH}); TRN.hold[tr.dir]=time+TRAIN_DERAIL_HOLD; shake=Math.max(shake,0.6);
   if(byH) withH(byH,()=>{ stars=Math.min(5,(stars|0)+3); starT=0; if(repOf()>0){ repSub(2); } showBanner('🚂💥 내 지뢰로 열차가 탈선했다! 수배 ★+3','#ff5252',4); });
   showBannerAll('🚂💥 지뢰를 밟은 열차가 탈선했다! 이 선로는 한동안 운행 중지','#ffab40',3.5); }
@@ -11518,14 +11524,33 @@ function drawTrainDebris(){ for(const D of TR_DEBRIS){ if(!onScreenAny(D.x,D.y))
   if(hf>0){ ctx.globalAlpha=f*hf*0.7; ctx.fillStyle='#fff3c0'; ctx.fillRect(-D.hl,-TR_HW,D.hl*2,TR_HW*2); }
   ctx.restore(); } }
 function updTrains(dt){ updTrainWrecks(dt);
-  if(state==='play'||twoP){ TRN.next-=dt; if(TRN.next<=0){ if(!bossOn()&&(TRN.hold[TRN.dir]||0)<=time){ if(!TRAINS.some(q=>q.dir===TRN.dir)){ TRAINS.push(mkTrain(TRN.dir)); TRN.dir=-TRN.dir; TRN.next=rand(TRAIN_GAP[0],TRAIN_GAP[1]); } else TRN.next=8; } else { if(!bossOn()) TRN.dir=-TRN.dir; TRN.next=8; } } }
+  if(state==='play'||twoP){ TRN.next-=dt; if(TRN.next<=0){ if(!bossOn()&&(TRN.hold[TRN.dir]||0)<=time){ if(TRAINS.length<TRAIN_MAX&&!TRAINS.some(q=>q.dir===TRN.dir&&Math.abs(q.s-x2s(TRN.dir>0?TR_X0:TR_X1))<q.L+400)){ TRAINS.push(mkTrain(TRN.dir)); TRN.dir=-TRN.dir; TRN.next=rand(TRAIN_GAP[0],TRAIN_GAP[1]); } else TRN.next=8; } else { if(!bossOn()) TRN.dir=-TRN.dir; TRN.next=8; } } }
   for(let i=TRAINS.length-1;i>=0;i--){ const tr=TRAINS[i]; tr.t+=dt;
-    const mid=s2xy(tr.s-tr.dir*tr.L*0.5,tr.off)[0], nearSt=mid>26*T&&mid<42*T, want=nearSt?165:330; tr.v+=clamp(want-tr.v,-90*dt,70*dt); tr.s+=tr.dir*tr.v*dt; tr.x=s2xy(tr.s,tr.off)[0];
-    const tail=s2xy(tr.s-tr.dir*tr.L,tr.off)[0]; if(tr.dir>0?tail>TR_X1:tail<TR_X0){ TRAINS.splice(i,1); continue; }
+    const mid=s2xy(tr.s-tr.dir*tr.L*0.5,tr.off)[0], nearSt=mid>26*T&&mid<42*T; let want=nearSt?165:330;
+    /* 🚉 b30: 중앙역에 멈춤 (객차 가운데를 승강장에 맞춰 STA_STOP초) → 이때 탈 수 있음 */
+    if(tr.stopT>0){ tr.stopT-=dt; tr.v=0; if(tr.stopT<=0){ tr.hornT=1.2; sfx('trainHorn',tr.x,trackY(tr.x,tr.off)); } }
+    else { const d=(x2s(35.5*T)-(tr.s-tr.dir*tr.L*0.5))*tr.dir; if(!tr.stopDone&&d>-4&&d<900){ want=Math.min(want,Math.sqrt(2*80*Math.max(0,d))); if(d<8&&tr.v<45){ tr.v=0; tr.stopT=STA_STOP; tr.stopDone=true; } }
+      tr.v+=clamp(want-tr.v,-90*dt,70*dt); const [a0,b0]=trainSpan(tr), off=b0<-2*T||a0>(N+2)*T; tr.s+=tr.dir*tr.v*dt*(off?3:1); }   /* 지도 밖(회차 구간)은 3배 빠르게 */
+    tr.x=s2xy(tr.s,tr.off)[0];
+    const tail=s2xy(tr.s-tr.dir*tr.L,tr.off)[0]; if(tr.dir>0?tail>TR_X1:tail<TR_X0){ trainTurn(tr); }   /* 🔁 b30: 지도 밖에서 돌아 반대 선로로 다시 들어옴 (순환) */
     trainHits(tr,dt); trainHorn(tr,dt); trainFx(tr,dt); }
+  trainRideSync();
   for(const X of XINGS){ let on=false; for(const tr of TRAINS){ const [a,b]=trainSpan(tr), lead=tr.dir>0?[a-180,b+900]:[a-900,b+180]; if(lead[1]>X.x0&&lead[0]<X.x1){ on=true; break; } }
     X.on=on; X.bar=clamp(X.bar+(on?1.4:-0.9)*dt,0,1); if(on){ X.bellT-=dt; if(X.bellT<=0){ X.bellT=0.42; sfx('xbell',X.cx,(X.y0+X.y1)/2); } } } }
 function trainSegs(tr){ const S=[]; for(const c of tr.cars){ const [x,y,a]=s2xy(tr.s-tr.dir*(c.o+c.len/2),tr.off); S.push({x,y,a:a+(tr.dir<0?Math.PI:0),hl:c.len/2,c}); } return S; }
+/* 🔁 b31: 순환 — 지도 끝을 지나면(이미 화면 밖) 반대 선로로 돌아 다시 들어옴 */
+function trainTurn(tr){ tr.dir=-tr.dir; tr.off=tr.dir>0?1:0; const x=tr.dir>0?TR_X0:TR_X1; tr.s=x2s(x); tr.x=x; tr.stopDone=false; tr.stopT=0; }
+/* 🚂 b31: 기차 타기 — 중앙역에 서 있는 동안 객차 옆에서 E/X/. = 타기 · 다시 누르면 내리기 (달리는 중엔 뛰어내림: 조금 다침) */
+function trainById(id){ for(const q of TRAINS) if(q.id===id) return q; return null; }
+function trainBoardable(){ if(player.car||player.train||player.down||state!=='play') return null; let best=null, bd=135; for(const tr of TRAINS){ if(!(tr.stopT>0.5)) continue; const S=trainSegs(tr); for(let ci=0;ci<S.length;ci++){ const q=S[ci]; if(q.c.k!=='coach') continue; const d=Math.hypot(q.x-player.x,q.y-player.y); if(d<bd){ bd=d; best={tr,ci,q}; } } } return best; }
+function boardTrain(b){ player.train={id:b.tr.id,ci:b.ci}; autoPath=null; mouseDown=false; player.x=b.q.x; player.y=b.q.y; sfx('tick'); showBanner('🚂 기차에 탔다 — '+KL('enter')+' 내리기','#ffd27a',2.5); }
+function leaveTrain(forced){ const R=player.train; if(!R) return; player.train=null; const tr=trainById(R.id); if(!tr){ const f=freeSpot(player.x,player.y,200); player.x=f.x; player.y=f.y; return; }
+  const S=trainSegs(tr), q=S[Math.min(R.ci,S.length-1)]; player.x=clamp(q.x,2*T,(N-2)*T); player.y=q.y; if(tr.stopT>0&&q.x>30*T&&q.x<41*T){ player.x=clamp(q.x,33.5*T,37.5*T); player.y=19.5*T; } else trPush(player,tr,9); const f=toMain({x:player.x,y:player.y}); if(f){ player.x=f.x; player.y=f.y; }
+  if(forced){ return; } if(tr.v>60){ hurtPlayer(12); player.stunT=Math.max(player.stunT||0,0.5); showBanner('🚂 달리는 기차에서 뛰어내렸다!','#ffb86b',2); } else { sfx('tick'); showBanner('🚉 기차에서 내렸다','#ffd27a',1.6); } }
+function trainRideSync(){ forHumans(()=>{ const R=player.train; if(!R) return; const tr=trainById(R.id); if(!tr||state!=='play'||player.hp<=0){ player.train=null; return; } const S=trainSegs(tr), q=S[Math.min(R.ci,S.length-1)];
+  const inMap=q.x>2*T&&q.x<(N-2)*T; player.x=clamp(q.x,2*T,(N-2)*T); player.y=q.y; player.a=q.a; if(player.car) player.train=null;
+  if(!inMap&&(!R.turnMsgT||time-R.turnMsgT>4)){ R.turnMsgT=time; showBanner('🔁 기차가 돌아 나오는 중…','#cfd8dc',2); } }); }
+function drawTrainRider(){ const q=player; ctx.save(); ctx.translate(q.x,q.y); ctx.fillStyle='rgba(255,230,120,.95)'; ctx.beginPath(); ctx.moveTo(0,-30); ctx.lineTo(-7,-41); ctx.lineTo(7,-41); ctx.fill(); ctx.restore(); }   /* 탄 객차 위 표시 */
 function trOnTrack(tr,x,y,r){ const [a,b]=trainSpan(tr); if(x<a-r||x>b+r) return false; return Math.abs(y-trackY(x,tr.off))<TR_HW+r; }
 function trPush(o,tr,r){ const ty=trackY(o.x,tr.off), s=o.y<ty?-1:1; for(const k of [TR_HW+r+14,TR_HW+r+30,TR_HW+r+52]){ const ny=ty+s*k; if(!circleSolid(o.x,ny,r)){ o.y=ny; return; } } const f=freeSpot(o.x,ty+s*(TR_HW+r+20),160); o.x=f.x; o.y=f.y; }
 function trainHits(tr,dt){ { const [a,b]=trainSpan(tr); if(b<-2*T||a>(N+2)*T) return; } if(WRK_N>0) wrkTrainSmash(tr);
@@ -11538,7 +11563,7 @@ function trainHits(tr,dt){ { const [a,b]=trainSpan(tr); if(b<-2*T||a>(N+2)*T) re
     if(h) for(const o of mercs) if(o.alive&&o.ride&&(!twoP||o.owner===h)){ o.ride=false; trPush(o,tr,7); hurtMerc(o,(o.maxHp||150)*0.92); }
     c.playerHitT=undefined; c.hp=0; explode(c); c.vx=0; c.vy=0; puff(c.x,c.y,10,'#cfcfcf',160,0.6,6); shake=Math.max(shake,0.4);
     for(const [hh,b0] of ej) withH(hh,()=>{ player.boostT=b0; trainHurtPlayer(); }); }
-  forHumans(h=>{ if(state!=='play'||player.car||player.down) return; if(!trOnTrack(tr,player.x,player.y,8)||!hitOnce(player)) return; rumble('trainHit'); trainHurtPlayer(); });
+  forHumans(h=>{ if(state!=='play'||player.car||player.down||player.train) return; if(!trOnTrack(tr,player.x,player.y,8)||!hitOnce(player)) return; rumble('trainHit'); trainHurtPlayer(); });
   for(const p of peds) if(p.alive&&trOnTrack(tr,p.x,p.y,7)){ killPed(p,false); trPush(p,tr,6); }
   for(const o of cops) if(o.alive&&trOnTrack(tr,o.x,o.y,7)){ killCop(o,false); trPush(o,tr,6); }
   for(const o of thugs) if(o.alive&&trOnTrack(tr,o.x,o.y,7)){ killThug(o,false); trPush(o,tr,6); }
@@ -12405,7 +12430,7 @@ function touchRanged(w){ const R=WEAPON_RUMBLE[w]; return !!(R&&(R.cat==='gun'||
 function touchStaffHeld(){ return !!(player&&!player.car&&wStat(player.weapon).staff); }
 /* 상황 버튼: 타기 = 지금 누르면 뭔가 되는 곳에서만 (차 안 = 내리기 · 탈것 · 갱단 차 · 제단 · 사부 · 수갑) — 0.12초마다 한 번만 계산 */
 function touchUseCtx(){ const now=performance.now(); if(now-(TOUCH.ucT||0)<120) return TOUCH.uc; TOUCH.ucT=now; let u=false;
-  try{ u=!!(player.car||nearestCar()||gangCarNear||altarNear()||kfRankNear()||(player.duty&&crime&&crime.stage==='run'&&crime.cuffable)); }catch(e){ u=true; } TOUCH.uc=u; return u; }
+  try{ u=!!(player.car||player.train||trainBoardable()||nearestCar()||gangCarNear||altarNear()||kfRankNear()||(player.duty&&crime&&crime.stage==='run'&&crime.cuffable)); }catch(e){ u=true; } TOUCH.uc=u; return u; }
 function touchSA(){ const S0=TOUCH.sa||(TOUCH.sa=safeInsets()); if(TOUCH.hand!==1) return S0; const m=TOUCH._saM||(TOUCH._saM={l:0,r:0,t:0,b:0}); m.l=S0.r; m.r=S0.l; m.t=S0.t; m.b=S0.b; return m; }   /* 왼손잡이: 좌우 inset 도 바꿔서 계산한 뒤 x 를 뒤집음 */
 function touchPlace(md,id,d,S,W,H,pos){ const SA=touchSA(), S0=TOUCH.sa, M=TOUCH_M, off=pos&&pos[md+'.'+id], r=d[2]*S; let x=W-SA.r-M-44*S+(d[0]+(off?off[0]:0))*S, y=H-SA.b-M-44*S+(d[1]+(off?off[1]:0))*S;
   if(TOUCH.hand===1) x=W-x; x=clamp(x,S0.l+M+r,W-S0.r-M-r); y=clamp(y,S0.t+MOB_TOP+M/2+r,H-S0.b-M-r); return [x,y,r]; }
@@ -12559,7 +12584,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b30';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b31';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
