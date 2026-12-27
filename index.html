@@ -2354,7 +2354,7 @@ function makePed(x,y){ const fem=Math.random()<0.5, r=Math.random(); return hrIn
   color:SHIRTS[(Math.random()*SHIRTS.length)|0], skin:SKINS[(Math.random()*SKINS.length)|0], walk:Math.random()*10}); }
 function spawnPed(minD){
   const pp=pPos();
-  const wp=winP(); for(let k=0;k<90;k++){ const [tx,ty]=rndTile(WIN_R,wp), t=map[ty*N+tx];
+  const wp=winP(); for(let k=0;k<220;k++){ const [tx,ty]=rndTile(WIN_R,wp), t=map[ty*N+tx];
     if(t!==WALK && !(t===PARK&&Math.random()<0.3)) continue; { const pd=DIST[distAt(tx,ty)].ped; if(pd<1&&Math.random()>=pd) continue; } if(!onMain((tx+.5)*T,(ty+.5)*T)) continue;      // 시장(MKT)에는 사람이 생기지 않음
     const x=(tx+rand(0.2,0.8))*T, y=(ty+rand(0.2,0.8))*T;
     if(Math.hypot(x-pp.x,y-pp.y)<minD||(twoP&&distHumans(x,y)<minD)||solid(x,y)) continue;
@@ -7431,7 +7431,7 @@ function interactions(){
   if(twoP) useH(H0i);
 }
 
-let TGT_N=25, TGT_P=65;   /* 지금 자리의 목표 차·행인 수 */
+let TGT_N=25, TGT_P=65, NEAR_P=0;   /* 지금 자리의 목표 차·행인 수 */
 function spawner(dt){
   if(policeCD>0) policeCD-=dt; if(heliCD>0) heliCD-=dt;
   spawnT-=dt; if(spawnT>0) return; spawnT=0.5;
@@ -7443,8 +7443,8 @@ function spawner(dt){
     if(c.type==='police' && !c.wreck && !c.coll && !isHumanCar(c) && !c.station && !c.dispatch && !c.air && !(c.copsOut>0&&anyGangFight())){ if(c.tank) ptanks++; else pol++; } }
   // 🚁 별 5개: 경찰 헬기 1대
   if(stars>=5 && !stationDown() && heliCD<=0 && !cars.some(c=>c.policeHeli&&!c.wreck)){ spawnPoliceHeli(); heliCD=25; }
-  { const wantN=winTarget(RSUM,R_REF,25,7), wantP=winTarget(PSUM,P_REF,65,12); TGT_N=wantN; TGT_P=wantP;
-    for(let i=peds.length-1;i>=0;i--){ const p=peds[i]; if(p.vill||p.robber||p.criminal||p.taxiPass||p.vendor||p.perform||p.wanted||p.angry>0||p.evac||(crime&&(crime.p===p||crime.pr===p))) continue; if(winFar(p.x,p.y,6)) peds.splice(i,1); }   /* 창 밖 행인·일반 차는 거두고 플레이어 둘레에 다시 채움 (전체 수는 옛 지도와 같음) */
+  { const wantN=winTarget(RSUM,R_REF,25,7), wantP=winTarget(PSUM,P_REF,65,12); TGT_N=wantN; TGT_P=wantP; NEAR_P=0;
+    for(let i=peds.length-1;i>=0;i--){ const p=peds[i], far=winFar(p.x,p.y,6); if(!far) NEAR_P++; if(!far||p.vill||p.robber||p.criminal||p.taxiPass||p.vendor||p.perform||p.wanted||p.angry>0||p.evac||(crime&&(crime.p===p||crime.pr===p))) continue; peds.splice(i,1); }   /* 창 밖 행인·일반 차는 거두고 플레이어 둘레에 다시 채움 (전체 수는 옛 지도와 같음) */
     for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(c.ai!=='npc'||c.dispatch||c.robCar||c.crew>0||c.mine||c.army||c.fixedKey||c.taxiPass||isHumanCar(c)) continue; if(winFar(c.x,c.y,12)){ cars.splice(i,1); npc--; } } }
   if(npc<TGT_N) spawnTraffic('npc',900,2300);   /* 배치2: 일반 차 -10% (28→25) */   // 일반 차 28대 (45→38→28)
   const want=[0,1,2,3,3,4][stars], wantT=[0,0,0,0,1,2][stars];
@@ -7452,7 +7452,7 @@ function spawner(dt){
     if(ptanks<wantT){ const t=spawnTraffic('police',800,1500); if(t){ makeTank(t); t.vx*=0.6; t.vy*=0.6; policeCD=5; if(!ptanks) showBanner('⚠️ 경찰 장갑차 출동!','#ff6b6b',2.5); } }
     else if(pol<want){ const pc=spawnTraffic('police',650,1400); if(pc){ if((POLB_SEQ++)%3===1) makeBike(pc,'police'); policeCD=Math.max(1.5,4-stars*0.5); } }   /* 🏍️ b33: 수배 출동 3대 중 1대는 경찰 오토바이 */   // 한꺼번에 몰려오지 않게 간격을 둠
   }
-  for(let i=0;i<3&&peds.length<(kaiju?10:TGT_P);i++) spawnPed(800);   /* 배치2: 행인 -10% (80→72) · FIX6: 한 번 더 -10% (72→65) */   // 보스전 중에는 거리에 사람이 적음   // 행인 120명 (150→120)
+  for(let i=0;i<3&&NEAR_P+i<(kaiju?10:TGT_P)&&peds.length<TGT_P+20;i++) spawnPed(800);   /* 배치2: 행인 -10% (80→72) · FIX6: 한 번 더 -10% (72→65) */   // 보스전 중에는 거리에 사람이 적음   // 행인 120명 (150→120)
   let extra=pol-(want+1);
   for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(isHumanCar(c)||c.coll) continue;
     const d=twoP?distHumans(c.x,c.y):Math.hypot(c.x-pp.x,c.y-pp.y);
@@ -7740,14 +7740,15 @@ function kHurtCone(x,y,a,spread,len,dmg,o){ len*=KR; const step=36; for(let d=st
 
 // ---------- 시작 · 전조 ----------
 function kaijuSpawnPoint(type){ const h=kNearestHuman(40*T,40*T)||HUMANS[0], p=kHumanPos(h);
-  if(type==='mapinguari'){ let best=null, bd=1e9; for(const P of PARKS){ const x=(P.x0+3)*T, y=(P.y0+3)*T, d=Math.abs(Math.hypot(x-p.x,y-p.y)-900); if(d<bd){ bd=d; best={x,y}; } } if(best) return best; }
+  if(type==='mapinguari'){ let best=null, bd=1e9; for(const P of PARKS){ const x=(P.x0+3)*T, y=(P.y0+3)*T, d=Math.abs(Math.hypot(x-p.x,y-p.y)-900); if(d<bd){ bd=d; best={x,y}; } } if(best&&bd<900) return best; return kFieldSpot(p)||best; }
   return kSeaSpot(p); }
 /* 🌊 m4x: 괴수가 솟는 물 — 옛 도시·만 근처 = 만에서 옛 해변으로 · 남쪽 = 큰 바다에서 휴양지 해변으로 · 물에서 먼 동쪽 내륙 = 가까운 빈 들에서 (숲 괴수처럼) */
+function kFieldSpot(p){  let best=null, bd=1e9; for(let k=0;k<60;k++){ const a=Math.random()*6.283, r=rand(700,1100), x=p.x+Math.cos(a)*r, y=p.y+Math.sin(a)*r; if(!kSpotOk(x,y)) continue; const d=Math.abs(r-900)+(tileAt(x,y)===PARK?0:200); if(d<bd){ bd=d; best={x,y}; } } return best; }
 function kSeaSpot(p){ const tx=p.x/T, ty=p.y/T;
   if(ty>=120){ const x=clamp(p.x+rand(-400,400),400,N*T-400), sy=southSea(x/T); if(ty>sy-26||tx<112) return {x, y:Math.min((OS+7)*T,(sy+1)*T+260), ly:(sy-3)*T, sea:true}; }
   if(tx<OW+8&&ty<110) return {x:clamp(p.x+rand(-400,400),400,OW*T-400), y:(OW+7)*T+260, ly:(OW+4)*T, sea:true};
   if(tx<98&&ty>=100) return {x:clamp(p.x+rand(-400,400),400,90*T), y:92*T, ly:shoreY(clamp(p.x/T,2,90))*T+80, sea:true};
-  let best=null, bd=1e9; for(let k=0;k<60;k++){ const a=Math.random()*6.283, r=rand(700,1100), x=p.x+Math.cos(a)*r, y=p.y+Math.sin(a)*r; if(!kSpotOk(x,y)) continue; const d=Math.abs(r-900)+(tileAt(x,y)===PARK?0:200); if(d<bd){ bd=d; best={x,y}; } }
+  const best=kFieldSpot(p);
   return best||{x:clamp(p.x+rand(-400,400),400,N*T-400), y:(OS+7)*T, ly:168*T, sea:true}; }
 function updKaijuTimer(dt){
   if(state==='title'||state==='lobby') return;
