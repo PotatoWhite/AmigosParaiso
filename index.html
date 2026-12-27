@@ -2470,7 +2470,7 @@ function nearestCar(){ let best=null, bd=55, gd=60; gangCarNear=false; gangBikeN
   for(const c of cars){ if(c.gangCar && !c.wreck){ const d0=Math.hypot(c.x-player.x,c.y-player.y); if(d0<gd){ gd=d0; gangCarNear=true; gangBikeNear=!!c.bike; } }
     if(c.actCar||c.wreck||(c.tank&&!c.army&&!c.mine)||c.policeHeli||c.gangCar) continue;
     if(twoP && c!==player.car && isHumanCar(c)) continue;   // 다른 플레이어가 탄 차
-    const d=Math.hypot(c.x-player.x,c.y-player.y); const lim=c.roof?175:(c.tank||c.air?72:55); if(d<lim&&d<bd+25+(c.roof?80:0)){bd=d;best=c;} }
+    const tk=c.tale&&taleOn()?0.4:1, d=Math.hypot(c.x-player.x,c.y-player.y)*tk; const lim=c.roof?175:(c.tank||c.air?72:55); if(d<lim&&d<bd+25+(c.roof?80:0)){bd=d;best=c;} }
   return best; }
 
 function enterCar(c){ const fromColl=!!c.coll; if(fromColl) collTake(c);   /* 🅿️ 배치5: 수집 차고에서 꺼내면 군·경 반응 없음 */
@@ -6289,7 +6289,7 @@ function setup2P(devL,devR,slot,dropIn){
   if(dropIn){   // 사람마다 자기 조작을 따로 알려줌
     withH(H0,()=>showBanner(devL==='kbA'?'👥 '+PNAME[1]+kt(' 난입! 1P 조작이 바뀌어요 → ⌨️ {move} 이동 · {atk} 공격 · {enter} 타기 · {weap} 무기 바꾸기 (마우스·방향키는 2P 몫)',bindLabels('p1')):devL==='kbS'?'👥 '+PNAME[1]+' 난입! 1P는 그대로 ⌨️ 키보드 (혼자 배치) · 그만하려면 일시정지 → 2P 나가기':'👥 '+PNAME[1]+' 난입! 1P는 그대로 🎮 컨트롤러 · 그만하려면 일시정지 → 2P 나가기','#ffd84a',7));
     withH(H1,()=>showBanner('👋 '+PNAME[1]+' 등장! '+(devR.startsWith('kb')?kt('⌨️ {move} 이동 · {atk} 공격 · {enter} 타기 · {weap} 무기',bindLabels(KB_MAP[devR].prof)):'🎮 컨트롤러 조작')+' · 그만하려면 일시정지 → 2P 나가기 (F2)','#ffd84a',7)); }
-  else showBanner('👥 2인 플레이! '+PNAME[0]+' vs '+PNAME[1],'#ffd84a',5);
+  else showBanner('👥 2인 플레이! '+PNAME[0]+' & '+PNAME[1],'#ffd84a',5);
   say('Two player mode is live. Police are watching both of you.',{pri:2});
 }
 const devName=d=>d.startsWith('kb')?KB_MAP[d].name:'🎮 컨트롤러 '+(+d+1);
@@ -11313,8 +11313,8 @@ function drawHUDInner(U){
     ctx.textAlign='left'; ctx.font='12px "Malgun Gothic",sans-serif';
     if(helpOn){ ctx.fillStyle='rgba(0,0,0,.5)'; ctx.fillRect(8,VH-124,Math.min(VW-16,420),78); ctx.fillStyle='rgba(255,255,255,.88)'; HL.forEach((ln,j)=>ctx.fillText(ln,14,VH-107+j*17,Math.min(VW-28,408))); ctx.fillStyle='#888'; ctx.fillText(dev==='pad'?'Back 버튼: 안내 숨기기':'F1 키 안내 숨기기',14,VH-52); }
     else if(!shopOpen){ ctx.fillStyle='rgba(255,255,255,.5)'; ctx.fillText(dev==='pad'?'Back 버튼: 안내':'F1 키 안내',14,VH-50); }
-    ctx.font='bold 18px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(VW/2-62,VH-40,124,28);
-    ctx.fillStyle='#ffb74d'; ctx.fillText(String(HUMANS[0].kills||0),VW/2-34,VH-19); ctx.fillStyle='#fff'; ctx.fillText('⚔',VW/2,VH-19); ctx.fillStyle='#4fc3f7'; ctx.fillText(String(HUMANS[1].kills||0),VW/2+34,VH-19);
+    if((HUMANS[0].kills||0)+(HUMANS[1].kills||0)>0){ ctx.font='bold 18px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillStyle='rgba(0,0,0,.55)'; ctx.fillRect(VW/2-62,VH-40,124,28);
+    ctx.fillStyle='#ffb74d'; ctx.fillText(String(HUMANS[0].kills||0),VW/2-34,VH-19); ctx.fillStyle='#fff'; ctx.fillText('⚔',VW/2,VH-19); ctx.fillStyle='#4fc3f7'; ctx.fillText(String(HUMANS[1].kills||0),VW/2+34,VH-19); }
     ctx.textAlign='left'; }   /* 🖥️ b21: 이름은 위 띠에 (아래 중복 없앰) */
   if(saveFx>0&&!MB){ ctx.globalAlpha=Math.min(1,saveFx); ctx.textAlign='right'; ctx.font='bold 14px "Malgun Gothic",sans-serif'; ctx.fillStyle='#9fe39f'; ctx.fillText('💾 저장됨',VW-20,VH-54); ctx.globalAlpha=1; ctx.textAlign='left'; }
 }
@@ -12977,7 +12977,7 @@ function krkHitFx(K){ const w=player.weapon, tx=K.wx, ty=K.wy-26, W=WEAPONS[w]||
   for(let q=0;q<4;q++) parts.push({x:tx+rand(-6,6),y:ty+rand(-6,6),vx:rand(-80,80),vy:rand(-80,40),life:0.3,max:0.3,color:q%2?'#ce93d8':'#e8f6ff',size:1.6}); }
 function krkShout(x,y){ let best=null, bd=360; for(const p of peds){ if(!p.alive) continue; const d=Math.hypot(p.x-x,p.y-y); if(d<bd){ bd=d; best=p; } } if(best) pedTalk(best,'¡Cuidado! ¡El kraken!',bd); }
 function krkFree(pl,K){ const gx=K&&K.gx!=null?K.gx:pl.x, gy=K&&K.gy!=null?K.gy:pl.y; let p=(!circleSolid(gx,gy,9)&&tileAt(gx,gy)!==SEA)?{x:gx,y:gy}:krkBeach(K?K.wx:pl.x,K?K.wy:pl.y); if(circleSolid(p.x,p.y,9)) p=freeSpot(p.x,p.y,600); pl.x=p.x; pl.y=p.y; pl.stunT=0; pl.krkP=false; pl.idleT=-6; pl.boostT=Math.max(pl.boostT||0,1); pl.kLx=pl.x; pl.kLy=pl.y; if(typeof autoPath!=='undefined') autoPath=null; }   /* 🐙 배치5 버그 수정: 탈출 성공 때 바다 쪽으로 끌려간 자리(바다 칸=막힌 칸)에 남아 못 움직이던 문제 → 원래 서 있던 곳(또는 가장 가까운 해변)으로 · 1초 무적 · 조작 바로 */
-function krkTick(dt){ const pl=player; if(state!=='play'){ return; } if(pl.act||(!pl.krk&&actNear())){ pl.idleT=0; if(pl.act&&pl.krk) pl.krk=null; pl.kLx=pl.x; pl.kLy=pl.y; return; } const K=pl.krk; if(!K&&!pl.car&&!pl.down&&circleSolid(pl.x,pl.y,8)&&tileAt(pl.x,pl.y)===SEA){ const f=krkBeach(pl.x,pl.y); if(f){ pl.x=f.x; pl.y=f.y; } }
+function krkTick(dt){ const pl=player; if(state!=='play'){ return; } if(pl.act||taleOn()||(!pl.krk&&actNear())){ pl.idleT=0; if((pl.act||taleOn())&&pl.krk) pl.krk=null; pl.kLx=pl.x; pl.kLy=pl.y; return; } const K=pl.krk; if(!K&&!pl.car&&!pl.down&&circleSolid(pl.x,pl.y,8)&&tileAt(pl.x,pl.y)===SEA){ const f=krkBeach(pl.x,pl.y); if(f){ pl.x=f.x; pl.y=f.y; } }
   if(K){ K.t+=dt; const hide=()=>{ K.hide=true; };
     if(K.ph==='warn'){ const moved=krkInput()||Math.hypot(pl.x-K.px,pl.y-K.py)>24||pl.car||pl.down||kaiju; if(moved){ K.ph='retreat'; K.t=0; return; } if(K.t>=KRK_GRAB-KRK_WARN){ const H=mercs.find(o=>o.alive&&o.healer&&!o.ride&&(o.owner||HUMANS[0])===ACT&&Math.hypot(o.x-pl.x,o.y-pl.y)<260); K.ph='grab'; K.t=0; K.tgt=H||'player'; if(!H) rumble('krakenGrab'); krkShout(K.wx,K.wy); shake=Math.max(shake,0.4); sfx('wave',K.wx,K.wy); puff(K.wx,K.wy,20,'#e8f6ff',160,0.8,6);
         if(H){ showBanner('🐙 크라켄이 힐러 용병을 끌고 갔다!','#9fe3ff',2.5); } else if(krkCanFight()){ K.str=true; K.g=0; K.n=0; } } return; }
@@ -13150,7 +13150,7 @@ function inFight(E){ return !!(DFIGHT&&(DFIGHT.heroes.includes(E)||DFIGHT.vils.i
 // 사람이 히어로/빌런을 때리려 할 때: 아군이면 통과(false) · 중립이면 그 쪽이 적이 됨(첫 타 규칙) · 대결 중이면 '난입'
 function heroShield(E,h){ const w=sideOf(h).why; return w==='uniform'||w==='rep'; }   /* 🦸 FIX6: 히어로가 플레이어 공격에 면역인 건 파란별·제복(경찰·군)일 때뿐 (연출 중엔 원래대로 입력이 막힘) */
 function pHit(E,h){ h=h||ACT; if(!h||!HUMANS.includes(h)) return true;
-  if(isHeroE(E)){ if(E.tale||heroShield(E,h)) return false; if(E.follow===h){ heroFollowEnd(E,'betrayed'); E.followCD=VF_BETRAY_CD; } const q0=hP(h); if(q0&&fightLive(q0.fightSide)&&q0.fightSide.enemy!=='hero') q0.fightSide=null; }   /* 무별·수배별: 동행 중이든 같은 편 싸움 중이든 맞음 → 동행 끝 · 그 히어로는 적(첫 타 규칙) */
+  if(isHeroE(E)){ if(E.tale||taleOn()||kaiju||heroShield(E,h)) return false; if(E.follow===h){ heroFollowEnd(E,'betrayed'); E.followCD=VF_BETRAY_CD; } const q0=hP(h); if(q0&&fightLive(q0.fightSide)&&q0.fightSide.enemy!=='hero') q0.fightSide=null; }   /* 무별·수배별: 동행 중이든 같은 편 싸움 중이든 맞음 → 동행 끝 · 그 히어로는 적(첫 타 규칙) */
   else if(relOf(E,h)==='ally') return false;
   const q=hP(h), kind=isHeroE(E)?'hero':'villain', S=sideOf(h);
   if(S.why==='neutral'||(S.why==='fight'&&q.fightSide.enemy===kind)){ const nf=!fightLive(q.fightSide); q.fightSide={enemy:kind,t0:time,until:time+FIGHT_HOLD,duel:(DFIGHT&&inFight(E))?DFIGHT.id:null};
@@ -15533,7 +15533,7 @@ const TSTEP=[
  tick(S,dt){ taleFight(S,dt); }, goal(S){ const k=kaiju; if(!k) return null; if(S.fin==='beat') return null; const q=pPos(); return Math.hypot(q.x-k.x,q.y-k.y)>520?{x:Math.round(k.x/96)*96,y:Math.round(k.y/96)*96}:null; }, nag:null,
  obj(S){ const k=kaiju; if(!k||k.phase==='intro'||k.phase==='dying') return null; if(S.fin==='beat') return tu('o_beat'); if(S.fin==='last') return tu('o_last'); if(player.down) return tu('o_down'); if(Math.hypot(pPos().x-k.x,pPos().y-k.y)>620) return tu('o_back'); if(AM.fp) return tu('o_foot'); if(amReady()) return tu('o_call'); return tu('o_fight'); }, ic:'🐊'},
 /* 7 해돋이 */
-{begin(S){ TL.quiet=1; TL.lit=1; TL.clap=1; TL.fade=1; TL.clk=dayNum+(dayT*24>7?1:0)+6.8/24; if(kaiju) taleKClear(); for(const L of [thugs,soldiers,cops]) for(let i=L.length-1;i>=0;i--) if(Math.hypot(L[i].x-49*T,L[i].y-80*T)<1300&&L[i].role!=='hq'&&L[i].role!=='guard') L.splice(i,1); for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if((c.barricade||c.wreck||c.kHeli||c.kArmy||c.kTank)&&!isHumanCar(c)&&Math.hypot(c.x-49*T,c.y-80*T)<1500) cars.splice(i,1); } S.i=0; TL.lock=1; const n=dayT*24; if(n>=6.6||n<5) TL.clk=dayNum+(n>=6.6?1:0)+6.3/24;
+{begin(S){ TL.quiet=1; TL.lit=1; TL.clap=1; TL.fade=1; TL.clk=dayNum+(dayT*24>7?1:0)+5.75/24; for(let q=0;q<60&&TL.clk!=null;q++) tClock(1); TL.clk=dayNum+7/24; bodies.length=0; decals.length=0; if(kaiju) taleKClear(); for(const L of [thugs,soldiers,cops]) for(let i=L.length-1;i>=0;i--) if(Math.hypot(L[i].x-49*T,L[i].y-80*T)<1300&&L[i].role!=='hq'&&L[i].role!=='guard') L.splice(i,1); for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if((c.barricade||c.wreck||c.kHeli||c.kArmy||c.kTank)&&!isHumanCar(c)&&Math.hypot(c.x-49*T,c.y-80*T)<1500) cars.splice(i,1); } S.i=0; TL.lock=1; const n=dayT*24; if(n>=6.6||n<5) TL.clk=dayNum+(n>=6.6?1:0)+6.3/24;
   const L=['nina','P0','bruma','P1','toro','bio','cop','thug','army','lucha','cop2','thug2']; S.seat=[]; let x=45; for(const w of L){ if(w==='P1'&&!twoP) continue; S.seat.push({w,x:x*T,y:(malY(x)+3.2)*T}); x+=0.92; } S.D=['d6','d1','d2','d3','d4','d5','d7']; S.dt=2.2;
   if(!TL.paid){ TL.paid=1; for(const h of HUMANS) withH(h,()=>{ player.money+=1500; player.trophies=player.trophies||{}; player.trophies.cipactli=true; addRep(1,{t:'괴수 처치',boss:true}); }); } for(const k in TL.am) TL.am[k]=2; },
  tick(S,dt){ TL.fade=Math.max(0,1-TL.t*0.7); for(const s of S.seat){ if(s.w==='P0'||s.w==='P1'){ const h=HUMANS[s.w==='P0'?0:1]; if(h) withH(h,()=>{ if(player.car) player.car=null; player.down=null; player.hp=100; player.x=s.x; player.y=s.y; player.a=Math.PI/2; autoPath=null; }); } else if(s.w==='toro'||s.w==='lucha'){ const H=HEROES.find(h=>h.kind===(s.w==='toro'?'boxer':'luchador')); if(H){ if(!H.alive){ H.alive=true; H.hp=H.max; } H.tale=1; H.follow=null; H.x=s.x; H.y=s.y; H.a=Math.PI/2; } } else if(TFR[s.w]) tNpc(s.w,s.x,s.y,Math.PI/2); }
@@ -15615,7 +15615,8 @@ function taleTick(dt){ evTick(dt); if(TL.swing>0) TL.swing=Math.max(0,TL.swing-d
   if(!taleOn()){ taleHome(dt); return; }
   if(!TL.S) taleGo(TL.st,1); TL.t+=dt; TL.idle+=dt; mission.t=Math.max(mission.t||0,6); if(mission.stage==='board') mission.stage='idle'; if(weather.kind==='clear') weather.t=Math.max(weather.t,60);
   if(TL.st!==6) for(const h of HUMANS) withH(h,()=>{ if(player.down){ player.down.rt=(player.down.rt||0)+dt; if(player.down.rt>2){ player.down=null; player.hp=80; player.boostT=4; puff(player.x,player.y,16,'#7dff9a',70,0.8,3); sfx('buy'); } } });
-  if(TL.st===1||TL.st===2||TL.st===4) tFreeCar(dt); const E=TSTEP[TL.st], S=TL.S; E.tick(S,dt); taleHelp(S,dt); if(TL.S===S&&E.nag&&TL.idle>17&&!TL.q.length&&E.obj(S)){ TL.idle=0; tSay(E.nag); } }
+  if(TL.st!==6) for(const h of HUMANS) withH(h,()=>{ if(stars>0){ stars=0; starT=0; player.bustT=0; for(const c of cars) if(c.ai==='police'&&c.chase) c.chase=false; } });
+  if(TL.st===1||TL.st===2||TL.st===4) tFreeCar(dt); const E=TSTEP[TL.st], S=TL.S; E.tick(S,dt); taleHelp(S,dt); if(TL.S===S&&E.nag&&TL.idle>17+Math.min(24,(S.ng||0)*8)&&!TL.q.length&&E.obj(S)){ TL.idle=0; S.ng=(S.ng||0)+1; tSay(E.nag); } }
 /* 🤝 b40: 아무것도 안 하거나 계속 못 해도 갇히지 않음 — 진행이 없는 시간을 재서 50초면 '넘어가기'를 켜고, 100초면 친구가 대신 해 줌 */
 function taleHelp(S,dt){ if(TL.S!==S||!taleOn()) return; const g=[TL.st,TL.act,S.n|0,S.ph|0,S.tr|0,S.in?1:0,S.ok?1:0,S.r?1:0,S.dark?1:0,S.fin||'',S.b&&S.b.x==null?S.b:0,Math.round((S.k||0)*2),TL.fails].join(); if(g!==TL.sg){ TL.sg=g; TL.sgT=0; } else TL.sgT=(TL.sgT||0)+dt;
   if(TL.st===6){ const k=kaiju; if(TL.fAct!==TL.act){ TL.fAct=TL.act; TL.fA=0; } if(k&&(k.phase==='fight'||k.phase==='rage')) TL.fA=(TL.fA||0)+dt; if(TL.fA>80&&S.res) S.res.clear(); if(TL.fails>=4&&TL.act<2&&k&&(k.phase==='fight'||k.phase==='rage')&&!S.push&&!S.fin){ TL.fails=2; tSay('help',1); TL.act=2; S.at=99; S.bio=S.bio||9; k.hp=k.max*0.12+1; } if(k&&(k.phase==='fight'||k.phase==='rage')&&!S.fin&&!S.push&&TL.fA>80){ const fl=k.max*[0.7,0.4,0.12][TL.act]; if(k.hp>fl) k.hp=Math.max(fl,k.hp-k.max*0.012*dt); }   /* 오래 끌면 모두가 함께 몰아붙임 */
@@ -15733,6 +15734,7 @@ Object.assign(TU,{
 sdName:['니나의 사이드카','Nina\'s sidecar','El sidecar de Nina','Sidecar da Nina'],
 sdSolo:['{atk} 니나가 토마토 던지기 · {hb}+방향 = 미끄러지기','{atk} Nina throws a tomato · {hb}+turn = drift','{atk} Nina tira un tomate · {hb}+giro = derrapar','{atk} Nina joga tomate · {hb}+curva = derrapar'],
 sdPas:['{atk} 토마토 · 방향 = 기울이기 · 둘 다 {enter} 길게 = 자리 바꾸기','{atk} Tomato · direction = lean · both hold {enter} = swap seats','{atk} Tomate · dirección = inclinarse · los dos {enter} = cambiar','{atk} Tomate · direção = inclinar · os dois {enter} = trocar'],
+pdTip:['스틱만 밀면 그쪽으로 가요 · 가속 버튼을 누르면 스틱은 핸들','Stick alone: the car goes that way · With the gas button, the stick is the wheel','Solo la palanca: el auto va hacia ahí · Con el acelerador, la palanca es el volante','Só o analógico: o carro vai para lá · Com o acelerador, o analógico é o volante'],
 sdKeep:['니나의 사이드카는 팔 수 없어요','Nina\'s sidecar is not for sale','El sidecar de Nina no se vende','O sidecar da Nina não está à venda'],
 sdSwap:['자리 바꿨다!','Seats swapped!','¡Cambio de asiento!','Trocaram de lugar!'],
 sdHold:['친구도 {enter} 길게!','Your friend holds {enter} too!','¡Tu amigo también {enter}!','Seu amigo também {enter}!'],
@@ -15767,7 +15769,7 @@ Object.assign(BUB_TR,{'¡Olé!':['올레!','Olé!','¡Olé!','Olé!'],'¡Eso!':[
 let FUN=funBlank(), SDC=null; const TOMS=[], SPLATS=[];
 function funBlank(){ return {side:null,ramp:{},carn:0,best:0,note:0,gift:0,tip:{}}; }
 function funSer(){ const c=SDC&&!SDC.wreck&&cars.includes(SDC)?SDC:null; return {v:1,side:c?{x:Math.round(c.jump?c.jump.x1:c.x),y:Math.round(c.jump?c.jump.y1:c.y),a:+c.a.toFixed(2),hp:Math.round(c.hp),dr:hP(HUMANS[0]).car===c?1:0}:null,ramp:Object.assign({},FUN.ramp),carn:FUN.carn,best:FUN.best,note:FUN.note,gift:FUN.gift,tip:Object.assign({},FUN.tip)}; }
-function funLoad(o){ SET=null; if(SDC){ const i=cars.indexOf(SDC); if(i>=0) cars.splice(i,1); SDC=null; } TOMS.length=SPLATS.length=0; SKD.n=0; for(const s of SKD.a) s.t=-99; FUN=funBlank(); if(!o||typeof o!=='object') return null; const n=(v,a,b)=>clamp(+v||0,a,b); if(o.ramp&&typeof o.ramp==='object') for(const R of RAMPS) if(+o.ramp[R.id]>0) FUN.ramp[R.id]=n(o.ramp[R.id],0,99); FUN.all=RAMPS.every(R=>FUN.ramp[R.id])?1:0; FUN.carn=n(o.carn,0,999)|0; FUN.best=n(o.best,0,9999); FUN.note=n(o.note,0,9)|0; FUN.gift=n(o.gift,0,1)|0; if(o.tip&&typeof o.tip==='object') for(const k of ['dr','so','pa']) if(o.tip[k]) FUN.tip[k]=1;
+function funLoad(o){ SET=null; if(SDC){ const i=cars.indexOf(SDC); if(i>=0) cars.splice(i,1); SDC=null; } TOMS.length=SPLATS.length=0; SKD.n=0; for(const s of SKD.a) s.t=-99; FUN=funBlank(); if(!o||typeof o!=='object') return null; const n=(v,a,b)=>clamp(+v||0,a,b); if(o.ramp&&typeof o.ramp==='object') for(const R of RAMPS) if(+o.ramp[R.id]>0) FUN.ramp[R.id]=n(o.ramp[R.id],0,99); FUN.all=RAMPS.every(R=>FUN.ramp[R.id])?1:0; FUN.carn=n(o.carn,0,999)|0; FUN.best=n(o.best,0,9999); FUN.note=n(o.note,0,9)|0; FUN.gift=n(o.gift,0,1)|0; if(o.tip&&typeof o.tip==='object') for(const k of ['dr','so','pa','pd']) if(o.tip[k]) FUN.tip[k]=1;
   const s=o.side; if(s&&isFinite(+s.x)&&isFinite(+s.y)){ const c=sideMake(+s.x,+s.y,+s.a||0); c.hp=n(s.hp,30,c.maxHp); if(s.dr) return c; } return null; }
 /* ---------- 사이드카 ---------- */
 function sideMake(x,y,a){ if(carHits(x,y,a,SIDE_K)||!onMain(x,y)&&y>=0){ const p=parkSpot(x,y,a,SIDE_K)||SDHOME; x=p.x; y=p.y; } const c=makeBike(makeCar(x,y,a,'parked'),'std'); c.bk='side'; c.mine=true; c.color='#b8402f'; c.hp=c.maxHp=160; c.occupied=false; c.lean=0; cars.push(c); SDC=c; return c; }
@@ -15798,7 +15800,8 @@ function sideSpill(c,hard){ if(c.spT>time&&c.spT-time<3) return; c.spT=time+1.2;
 function hurtPlayerIf(n){ if(player.hp>n+8) player.hp-=n; player.hurtT=0.3; }
 const rideSafe=()=>player.rideInv>time&&player.rideInv-time<2.1;
 /* 매 프레임: 자리 맞추기 · 자리 바꾸기 · 니나 · 집 */
-function sideTick(dt){ let c=SDC; if(c&&(!cars.includes(c)||c.wreck)){ if(c.wreck&&cars.includes(c)&&c.wreckT<20) c=null; else { SDC=null; c=null; FUN.home=8; } if(TL.N.nina&&TL.N.nina.ride&&TL.N.nina.ride.bk==='side'){ const n=TL.N.nina; n.x=TNINA.x; n.y=TNINA.y; n.ride=null; } }
+function padHint(){ if(FUN.tip.pd) return; for(const h of HUMANS) withH(h,()=>{ const c=player.car; if(FUN.tip.pd||!c||c.air||c.tank||player.seat||!gp.on||gp.touch||gp.dev||gp.padIndex<0&&twoP||inDev()!=='pad') return; if(gp.lm>0.3&&(player._pd=(player._pd||0)+1)>50){ FUN.tip.pd=1; showBanner('🎮 '+tu('pdTip'),'#cfe8ff',6); } }); }
+function sideTick(dt){ padHint(); let c=SDC; if(c&&(!cars.includes(c)||c.wreck)){ if(c.wreck&&cars.includes(c)&&c.wreckT<20) c=null; else { SDC=null; c=null; FUN.home=8; } if(TL.N.nina&&TL.N.nina.ride&&TL.N.nina.ride.bk==='side'){ const n=TL.N.nina; n.x=TNINA.x; n.y=TNINA.y; n.ride=null; } }
   for(const h of HUMANS){ const p=hP(h); if(p.seat&&(!isSide(p.car))) p.seat=0; }
   if(!SDC&&!taleOn()&&!SET){ const f0=FUN.home==null; FUN.home=(FUN.home||0)-dt; if(f0||FUN.home<=0&&!onScreenAny(SDHOME.x,SDHOME.y)||FUN.home<-6){ c=sideMake(SDHOME.x,SDHOME.y,0); if(!FUN.gift&&TL.done){ FUN.gift=1; showBannerAll('🛵 '+tu('sdGift'),'#ffd27a',4.5); } } }
   if(!isSide(c)) return; const D=HUMANS.find(h=>hP(h).car===c&&!hP(h).seat), P=sidePas(c); if(!D&&P){ hP(P).seat=0; c.leanT=0; withH(P,()=>{ if(TL.done||!TL.on) player.sdE=0; }); } if(!D&&!P&&c.occupied&&!c.callTo){ c.occupied=false; }
