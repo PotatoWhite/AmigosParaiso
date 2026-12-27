@@ -11680,7 +11680,7 @@ var DUEL_DRIFT_P=0.7;
 function duelDriftPick(E,r0,r1){ r0=r0||(isHeroE(E)?650:350); r1=r1||(isHeroE(E)?2000:1300); let pp=null;
   if(DUEL_DRIFT&&duelAllowed()&&Math.random()<DUEL_DRIFT_P){ let m=1e9; for(const h of HUMANS){ const q=hP(h); if(hS(h)!=='play'||q.down) continue; const d=Math.hypot(q.x-E.x,q.y-E.y); if(d<m){ m=d; pp=q.car||q; } } }
   return strollPick(E,r0,r1,pp)||strollPick(E,200,700)||heroNear(E); }
-function duelAllowed(){ if(taleOn()) return false; return !DFIGHT&&!DUEL&&!kaiju&&kOmen<0&&time>=QUIET.duel&&state==='play'; }
+function duelAllowed(){ if(taleOn()||SET||HUMANS.some(h=>{ const c=hP(h).car; return c&&!c.wreck&&(c.jump||Math.hypot(c.vx||0,c.vy||0)>70); })) return false; return !DFIGHT&&!DUEL&&!kaiju&&kOmen<0&&time>=QUIET.duel&&state==='play'; }
 function fMode(F){ const hu=fUnits(F.heroes).length, vu=fUnits(F.vils).length; return hu===2&&vu===2?'2v2':hu===2||vu===2?'2v1':'1v1'; }
 function fBodies(F){ return [F.heroes.filter(e=>e.alive).length,F.vils.filter(e=>e.alive).length]; }
 function fSmall(F){ const hu=fUnits(F.heroes).length, vu=fUnits(F.vils).length; return hu<vu?'hero':vu<hu?'villain':null; }
