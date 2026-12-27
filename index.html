@@ -1945,7 +1945,7 @@ function winFar(x,y,m){ const R=(WIN_R+m)*T; for(const h of HUMANS){ const p=hP(
 /* ================== 👥 b36: 화면 가까이 모으기 (LIFE) ==================
    화면 안 목표 수를 구역마다 정하고, 사람·차를 화면 바로 바깥 띠에서만 새로 만듦(보는 앞에서 툭 생기지 않게) → 가는 방향 앞쪽을 더 채우고 뒤로 멀어진 것은 거둠.
    [낮 사람, 낮 차, 밤 사람 비율, 동물] = 1280×800 화면 안 목표 */
-const LIFE={ center:[17,7.5,.55,0], old:[17,7.5,.6,1], newtown:[17,7,.95,0], plaza:[18,6,.65,0], favela:[17,7,.7,1], station:[16,7,.6,0], hospital:[15,8,.55,0], police:[14,8,.55,0], park:[15,7,.5,1], river:[13,7,.55,1], dojo:[14,7,.55,0], casino:[15,7,1,0], gang:[9,6,.7,1], malecon:[17,7.5,.95,1], harbor:[15,6.5,.55,1], beach:[14,6,.6,2], market:[22,7,.45,1], airport:[11,5,.6,0], base:[0,4,1,0], annex:[0,3,1,0],
+const LIFE={ center:[17,7.5,.55,0], old:[17,7.5,.6,1], newtown:[17,7,.95,0], plaza:[16,6,.65,0], favela:[17,7,.7,1], station:[16,7,.6,0], hospital:[15,8,.55,0], police:[14,8,.55,0], park:[15,7,.5,1], river:[13,7,.55,1], dojo:[14,7,.55,0], casino:[15,7,1,0], gang:[9,6,.7,1], malecon:[17,7.5,.95,1], harbor:[15,6.5,.55,1], beach:[14,6,.6,2], market:[22,7,.45,1], airport:[11,5,.6,0], base:[0,4,1,0], annex:[0,3,1,0],
   este:[10,5.5,.5,1], villa:[10,5,.6,1], factory:[11,7,.4,0], yard:[10,6,.4,0], docks:[10,6,.4,1], resort:[23,7,1,2], farm:[4.5,3.6,.4,3], jungle:[3,2,.4,3], bay:[5,6,.6,0], village:[8,1,.6,2], medina:[22,0,.6,1], oasis:[4,1,.6,2], desert:[1,1,.5,1], sea:[0,0,1,0] };
 const LV={hx:640,hy:400}, LST=new Map(); let LIFE_ON=true, LIFE_T=0, LIFE_JT=-9;
 function lifeZ(h){ const c=h===ACT?cam:h.cam; return ((c&&c.z)||1)*clamp(innerHeight/900,0.6,1.3)*(twoP?ZOOM_MUL:1)*(typeof touchZoom==='function'?touchZoom():1); }
@@ -2157,7 +2157,7 @@ function oldTownTile(tx,ty){ if(!OLDT){ OLDT=new Uint8Array(N*NY); for(let y=50;
 function slowSurf(x,y){ const t=tileAt(x,y); if(t===DESERT) return 1; if(t===SAND) return 2; const tx=Math.floor(x/T), ty=Math.floor(y/T); if(tx<0||ty<0||tx>=N||ty>=NY) return 0; if(TAG[ty*N+tx]===9) return 3; if(ty>=50&&tx>=36&&tx<OW&&ty<OH&&oldTownTile(tx,ty)) return 4; return 0; }
 function makeTank(c){ c.tank=true; c.hp=c.maxHp=260; c.color='#4b5a2a'; c.turretA=c.a; c.cannonT=2; c.mgT=1; return c; }
 
-function damage(c,amt){ if(c.wreck) return; if(cineInv()&&isHumanCar(c)) return; if(isHumanCar(c)&&easyDrive) amt*=0.5; if(c.tank) amt*=0.4; if(c.armored) amt*=0.6; c.hp-=amt; if(c.hp<=0) explode(c); }
+function damage(c,amt){ if(c.callTo) return; /* 부른 차는 오는 길에 안 부서짐 */ if(c.wreck) return; if(cineInv()&&isHumanCar(c)) return; if(isHumanCar(c)&&easyDrive) amt*=0.5; if(c.tank) amt*=0.4; if(c.armored) amt*=0.6; c.hp-=amt; if(c.hp<=0) explode(c); }
 
 const NUDGE8=[[1,0],[-1,0],[0,1],[0,-1],[0.71,0.71],[-0.71,0.71],[0.71,-0.71],[-0.71,-0.71]];
 function physics(c,dt){
@@ -2214,7 +2214,7 @@ function physics(c,dt){
     else { c.vx*=-0.3; c.vy*=-0.3; }
     const lost=sp-Math.hypot(c.vx,c.vy), lim=ez?220:120;
     if(lost>lim){ sfx('crash',c.x,c.y); damage(c,(lost-lim)*(ez?0.06:0.1)); puff(c.x+fx*20,c.y+fy*20,5,'#ccc',80,0.4,3); if(c===player.car) shake=Math.max(shake,0.15); }
-    if(c.bike && lost>(ez?300:220)) bikeSpill(c,lost);   /* 🏍️ 오토바이는 세게 부딪히면 운전자가 떨어짐 */
+    if(c.bike && lost>(ez?190:150)) bikeSpill(c,lost);   /* 🏍️ 오토바이는 세게 부딪히면 운전자가 떨어짐 */
   }
 }
 
@@ -2401,7 +2401,7 @@ function carCollisions(){
         const crushA=b.tank&&!a.tank?3:1, crushB=a.tank&&!b.tank?3:1;   // 탱크에 받히면 3배 피해
         if(s>90){ if(isHumanCar(a)||isHumanCar(b)) withH(humanOf(isHumanCar(a)?a:b)||ACT,()=>rumble('crash',clamp((s-90)/300,0,1))); sfx('crash',(a.x+b.x)/2,(a.y+b.y)/2); damage(a,(s-90)*0.12*mult*crushA); damage(b,(s-90)*0.12*mult*crushB); puff((a.x+b.x)/2,(a.y+b.y)/2,6,'#ffd27a',120,0.3,3);
           if(a===player.car||b===player.car) shake=Math.max(shake,0.2); }
-        if(s>(easyDrive?330:240)){ if(a.bike&&!a.wreck) bikeSpill(a,s); if(b.bike&&!b.wreck) bikeSpill(b,s); }   /* 🏍️ 오토바이는 세게 받히면 넘어짐 */
+        { const lm=c=>isHumanCar(c)?(easyDrive?330:240):(easyDrive?190:150); if(a.bike&&!a.wreck&&s>lm(a)) bikeSpill(a,s); if(b.bike&&!b.wreck&&s>lm(b)) bikeSpill(b,s); }   /* 🏍️ 오토바이는 세게 받히면 넘어짐 */
         if(s>60 && (a===player.car||b===player.car)){ const o=a===player.car?b:a;
           if(o.type==='police' && !o.wreck && stars===0){ stars=1; starT=0; showBanner('경찰차를 들이받았다!','#ff6b6b'); } }
       }
