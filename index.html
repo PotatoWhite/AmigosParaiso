@@ -9137,7 +9137,7 @@ function farSprites(R){ const d=(x,y)=>distHumans(x*T,y*T); if(MED_IMG&&d(123,-1
 let MEM_T=2; function memTick(dt){ if((MEM_T-=dt)>0) return; MEM_T=2; farSprites(1600);
   if(TOUCH.on){ /* 걸을 때는 운전·비행용 합친 조각이, 달리거나 날 때는 안 보이는 땅 조각이 놀고 있으므로 5초 뒤 버림 */ const old=FRAMEN-(LOD_FAR?90:300); for(const [k,e] of LSN) if((e.used||0)<old) lsnDrop(k); if(LSN.size>0&&(LOD_FAR||DRV_FAR)) for(const k of [...GCH.keys()]) if((GUSE.get(k)||0)<old) gchDrop(k); if(!LOD_FAR) for(const [k,h] of GCH2){ if(h) h.width=h.height=0; GCH2.delete(k); } } }
 
-const WATER_C='#2e8db1', RIVS=[{P:RIVER,x0:16,x1:45,y0:0,y1:80,bank:0},{P:RIVER2,x0:97,x1:118,y0:105,y1:OS+6,bank:1}];   /* 매끈하게 그리는 강 2개 (옛 강 · 정글 강) */
+const WATER_C='#2e8db1', RIVS=[{P:RIVER,x0:16,x1:45,y0:0,y1:80,bank:0},{P:RIVER2,x0:97,x1:116,y0:105,y1:OS+6,bank:1}];   /* 매끈하게 그리는 강 2개 (옛 강 · 정글 강) */
 function groundLayer(g,tx0,tx1,ty0,ty1){
   if(!PAT) initPatterns(); if(!PAT.plaza) initPat2(); if(GX2.on) artPats();
   const WG=g.createLinearGradient(0,79*T,0,86*T); WG.addColorStop(0,WATER_C); WG.addColorStop(1,'#3fb6c9'); const WG2=g.createLinearGradient(0,126*T,0,148*T); WG2.addColorStop(0,WATER_C); WG2.addColorStop(1,'#3fb6c9'); const WF=(x,y)=>(x>=97&&x<119&&y>=100)?WG2:y>=79||x>=OW?WG:WATER_C;   /* 🌊 강·만 물빛이 아래 바다 띠 색으로 자연스럽게 이어짐 (이음매 없음) */
