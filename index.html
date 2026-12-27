@@ -1758,7 +1758,7 @@ for(const bx of [21,61]) for(let y=83;y<97;y++) for(const x of [bx-2,bx+1]) if(m
 const RAILPAD=(x,y)=>{ const i=y*N+x; RAILX[i]=1; if(map[i]===ROAD){ TAG[i]=10; return; } map[i]=RAIL; };
 for(let x=OW;x<N;x++) for(const y of [20,21]) RAILPAD(x,y);
 const YARD={x0:98,x1:116,rows:[24,27,30],x3:110}; for(const y of YARD.rows) for(let x=(y===27?YARD.x0:YARD.x3);x<=YARD.x1;x++) RAILPAD(x,y);   // 🚃 화차 마당: 들어오는 선 1개 → 갈라진 선 3개 (본선과 안 이어짐)
-PADS.yard={x:98,y:23,w:18,h:10};
+PADS.yard={x:98,y:23,w:16,h:10};
 /* ---- 공항 확장 · 군 비행장 ---- */
 mfillU(80,2,92,19,AIR);
 const ANNEX={x0:98,y0:3,x1:116,y1:18};
@@ -1956,7 +1956,7 @@ function lifeNear(x,y,mx){ for(const h of HUMANS){ const V=LST.get(h); if(!V) re
 const DAYQ=()=>{ const h=dayT*24; return h>=8&&h<19?1:h>=19&&h<21?1-(h-19)/2:h>=6&&h<8?(h-6)/2:0; };
 function lifeWant(V){ const L=LIFE[distAt(V.px/T,V.py/T)]||LIFE.center, q=DAYQ(), ar=clamp(V.hw*V.hh*4/1e6,0.35,1.25), dev=(QUAL.q==='low'||QUAL.lvl>=2)?0.55:TOUCH.on?0.85:1, k=kaiju?0.35:V.air?0.4:1, m=Math.pow(ar,0.6)*dev*k*(twoP?0.8:1); V.wp=L[0]*(L[2]+(1-L[2])*q)*m*(weather.I>0.3?0.8:1); V.wc=L[1]*(0.55+0.45*q)*m; V.wa=L[3]*(dev<1?0.6:1); V.id=distAt(V.px/T,V.py/T); return V; }
 /* 띠에서 자리 뽑기: 가는 방향 앞쪽 70% */
-function ringPt(V,m0,m1){ if(V.free&&V.ff>0){ V.ff--; m1=-30; } for(let k=0;k<8;k++){ const x=V.x+(Math.random()*2-1)*(V.hw+m1), y=V.y+(Math.random()*2-1)*(V.hh+m1); if(!V.free&&inBox(V,x,y,m0)) continue; if(V.sp>70&&k<6&&((x-V.x)*V.vx+(y-V.y)*V.vy)<0&&Math.random()<0.85) continue; return [x,y]; } return null; }
+function ringPt(V,m0,m1){ if(V.free&&V.ff>0) m1=-30; for(let k=0;k<8;k++){ const x=V.x+(Math.random()*2-1)*(V.hw+m1), y=V.y+(Math.random()*2-1)*(V.hh+m1); if(!V.free&&inBox(V,x,y,m0)) continue; if(V.sp>70&&k<6&&((x-V.x)*V.vx+(y-V.y)*V.vy)<0&&Math.random()<0.85) continue; return [x,y]; } return null; }
 const PED_BAND=330, CAR_BAND=560;
 function lifePed(V){ for(let k=0;k<26;k++){ const q=ringPt(V,58,PED_BAND); if(!q) continue; const tx=Math.floor(q[0]/T), ty=Math.floor(q[1]/T); if(tx<0||ty<0||tx>=N||ty>=NY) continue; const i=ty*N+tx, t=map[i], id=distAt(tx,ty), sand=t===SAND&&(id==='resort'||id==='beach'); if(t!==WALK&&t!==PARK&&!sand) continue; if(t===PARK&&TAG[i]===20&&Math.random()<0.6) continue; if((LIFE[id]||[1])[0]<=0||!MAINREG[i]) continue; const x=(tx+rand(0.2,0.8))*T, y=(ty+rand(0.2,0.8))*T; if(lifeSeen(x,y,50)||solid(x,y)) continue;
     const sc=Math.random(); if(sand||sc<0.4){ const n=lifeScene(x,y,tx,ty,t,id); if(n) return n; if(sand) continue; }
@@ -1989,13 +1989,13 @@ function lifeCar(){ const h=HUMANS.length>1?HUMANS.reduce((a,b)=>((LST.get(a)||{
     const to=(V.x+V.vx*0.8-cx)*e.ux+(V.y+V.vy*0.8-cy)*e.uy, fwd=Math.random()<0.86?to>=0:to<0, i=fwd?e.a:e.b, j=fwd?e.b:e.a, dx=fwd?e.ux:-e.ux, dy=fwd?e.uy:-e.uy, x=cx-dy*LANE, y=cy+dx*LANE; if(circleSolid(x,y,12)||cars.some(o=>Math.abs(o.x-x)<96&&Math.abs(o.y-y)<96)) continue;
     const c=makeCar(x,y,Math.atan2(dy,dx),'npc'); dressCar(c,x,y); c.ci=j; c.pn=i; c.dir=[dx,dy]; c.wp=[approachPt(j,[dx,dy])]; const s=e.w===4?190:130; c.vx=dx*s; c.vy=dy*s; cars.push(c); V.cd--; return c; } return null; }
 /* 0.25초마다: 센다 → 멀어진 것 거둠 → 모자란 만큼 띠에서 채움 */
-function lifeTick(){ let wp=0, wc=0; for(const h of HUMANS){ const V=lifeWant(lifeView(h,lifeSt(h))); V.np=V.nc=V.rp=V.rc=0; if(V.jump){ V.free=true; V.k=V.kc=1; V.ff=Math.round(V.wp*7); LIFE_JT=time; } }
+function lifeTick(){ let wp=0, wc=0; for(const h of HUMANS){ const V=lifeWant(lifeView(h,lifeSt(h))); V.np=V.nc=V.rp=V.rc=0; if(V.jump){ V.free=true; V.k=V.kc=1; V.ff=Math.round(V.wp); V.fz=0; LIFE_JT=time; } }
   const jump=HUMANS.some(h=>LST.get(h).jump); let npc=0; const keepP=p=>p.vill||p.med||p.robber||p.criminal||p.taxiPass||p.vendor||p.perform||p.wanted||p.angry>0||p.evac||p.keep||(crime&&(crime.p===p||crime.pr===p));
   for(let i=peds.length-1;i>=0;i--){ const p=peds[i], kp=keepP(p); if(!kp&&!lifeNear(p.x,p.y,PED_BAND+(jump?0:170))){ peds.splice(i,1); continue; } for(const h of HUMANS){ const V=LST.get(h); if(inBox(V,p.x,p.y,0)) V.np++; if(inBox(V,p.x,p.y,PED_BAND)) V.rp++; } }
   for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(c.ai!=='npc'||c.wreck) continue; const kp=c.dispatch||c.robCar||c.crew>0||c.mine||c.army||c.fixedKey||c.taxiPass||isHumanCar(c)||c.keep; if(!kp&&!lifeNear(c.x,c.y,CAR_BAND+(jump?0:260))){ cars.splice(i,1); continue; } if(!kp) npc++; for(const h of HUMANS){ const V=LST.get(h); if(inBox(V,c.x,c.y,0)) V.nc++; if(inBox(V,c.x,c.y,CAR_BAND)) V.rc++; } }
   for(const h of HUMANS){ const V=LST.get(h), a0=V.hw*V.hh, ap=(V.hw+PED_BAND)*(V.hh+PED_BAND)/a0, ac=(V.hw+CAR_BAND)*(V.hh+CAR_BAND)/a0; V.k=clamp(V.k+(V.wp-V.np)*0.004,0.7,1.7); V.kc=clamp(V.kc+(V.wc-V.nc)*0.012,0.35,1.8); V.tp=Math.min(V.wp*ap*V.k,78); V.tc=Math.min(V.wc*Math.min(3,ac)*V.kc,32); V.pd=Math.round(V.tp-V.rp); V.cd=Math.round(V.tc-V.rc); wp+=Math.max(0,V.pd); wc+=Math.max(0,V.cd); }
   TGT_P=peds.length+wp; TGT_N=Math.min(twoP?46:36,npc+wc); NEAR_P=peds.length;
-  for(const h of HUMANS){ const V=LST.get(h); if(V.pd<=0) continue; let n=Math.min(V.pd,V.free?90:V.sp>200?5:3); const cap=twoP?125:92; if(peds.length>=cap&&V.np<V.wp*0.75){ let q=n; for(let i=peds.length-1;i>=0&&q>0;i--){ const p=peds[i]; if(!keepP(p)&&!lifeSeen(p.x,p.y,170)){ peds.splice(i,1); q--; } } } while(n>0&&peds.length<cap){ const g=lifePed(V); if(!g) break; n-=g; } }
+  for(const h of HUMANS){ const V=LST.get(h); if(V.pd<=0) continue; let n=Math.min(V.pd,V.free?90:V.sp>200?5:3); const cap=twoP?125:92; if(peds.length>=cap&&V.np<V.wp*0.75){ let q=n; for(let i=peds.length-1;i>=0&&q>0;i--){ const p=peds[i]; if(!keepP(p)&&!lifeSeen(p.x,p.y,170)){ peds.splice(i,1); q--; } } } while(n>0&&peds.length<cap){ const g=lifePed(V); if(!g){ if(V.free&&V.ff>0&&V.fz++<6) continue; if(V.ff>0){ V.ff=0; continue; } break; } n-=g; if(V.ff>0) V.ff-=g; } }
   animTick(); return npc; }
 /* ---- 🐄 동물 (구경거리 · 다가가면 비켜남 · 안 다침) ---- */
 const ANIMS=[], ANK={farm:['cow','hen','goat','hen'],jungle:['capy','toucan','capy','lizard'],villa:['dog','peacock'],old:['cat'],favela:['dog','cat'],park:['dog'],river:['duck'],resort:['gull','dog'],beach:['gull'],malecon:['gull'],harbor:['gull','cat'],market:['dog'],docks:['gull'],este:['dog','cat'],gang:['dog'],village:['camel','goat'],oasis:['camel'],desert:['lizard'],medina:['cat']}, ANS={cow:9,hen:16,goat:20,capy:12,toucan:20,lizard:26,dog:34,peacock:12,cat:26,duck:12,gull:18,camel:12};
@@ -8009,10 +8009,10 @@ function kaijuSpawnPoint(type){ const h=kNearestHuman(40*T,40*T)||HUMANS[0], p=k
   if(type==='mapinguari'){ let best=null, bd=1e9; for(const P of PARKS){ const x=(P.x0+3)*T, y=(P.y0+3)*T, d=Math.abs(Math.hypot(x-p.x,y-p.y)-900); if(d<bd){ bd=d; best={x,y}; } } if(best&&bd<900) return best; return kFieldSpot(p)||best; }
   return kSeaSpot(p); }
 /* 🌊 m4x: 괴수가 솟는 물 — 옛 도시·만 근처 = 만에서 옛 해변으로 · 남쪽 = 큰 바다에서 휴양지 해변으로 · 물에서 먼 동쪽 내륙 = 가까운 빈 들에서 (숲 괴수처럼) */
-function kFieldSpot(p){  let best=null, bd=1e9; for(let k=0;k<60;k++){ const a=Math.random()*6.283, r=rand(700,1100), x=p.x+Math.cos(a)*r, y=p.y+Math.sin(a)*r; if(!kSpotOk(x,y)) continue; const d=Math.abs(r-900)+(tileAt(x,y)===PARK?0:200); if(d<bd){ bd=d; best={x,y}; } } return best; }
+function kFieldSpot(p){  let best=null, bd=1e9; for(let k=0;k<160;k++){ const a=Math.random()*6.283, r=rand(700,1100), x=p.x+Math.cos(a)*r, y=p.y+Math.sin(a)*r; if(!kSpotOk(x,y)) continue; const d=Math.abs(r-900)+(tileAt(x,y)===PARK?0:200); if(d<bd){ bd=d; best={x,y}; } } return best; }
 function kSeaSpot(p){ const tx=p.x/T, ty=p.y/T;
   if(ty>=112){ const x=clamp(p.x+rand(-400,400),400,N*T-400), sy=southSea(x/T); if(ty>sy-26||tx<96) return {x, y:Math.min((OS+7)*T,(sy+1)*T+260), ly:(sy-3)*T, sea:true}; }
-  if(tx<OW+8&&ty<96) return {x:clamp(p.x+rand(-400,400),400,OW*T-400), y:(OW+7)*T+260, ly:(OW+4)*T, sea:true};
+  if(tx<OW+8&&ty<96&&(tx<OW||ty>56)) return {x:clamp(p.x+rand(-400,400),400,OW*T-400), y:(OW+7)*T+260, ly:(OW+4)*T, sea:true};
   if(tx<80&&ty>=96) return {x:clamp(p.x+rand(-400,400),400,78*T), y:90*T, ly:shoreY(clamp(p.x/T,2,78))*T+80, sea:true};
   const best=kFieldSpot(p);
   return best||{x:clamp(p.x+rand(-400,400),400,N*T-400), y:(OS+7)*T, ly:144*T, sea:true}; }
@@ -8373,7 +8373,7 @@ function reviveBody(inc){ const b=inc.body; if(b){ const i=bodies.indexOf(b); if
     if(ownOk && n<3){ m.alive=true; m.hp=Math.round(m.maxHp*0.5); m.x=x; m.y=y; m.ride=false; m.path=null; m.target=null; if(!mercs.includes(m)) mercs.push(m); floats.push({x,y:y-30,text:'🪖 용병 복귀!',t:1.6}); }
     else { const p=spawnPedAt(x,y); if(p){ p.color=b.shirt; p.skin=b.skin; } } }
   else { const p=spawnPedAt(x,y); if(p&&b){ p.color=b.shirt; p.skin=b.skin; if(b.look) p.look=b.look; if(b.fem!=null) p.fem=b.fem; if(b.vf0!=null) p.vf0=b.vf0; } } }   // 살아난 사람은 쓰러지기 전 모습(옷·피부·머리) 그대로
-function spawnAmbulance(goal){ const far=goal&&Math.hypot(goal.x-HOSP.x,goal.y-HOSP.y)>3400, c=far?spawnTraffic('npc',800,1500,goal):spawnTraffic('npc',60,380,{x:HOSP.x,y:HOSP.y}); if(!c) return null;   /* m4x: 병원에서 아주 먼 새 구역은 순회 중이던 구급차가 근처에서 옴 */   // 🚑 구급차는 항상 병원 앞에서 출발
+function spawnAmbulance(goal){ const far=goal&&Math.hypot(goal.x-HOSP.x,goal.y-HOSP.y)>2500, c=far?spawnTraffic('npc',800,1500,goal):spawnTraffic('npc',60,380,{x:HOSP.x,y:HOSP.y}); if(!c) return null;   /* m4x: 병원에서 아주 먼 새 구역은 순회 중이던 구급차가 근처에서 옴 */   // 🚑 구급차는 항상 병원 앞에서 출발
  c.ambulance=true; c.medic=true; c.color='#fafafa'; c.dispatch=goal; c.hp=140; return c; }
 function medicArrive(c){ const fx=Math.cos(c.a), fy=Math.sin(c.a);
   for(const s of [1,-1]){ let x=c.x-fy*s*24, y=c.y+fx*s*24; if(circleSolid(x,y,7)){ x=c.x-fx*30; y=c.y-fy*30; if(circleSolid(x,y,7)) continue; }
