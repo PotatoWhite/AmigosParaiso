@@ -1775,6 +1775,8 @@ farmYard(114,130,8,6,[[1,1,2,2,'shack'],[5,1,2,2,'shack']]);
 /* ---- 남은 빈칸 ---- */
 for(let y=0;y<NY;y++) for(let x=0;x<N;x++){ const i=y*N+x; if(map[i]!==MG_U) continue; const d=DIST_IDS[DISTMAP[i]]; if(d==='este'||d==='newtown') bld(x,y,1,1,'gen'); else if(d==='jungle'){ map[i]=PARK; TAG[i]=20; } else { map[i]=WALK; TAG[i]=0; } }
 /* 새로 연 땅이 옛 도시 가장자리와 만나는 칸은 그대로 둠 (옛 칸은 하나도 안 바꿈 — 다리 2개 자리만 예외) */
+/* 나무·가로등을 세우지 않는 칸: 새 땅의 부두·마당·하역장과 활동 자리 */
+const NOTREE=new Uint8Array(N*NY); for(let y=0;y<NY;y++) for(let x=0;x<N;x++) if(isNew(x,y)&&[1,4,12].includes(TAG[y*N+x])) NOTREE[y*N+x]=1; for(const k in PADS){ const P=PADS[k]; if(P.w) for(let y=P.y;y<P.y+P.h;y++) for(let x=P.x;x<P.x+P.w;x++) NOTREE[y*N+x]=1; }
 const offBase=(tx,ty)=>ty>=OS+6||(tx<0&&ty>=WSEA)||(tx>=N&&ty>=ESEA)?SEA:DESERT;   // 맵 밖 바탕: 사막 또는 바다
 function tileAt(px,py){ const tx=Math.floor(px/T), ty=Math.floor(py/T);
   if(tx<0||ty<0||tx>=N||ty>=NY){ if(tx<-DES_M||tx>=N+DES_M||ty<-DES_M||ty>=NY+DES_M) return -1; { const o=OFFT[(ty+DES_M)*OFF_W+tx+DES_M]; if(o) return o-1; } return offBase(tx,ty); } return map[ty*N+tx]; }   // 맵 밖: 바다 줄 아래는 바다, 나머지는 사막
@@ -7431,6 +7433,11 @@ function interactions(){
   if(twoP) useH(H0i);
 }
 
+/* 🗺️ m4x: 히어로·빌런이 모든 플레이어에게서 아주 멀리(66칸↑) 20초 넘게 떨어져 있으면 플레이어 둘레 화면 밖으로 옮김 (옛 지도에선 끝에서 끝도 그 정도라 거의 안 일어남) · 동행·싸움·괴수전·연출 중이면 그대로 */
+function roamKeep(dt){ if(kaiju||kOmen>=0||DUEL||DFIGHT||LASTW) return; const far=E=>{ if(!winFar(E.x,E.y,24)||onScreenAny(E.x,E.y)){ E.farT=0; return false; } E.farT=(E.farT||0)+dt; return E.farT>20; };
+  const mv=(E,f)=>{ E.x=f.x; E.y=f.y; E.farT=0; E.tgt=null; E.path=null; if(E.nav){ E.nav.p=null; E.nav.dir=false; } if('hx' in E){ E.hx=E.x; E.hy=E.y; } if('wx' in E){ E.wx=E.x; E.wy=E.y; } if(E.trail) E.trail.length=0; if(E.crumbs) E.crumbs=[]; };
+  for(const H of HEROES) if(H.alive&&!H.follow&&!H.grab&&!H.seq&&!inFight(H)&&far(H)){ const f=toMain(heroSpot()); if(!onScreenAny(f.x,f.y)) mv(H,f); }
+  for(const k of ['ronin','doctor']){ const L=VILLAINS.filter(V=>V.kind===k&&V.alive&&!V.away&&!(V.spawnT>0)); if(!L.length||L.some(V=>vfH(V)||inFight(V))) continue; let n=0; for(const V of L) if(far(V)) n++; if(n<L.length) continue; const c=toMain(heroSpot()); if(onScreenAny(c.x,c.y)) continue; for(const V of L) mv(V,toMain(vilSpot(c.x,c.y))); } }
 let TGT_N=25, TGT_P=65, NEAR_P=0;   /* 지금 자리의 목표 차·행인 수 */
 function spawner(dt){
   if(policeCD>0) policeCD-=dt; if(heliCD>0) heliCD-=dt;
@@ -7446,6 +7453,7 @@ function spawner(dt){
   { const wantN=winTarget(RSUM,R_REF,25,7), wantP=winTarget(PSUM,P_REF,65,12); TGT_N=wantN; TGT_P=wantP; NEAR_P=0;
     for(let i=peds.length-1;i>=0;i--){ const p=peds[i], far=winFar(p.x,p.y,6); if(!far) NEAR_P++; if(!far||p.vill||p.robber||p.criminal||p.taxiPass||p.vendor||p.perform||p.wanted||p.angry>0||p.evac||(crime&&(crime.p===p||crime.pr===p))) continue; peds.splice(i,1); }   /* 창 밖 행인·일반 차는 거두고 플레이어 둘레에 다시 채움 (전체 수는 옛 지도와 같음) */
     for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(c.ai!=='npc'||c.dispatch||c.robCar||c.crew>0||c.mine||c.army||c.fixedKey||c.taxiPass||isHumanCar(c)) continue; if(winFar(c.x,c.y,12)){ cars.splice(i,1); npc--; } } }
+  try{ roamKeep(0.5); }catch(e){ reportErr(e,'roam'); }
   if(npc<TGT_N) spawnTraffic('npc',900,2300);   /* 배치2: 일반 차 -10% (28→25) */   // 일반 차 28대 (45→38→28)
   const want=[0,1,2,3,3,4][stars], wantT=[0,0,0,0,1,2][stars];
   if(stars>0 && policeCD<=0){
@@ -8524,7 +8532,7 @@ function update(dt){
 
 // ================== 그리기 ==================
 const TAG_RC={20:'#2c5f2e',21:'#8d9a3c',22:'#7f6a3c',23:'#5f9a48',24:'#93a356',25:'#66803c',26:'#708c48'}, BLD_RC={thicket:'#1f4a24',cliff:'#756b5e',falls:'#bfe9f2',pool:'#5fc0dd'};   /* 지도 색: 새 풀밭 종류 · 새 건물 종류 */
-const mm=document.createElement('canvas'), MMS=190, MMH=Math.round(MMS*NY/N); mm.width=MMS; mm.height=MMH;
+const mm=document.createElement('canvas'), MMS=300, MMH=Math.round(MMS*NY/N); mm.width=MMS; mm.height=MMH;
 (function(){ const m=mm.getContext('2d'), s=MMS/N;
   for(let y=0;y<NY;y++) for(let x=0;x<N;x++){ const t=map[y*N+x];
     m.fillStyle = t===ROAD?'#6b6e75':t===WALK?'#8a877f':t===PARK?'#3f6e30':t===FENCE?'#b7bcc2':t===BASEG?'#5a5a40':t===MKT?'#c9a36b':t===STN?'#4a6fa5':t===GAR?'#e67e22':t===CAS?'#7b3fa0':t===AIR?'#9aa3ad':t===GANGT?'#5e2a7e':t===SAND?'#e3cf98':t===SEA?'#2b8fb3':'#2a2c30'; if(t===PARK&&TAG[y*N+x]>=20) m.fillStyle=TAG_RC[TAG[y*N+x]]; else if(t===ROAD&&TAG[y*N+x]===11) m.fillStyle='#a5835a';
@@ -8715,12 +8723,13 @@ function initPat3(){ let seed=23; const rnd=()=>{ seed=(seed*16807)%2147483647; 
   PAT.crop=makePat(48,'#8a6238',(g,n)=>{ for(let y=4;y<n;y+=16){ g.fillStyle='rgba(50,30,15,.3)'; g.fillRect(0,y+8,n,3); for(let x=4;x<n;x+=9){ g.fillStyle=rnd()<0.5?'#5c9a3a':'#76b04a'; g.beginPath(); g.arc(x,y+2,3.4,0,7); g.fill(); } } });
   PAT.banana=makePat(96,'#6d7a3c',(g,n)=>{ for(let y=16;y<n;y+=32) for(let x=16;x<n;x+=32){ const a0=rnd()*6; for(let k=0;k<6;k++){ g.save(); g.translate(x,y); g.rotate(a0+k*1.05); g.fillStyle=k%2?'#3f8a36':'#57a544'; g.beginPath(); g.ellipse(8,0,9,3,0,0,7); g.fill(); g.restore(); } g.fillStyle='#e8c93a'; g.fillRect(x-2,y-1,4,3); } });
   PAT.track=makePat(48,'#b08d5e',(g,n)=>{ for(let i=0;i<90;i++){ g.fillStyle=rnd()<0.5?'rgba(80,50,25,.22)':'rgba(255,235,195,.2)'; g.fillRect(rnd()*n,rnd()*n,2,2); } });
-  PAT.yard=makePat(96,'#a39c8e',(g,n)=>{ g.strokeStyle='rgba(60,55,45,.22)'; g.lineWidth=1; g.strokeRect(0,0,n,n); g.beginPath(); g.moveTo(48,0); g.lineTo(48,n); g.moveTo(0,48); g.lineTo(n,48); g.stroke(); for(let i=0;i<9;i++){ g.fillStyle='rgba(40,35,30,.13)'; g.beginPath(); g.ellipse(rnd()*n,rnd()*n,4+rnd()*8,3+rnd()*5,rnd()*3,0,7); g.fill(); } });
+  PAT.yard=makePat(96,'#a39c8e',(g,n)=>{ g.strokeStyle='rgba(60,55,45,.22)'; g.lineWidth=1; g.strokeRect(0,0,n,n); g.beginPath(); g.moveTo(48,0); g.lineTo(48,n); g.moveTo(0,48); g.lineTo(n,48); g.stroke(); for(let i=0;i<9;i++){ g.fillStyle='rgba(40,35,30,.05)'; g.beginPath(); g.ellipse(rnd()*n,rnd()*n,4+rnd()*8,3+rnd()*5,rnd()*3,0,7); g.fill(); } });
 }
 const NEW_PAT={20:'jungle',21:'cane',22:'crop',23:'lawn',24:'pasture',25:'banana',26:'hill'};
 function tree2(g,x,y,r,h,jungle){ g.fillStyle='rgba(0,0,0,.28)'; g.beginPath(); g.arc(x+5,y+6,r,0,7); g.fill(); const C=jungle?['#1f5a27','#2f7a35','#4f9a48']:['#2f6b2a','#3f8a3a','#6db35a']; g.fillStyle=C[0]; g.beginPath(); g.arc(x,y,r,0,7); g.fill(); g.fillStyle=C[1]; g.beginPath(); g.arc(x-r*0.2,y-r*0.2,r*0.72,0,7); g.fill(); g.fillStyle=C[2]; for(let k=0;k<5;k++){ const a=h*90+k*1.3; g.beginPath(); g.arc(x+Math.cos(a)*r*0.45-2,y+Math.sin(a)*r*0.45-2,r*0.2,0,7); g.fill(); } }
 /* 새 바닥 한 칸. 그렸으면 true */
 function newTile(g,tx,ty,X,Y,t,tg){ if(!PAT.jungle) initPat3();
+  if(t===BLD){ const k=distAt(tx,ty), f=k==='jungle'?PAT.jungle:k==='farm'?PAT.dirt:k==='villa'?PAT.lawn:k==='resort'?PAT.prom:(k==='factory'||k==='docks'||k==='yard'||k==='annex'||k==='airport')?PAT.yard:null; if(!f) return false; g.fillStyle=f; g.fillRect(X,Y,T+0.5,T+0.5); return true; }
   if(t===PARK&&tg>=20){ g.fillStyle=PAT[NEW_PAT[tg]]||PAT.grass; g.fillRect(X,Y,T+0.5,T+0.5); const h=hash(tx*3.1,ty*7.7);
     if(tg===20){ const q=hash(tx*5.1,ty*2.7); if(q<0.2){ g.strokeStyle='rgba(110,180,80,.75)'; g.lineWidth=1.6; const fx=X+10+q*140, fy=Y+30; for(let k=-2;k<=2;k++){ g.beginPath(); g.moveTo(fx,fy); g.quadraticCurveTo(fx+k*5,fy-11,fx+k*8,fy-4); g.stroke(); } } else if(q<0.24){ g.fillStyle=['#ff6fa8','#ffd23a','#ff7043'][(q*1000|0)%3]; g.beginPath(); g.arc(X+20,Y+20,3,0,7); g.arc(X+27,Y+25,2.4,0,7); g.fill(); } }
     if(h<newTreeP(tg)){ const r=newTreeR(tx,ty,tg); if(tg===23||(tg===20&&h<0.05)||(tg===26&&h<0.02)) drawPalm(g,X+T/2,Y+T/2,h*5); else tree2(g,X+T/2,Y+T/2,r,h,tg===20); }
@@ -8772,7 +8781,7 @@ function drawDecorM4(g,x0,y0,x1,y1){ const X=t=>t*T;
   if(hit(0,X(149),X(108),X(158),x0,y0,x1,y1)) for(let k=0;k<8;k++){ const x=X(9+k*12.5), y=X(154.2); if(!hit(x-40,y-40,x+40,y+40,x0,y0,x1,y1)) continue; g.fillStyle='rgba(0,0,0,.3)'; g.fillRect(x-12,y-6,34,34); g.fillStyle='#f4f1ea'; g.fillRect(x-16,y-12,32,26); g.fillStyle=k%2?'#d62828':'#1565c0'; g.fillRect(x-16,y-12,32,7); g.fillStyle='#ffd23a'; g.fillRect(x-4,y-1,8,8); }   // 인명구조 감시탑
 }
 /* 밀려오는 파도: 옛 해변(만) · 휴양지 해변 — 조각 캐시 위에 살짝만 덧그림 */
-function drawBayWaves(x0,x1,y0,y1){ const t=time, wv=(Math.sin(t*0.9)+1)/2; for(const [sy0,xa,xb] of [[WSEA,0,27.6],[157,0,69.9],[157,74.1,106]]){ const sy=sy0*T; if(y1<sy-40||y0>sy+40||x0>xb*T||x1<xa*T) continue; const xs=Math.max(x0,xa*T), xe=Math.min(x1,xb*T), f=x=>sy-wv*20+Math.sin(x/60+t*1.7)*5; ctx.save(); ctx.beginPath(); ctx.rect(xs,sy-40,xe-xs,70); ctx.clip(); ctx.fillStyle='rgba(120,210,225,.55)'; ctx.beginPath(); ctx.moveTo(xs-16,sy+6); for(let x=Math.floor(xs/16)*16-16;x<=xe+16;x+=16) ctx.lineTo(x,f(x)); ctx.lineTo(xe+16,sy+6); ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=4; ctx.beginPath(); for(let x=Math.floor(xs/16)*16-16;x<=xe+16;x+=16) ctx.lineTo(x,f(x)); ctx.stroke(); ctx.restore(); } }
+function drawBayWaves(x0,x1,y0,y1){ const t=time, wv=(Math.sin(t*0.9)+1)/2; for(const [sy0,xa,xb] of [[WSEA,0,18.9],[WSEA,23.1,27.6],[157,0,69.9],[157,74.1,106]]){ const sy=sy0*T; if(y1<sy-40||y0>sy+40||x0>xb*T||x1<xa*T) continue; const xs=Math.max(x0,xa*T), xe=Math.min(x1,xb*T), f=x=>sy-wv*20+Math.sin(x/60+t*1.7)*5; ctx.save(); ctx.beginPath(); ctx.rect(xs,sy-40,xe-xs,70); ctx.clip(); ctx.fillStyle='rgba(120,210,225,.55)'; ctx.beginPath(); ctx.moveTo(xs-16,sy+6); for(let x=Math.floor(xs/16)*16-16;x<=xe+16;x+=16) ctx.lineTo(x,f(x)); ctx.lineTo(xe+16,sy+6); ctx.fill(); ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=4; ctx.beginPath(); for(let x=Math.floor(xs/16)*16-16;x<=xe+16;x+=16) ctx.lineTo(x,f(x)); ctx.stroke(); ctx.restore(); } }
 /* 맵 밖 서쪽·동쪽 바다 */
 function drawSideSea(x0,x1,y0,y1){ const MX=N*T, bot=(OS+6)*T, R=[]; if(x0<0&&y1>WSEA*T) R.push([x0,Math.max(y0,WSEA*T),Math.min(0,x1)]); if(x1>MX&&y1>ESEA*T) R.push([Math.max(MX,x0),Math.max(y0,ESEA*T),x1]); for(const [ax,ay,bx] of R){ const by=Math.min(y1,bot); if(by<=ay||bx<=ax) continue; ctx.fillStyle='#3fb6c9'; ctx.fillRect(ax,ay,bx-ax+1,by-ay+1); ctx.strokeStyle='rgba(255,255,255,.16)'; ctx.lineWidth=1.5; ctx.beginPath(); for(let ty=Math.floor(ay/T);ty*T<by;ty++) for(let tx=Math.floor(ax/T);tx*T<bx;tx++){ const h=hash(tx*1.7,ty*2.9), X=tx*T+Math.sin(time*0.6+h*6)*4, Y=ty*T; ctx.moveTo(X+6+h*10,Y+14+h*12); ctx.quadraticCurveTo(X+16+h*10,Y+10+h*12,X+26+h*10,Y+14+h*12); } ctx.stroke(); } }
 /* 바닥 조각 캐시 한도: 오래 안 쓴 조각부터 버림 (지도가 4배여도 메모리는 옛 지도 수준) */
@@ -8783,7 +8792,7 @@ function groundLayer(g,tx0,tx1,ty0,ty1){
   if(!PAT) initPatterns(); if(!PAT.plaza) initPat2();
   const WG=g.createLinearGradient(0,79*T,0,86*T); WG.addColorStop(0,WATER_C); WG.addColorStop(1,'#3fb6c9'); const WG2=g.createLinearGradient(0,150*T,0,172*T); WG2.addColorStop(0,WATER_C); WG2.addColorStop(1,'#3fb6c9'); const WF=(x,y)=>(x>=120&&x<154&&y>=104)?WG2:y>=79||x>=OW?WG:WATER_C;   /* 🌊 강·만 물빛이 아래 바다 띠 색으로 자연스럽게 이어짐 (이음매 없음) */
   for(let ty=ty0;ty<=ty1;ty++) for(let tx=tx0;tx<=tx1;tx++){ if(ty>=NY||ty<0||tx<0||tx>=N) continue; const i=ty*N+tx, t=map[i], X=tx*T, Y=ty*T, tg=TAG[i], br=BRIDGE[i];
-    if(t===BLD){ g.fillStyle='#4d4239'; g.fillRect(X,Y,T+0.5,T+0.5); continue; }   // 건물 사이 틈 (그림자진 좁은 틈)
+    if(t===BLD){ if((tx>=OW||ty>=OH)&&newTile(g,tx,ty,X,Y,t,tg)) continue; g.fillStyle='#4d4239'; g.fillRect(X,Y,T+0.5,T+0.5); continue; }   // 건물 사이 틈 (그림자진 좁은 틈)
     if(t===SEA || br){ if(ty>=OS+6 && !br) continue;   // 맨 아래 2줄은 움직이는 바다(drawOcean)
       g.fillStyle=WF(tx,ty); g.fillRect(X,Y,T+0.5,T+0.5); const h=hash(tx*1.7,ty*2.9); g.strokeStyle='rgba(255,255,255,.16)'; g.lineWidth=1.5; g.beginPath(); g.moveTo(X+6+h*10,Y+14+h*12); g.quadraticCurveTo(X+16+h*10,Y+10+h*12,X+26+h*10,Y+14+h*12); g.stroke();
       for(const [dx,dy] of DIRS){ const nt=mget(tx+dx,ty+dy); if(nt!==SEA&&nt!==-1&&nt!==SAND&&!BRIDGE[(ty+dy)*N+tx+dx]){ g.fillStyle='rgba(200,240,250,.35)'; if(dx) g.fillRect(dx>0?X+T-5:X,Y,5,T); else g.fillRect(X,dy>0?Y+T-5:Y,T,5); } }
@@ -8813,14 +8822,14 @@ function groundLayer(g,tx0,tx1,ty0,ty1){
       if(tx>0&&map[ty*N+tx-1]===ROAD&&TAG[ty*N+tx-1]!==11){ g.fillStyle='#cfcbc1'; g.fillRect(X,Y,4,T); g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(X,Y,1,T); }
       if(tx<N-1&&map[ty*N+tx+1]===ROAD&&TAG[ty*N+tx+1]!==11){ g.fillStyle='#cfcbc1'; g.fillRect(X+T-4,Y,4,T); g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(X+T-1,Y,1,T); }
       const hh=hash(tx*3.1,ty*7.7);
-      if(hh<0.035){ drawPalm(g,X+T/2,Y+T/2,hh); }
+      if(hh<0.035&&!NOTREE[i]){ drawPalm(g,X+T/2,Y+T/2,hh); }
       else if(hh<0.05&&!tg){ g.fillStyle='#55595f'; g.fillRect(X+T/2-2,Y+T/2-2,4,4); g.fillStyle='rgba(255,240,180,.25)'; g.beginPath(); g.arc(X+T/2,Y+T/2,6,0,7); g.fill(); }
     }
     else if(t===ROAD && !br && hash(tx*1.7,ty*2.3)<0.025){ const mx=X+T*0.3+hash(ty,tx)*T*0.4, my=Y+T*0.3+hash(tx,ty+1)*T*0.4; g.fillStyle='#2c2e32'; g.beginPath(); g.arc(mx,my,7,0,7); g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1; g.stroke(); } }
   const X0=tx0*T, X1=(tx1+1)*T, Y0=ty0*T, Y1=(ty1+1)*T;
   // 🏞️ 강: 칸 계단 대신 매끈한 곡선 (강 중심선을 굵은 선으로 · 다리·도로·철길 칸은 그대로)
   const RY1=80; for(const RV of RIVS){ const RX0=RV.x0, RX1=RV.x1, RYA=RV.y0, RYB=RV.y1, RVP=RV.P, LW=RV.bank?4.6:3.5; if(!(X1>RX0*T&&X0<(RX1+1)*T&&Y0<RYB*T&&Y1>RYA*T)) continue; const WC=RV.bank?WG2:WATER_C; g.save(); g.beginPath(); if(RV.bank) g.rect((RX0-2)*T,RYA*T,(RX1-RX0+4)*T,(168-RYA)*T); else g.rect(14*T,-2*T,34*T,(RY1+2)*T);
-    for(let ty=Math.max(RYA,ty0-2);ty<=Math.min(NY-1,ty1+2);ty++) for(let tx=Math.max(RX0,tx0-2);tx<=Math.min(RX1,tx1+2);tx++){ const i=ty*N+tx, t=map[i]; if((BRIDGE[i]||t===ROAD||t===RAIL)&&ty<RYB) g.rect(tx*T,ty*T,T,T); }
+    for(let ty=Math.max(RYA,ty0-2);ty<=Math.min(NY-1,ty1+2);ty++) for(let tx=Math.max(RX0,tx0-2);tx<=Math.min(RX1,tx1+2);tx++){ const i=ty*N+tx, t=map[i]; if((BRIDGE[i]||t===ROAD||t===RAIL||(RV.bank&&t===WALK))&&ty<RYB) g.rect(tx*T,ty*T,T,T); }
     g.clip('evenodd');
     for(let ty=Math.max(RYA,ty0);ty<=Math.min(RYB-1,ty1);ty++) for(let tx=Math.max(RX0,tx0);tx<=Math.min(RX1,tx1);tx++){ const i=ty*N+tx; if(map[i]===SEA&&!BRIDGE[i]){ if(RV.bank&&ty>=168) continue; g.fillStyle=RV.bank?PAT.jungle||PAT.sand:PAT.walk; g.fillRect(tx*T,ty*T,T+0.5,T+0.5); } }
     const rp=()=>{ g.beginPath(); RVP.forEach(([x,y],k)=>k?g.lineTo(x*T,y*T):g.moveTo(x*T,y*T)); };
@@ -8834,7 +8843,7 @@ function groundLayer(g,tx0,tx1,ty0,ty1){
     const r=T*0.62;
     for(let vy=ty0;vy<=ty1+1;vy++) for(let vx=tx0;vx<=tx1+1;vx++){ const q=[[vx-1,vy-1],[vx,vy-1],[vx-1,vy],[vx,vy]]; let nw=0, wi=-1, li=-1, ok=true;
       for(let k=0;k<4;k++){ const [x,y]=q[k]; if(isW(x,y)){ nw++; wi=k; } else if(landOk(x,y)) li=k; else { ok=false; break; } }
-      if(!ok||(nw!==1&&nw!==3)||(vy<RY1&&riverDist(vx,vy)<3.4)||(vx>=120&&vx<154&&vy>118&&river2D(vx,vy)<RIV2_W+1.9)) continue; const k=nw===1?wi:li, [cx,cy]=q[k]; if(cx<tx0||cx>tx1||cy<ty0||cy>ty1) continue;
+      if(!ok||(nw!==1&&nw!==3)||(vy<RY1&&riverDist(vx,vy)<3.4)||(vx>=120&&vx<154&&vy>104&&(river2D(vx,vy)<RIV2_W+1.9||((vx-POOL.x)/POOL.rx)**2+((vy-POOL.y)/POOL.ry)**2<2.6))) continue; const k=nw===1?wi:li, [cx,cy]=q[k]; if(cx<tx0||cx>tx1||cy<ty0||cy>ty1) continue;
       const dx=(k&1)?1:-1, dy=(k&2)?1:-1, VX=vx*T, VY=vy*T;
       if(nw===1){ const [lx,ly]=q[k^1]; g.fillStyle=landFill(lx,ly); } else g.fillStyle=WF(cx,cy);
       g.beginPath(); g.moveTo(VX,VY); g.lineTo(VX+dx*r,VY); g.quadraticCurveTo(VX,VY,VX,VY+dy*r); g.closePath(); g.fill();
@@ -8974,7 +8983,7 @@ function tag(g,x,y,txt,c1,c2,sz,rot){ g.save(); g.translate(x,y); g.rotate(rot||
 function hit(ax0,ay0,ax1,ay1,x0,y0,x1,y1){ return ax1>x0&&ax0<x1&&ay1>y0&&ay0<y1; }
 function drawDecor(g,x0,y0,x1,y1){ const X=t=>t*T;
   // 🌊 해변 산책로 (82번째 줄 인도 전체)
-  if(hit(0,X(82),X(33),X(83),x0,y0,x1,y1)) wavePave(g,0,X(82),X(33),T,'#2b2b2b','#f1ece0');
+  if(hit(0,X(82),X(33),X(83),x0,y0,x1,y1)) { wavePave(g,0,X(82),X(20),T,'#2b2b2b','#f1ece0'); wavePave(g,X(22),X(82),X(11),T,'#2b2b2b','#f1ece0'); }   /* m4x: 다리 도로 자리는 비움 */
   // 🏖️ 해변: 인명구조 감시탑 · 비치발리볼 · 바라카(해변 바)
   if(hit(0,X(83),X(33),X(86),x0,y0,x1,y1)){
     for(const tx of [6,22]){ const x=X(tx), y=X(84.2); g.fillStyle='rgba(0,0,0,.3)'; g.fillRect(x-12,y-6,34,34); g.fillStyle='#f4f1ea'; g.fillRect(x-16,y-12,32,26); g.fillStyle='#d62828'; g.fillRect(x-16,y-12,32,7); g.fillStyle='#ffd23a'; g.fillRect(x-4,y-1,8,8); g.strokeStyle='#8d6e3a'; g.lineWidth=2; g.beginPath(); g.moveTo(x-12,y+14); g.lineTo(x-16,y+26); g.moveTo(x+12,y+14); g.lineTo(x+16,y+26); g.stroke(); g.fillStyle='#d62828'; g.fillRect(x+16,y-20,2,14); g.fillRect(x+18,y-20,10,6); }
@@ -9332,7 +9341,7 @@ function drawProps(x0,x1,y0,y1,LL){
 const trees=[], treeGrid=new Map();
 (function placeTrees(){
   const add=(x,y,r,park)=>{ const t={x,y,r,park:!!park,big:r>=16,fire:0,burnt:false,down:false,hits:0,fall:0,t:0}; trees.push(t); const k=((y/T)|0)*N+((x/T)|0); let a=treeGrid.get(k); if(!a) treeGrid.set(k,a=[]); a.push(t); };
-  for(let ty=0;ty<NY;ty++) for(let tx=0;tx<N;tx++) if(map[ty*N+tx]===WALK && hash(tx*3.1,ty*7.7)<0.035) add((tx+.5)*T,(ty+.5)*T,13);   // 가로수
+  for(let ty=0;ty<NY;ty++) for(let tx=0;tx<N;tx++) if(map[ty*N+tx]===WALK && !NOTREE[ty*N+tx] && hash(tx*3.1,ty*7.7)<0.035) add((tx+.5)*T,(ty+.5)*T,13);   // 가로수
   for(let ty=0;ty<NY;ty++) for(let tx=0;tx<N;tx++){ const i=ty*N+tx, tg=TAG[i]; if(map[i]===PARK&&tg>=20&&hash(tx*3.1,ty*7.7)<newTreeP(tg)) add((tx+.5)*T,(ty+.5)*T,newTreeR(tx,ty,tg),true); }   // m4x: 정글·언덕·정원 나무
   for(const P of PARKS){ const bi=(P.x0-3)/BL, bj=(P.y0-3)/BL, ox=P.x0*T, oy=P.y0*T;
     for(let k=0;k<12;k++){ const x=ox+hash(bi*31+k,bj)*6*T, y=oy+hash(bj*17+k,bi+k)*6*T, r=12+hash(k,bi+bj)*10; if(Math.abs(x-(ox+3*T))<26||Math.abs(y-(oy+3*T))<26) continue; add(x,y,r,true); } }   // 공원 나무
@@ -9843,7 +9852,7 @@ function drawPartnerArrow(U){ if(!twoP) return; const z=curZ||1; for(const h of 
     if(Math.abs(dx)<hw-10&&Math.abs(dy)<hh-10) continue; const a=Math.atan2(dy,dx), m=46, k=Math.min((hw-m)/Math.max(1e-6,Math.abs(Math.cos(a))),(hh-m)/Math.max(1e-6,Math.abs(Math.sin(a)))), ax=hw+Math.cos(a)*k, ay=hh+Math.sin(a)*k, col=h.side?'#4fc3f7':'#ffb74d', pul=1+0.08*Math.sin(time*6);
     ctx.save(); ctx.translate(ax,ay); ctx.rotate(a); ctx.scale(pul,pul); ctx.fillStyle=col; ctx.strokeStyle='rgba(0,0,0,.85)'; ctx.lineWidth=2.5; ctx.beginPath(); ctx.moveTo(18,0); ctx.lineTo(-10,-13); ctx.lineTo(-4,0); ctx.lineTo(-10,13); ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore();
     const dm=Math.round(Math.hypot(p.x-(player.car||player).x,p.y-(player.car||player).y)/T*2), tx=ax-Math.cos(a)*30, ty=ay-Math.sin(a)*30+4; ctx.font='bold 12px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.lineWidth=3; ctx.strokeStyle='rgba(0,0,0,.85)'; const lab=(h.side?'2P ':'1P ')+dm+'m'; ctx.strokeText(lab,tx,ty); ctx.fillStyle=col; ctx.fillText(lab,tx,ty); ctx.textAlign='left'; } }
-function mmScale(){ const k=MM_SIZES[mmSize]; return twoP&&k>0?k*0.8:k; }
+function mmScale(){ let k=MM_SIZES[mmSize]; if(mmSize===2) k=Math.min(k,Math.min(VH,VW)*0.42/MMH);   /* m4x: 전체 지도는 4배 넓어진 만큼 크게(300px) · 작은 화면에선 짧은 변의 42%까지만 */ return twoP&&k>0?k*0.8:k; }
 function cycleMinimap(){ mmSize=(mmSize+1)%4; try{ localStorage.setItem('miniGTA2D_mm2',mmSize); }catch(e){} showBanner('🗺️ 미니맵: '+['레이더','레이더 크게','전체 지도','숨김'][mmSize],'#ddd',1.2); }
 addEventListener('keydown',e=>{ if(e.code==='Tab'){ e.preventDefault(); if(!e.repeat&&state!=='title'&&state!=='lobby') cycleMinimap(); } });
 function mmAlphaUpdate(k){ const w=mmRadar()?178*k+24:(MMS+8)*k+20, h=mmRadar()?178*k+30:(MMH+8)*k+20, z=curZ||1;   // 미니맵이 덮는 화면 영역 → 그 아래 세계 좌표
