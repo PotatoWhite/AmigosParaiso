@@ -8150,7 +8150,7 @@ function startStreetRob(){
   v.flee=5; v.stop=false; const l=Math.hypot(v.x-p.x,v.y-p.y)||1; v.fx=(v.x-p.x)/l; v.fy=(v.y-p.y)/l;
   floats.push({x:v.x,y:v.y-22,text:'😱 ¡Ladrón! 도둑이야!',t:2.2}); panicScream(v.x,v.y,160); scare(v.x,v.y,140);
   showBannerAll('🦹 노상강도! 미니맵 빨간 점','#ff8a65',3.5); return true; }
-function startBankRob(){
+function startBankRob(){ if(distHumansOrP(BANK.x,BANK.y)>4200) return false;   /* m4x: 은행에서 아주 먼 새 구역에 있으면 (87칸↑) 못 따라가니 미룸 */
   const c=spawnTraffic('npc',60,300,{x:BANK.x+T*1.5,y:BANK.y}); if(!c) return false;
   c.ai=null; c.thr=0; c.steer=0; c.vx=c.vy=0; c.robCar=true; c.color='#2b2b2b'; c.hp=c.maxHp=120;
   const R={kind:'bank',peds:[],t:150,caught:0,escaped:0,total:3,inCar:0,car:c,stage:'out',stT:0,by:null}; robs.push(R);
