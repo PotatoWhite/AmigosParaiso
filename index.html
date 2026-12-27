@@ -1944,7 +1944,7 @@ function winFar(x,y,m){ const R=(WIN_R+m)*T; for(const h of HUMANS){ const p=hP(
    [낮 사람, 낮 차, 밤 사람 비율, 동물] = 1280×800 화면 안 목표 */
 const LIFE={ center:[17,9,.55,0], old:[17,8,.6,1], newtown:[17,9,.95,0], plaza:[18,7,.65,0], favela:[17,7,.7,1], station:[16,7,.6,0], hospital:[15,8,.55,0], police:[14,8,.55,0], park:[15,7,.5,1], river:[13,7,.55,1], dojo:[14,7,.55,0], casino:[15,7,1,0], gang:[9,6,.7,1], malecon:[17,8,.95,1], harbor:[15,8,.55,1], beach:[14,6,.6,2], market:[22,8,.45,1], airport:[11,5,.6,0], base:[0,4,1,0], annex:[0,3,1,0],
   este:[11,7,.5,1], villa:[10,6,.6,1], factory:[11,7,.4,0], yard:[10,6,.4,0], docks:[10,6,.4,1], resort:[22,7,1,2], farm:[4,3,.4,3], jungle:[3,2,.4,3], bay:[5,6,.6,0], village:[8,1,.6,2], medina:[22,0,.6,1], oasis:[4,1,.6,2], desert:[1,1,.5,1], sea:[0,0,1,0] };
-const LV={hx:640,hy:400}, LST=new Map(); let LIFE_ON=true, LIFE_T=0, RDBG=null;
+const LV={hx:640,hy:400}, LST=new Map(); let LIFE_ON=true, LIFE_T=0, LIFE_JT=-9;
 function lifeZ(h){ const c=h===ACT?cam:h.cam; return ((c&&c.z)||1)*clamp(innerHeight/900,0.6,1.3)*(twoP?ZOOM_MUL:1)*(typeof touchZoom==='function'?touchZoom():1); }
 /* 한 사람의 화면 네모(세상 좌표) */
 function lifeView(h,o){ const p=hP(h), q=p.car||p, c=h===ACT?cam:h.cam, z=lifeZ(h), far=!c||Math.hypot(c.x-q.x,c.y-q.y)>700; o.x=far?q.x:c.x; o.y=far?q.y:c.y; o.hw=innerWidth*(twoP?0.56:1)/2/z; o.hh=innerHeight/2/z; o.vx=p.car?p.car.vx:((q.x-(o.px==null?q.x:o.px))/0.25); o.vy=p.car?p.car.vy:((q.y-(o.py==null?q.y:o.py))/0.25); o.sp=Math.hypot(o.vx,o.vy); o.jump=o.px==null||Math.hypot(q.x-o.px,q.y-o.py)>900; if(o.sp>2500) o.sp=o.vx=o.vy=0; o.px=q.x; o.py=q.y; o.air=!!(p.car&&p.car.alt>0.3); return o; }
@@ -1956,13 +1956,13 @@ function lifeNear(x,y,mx){ for(const h of HUMANS){ const V=LST.get(h); if(!V) re
 const DAYQ=()=>{ const h=dayT*24; return h>=8&&h<19?1:h>=19&&h<21?1-(h-19)/2:h>=6&&h<8?(h-6)/2:0; };
 function lifeWant(V){ const L=LIFE[distAt(V.px/T,V.py/T)]||LIFE.center, q=DAYQ(), ar=clamp(V.hw*V.hh*4/1e6,0.35,1.25), dev=(QUAL.q==='low'||QUAL.lvl>=2)?0.55:TOUCH.on?0.85:1, k=kaiju?0.35:V.air?0.4:1, m=Math.pow(ar,0.6)*dev*k*(twoP?0.8:1); V.wp=L[0]*(L[2]+(1-L[2])*q)*m*(weather.I>0.3?0.8:1); V.wc=L[1]*(0.55+0.45*q)*m; V.wa=L[3]*(dev<1?0.6:1); V.id=distAt(V.px/T,V.py/T); return V; }
 /* 띠에서 자리 뽑기: 가는 방향 앞쪽 70% */
-function ringPt(V,m0,m1){ for(let k=0;k<8;k++){ const x=V.x+(Math.random()*2-1)*(V.hw+m1), y=V.y+(Math.random()*2-1)*(V.hh+m1); if(!V.free&&inBox(V,x,y,m0)) continue; if(V.sp>70&&k<6&&((x-V.x)*V.vx+(y-V.y)*V.vy)<0&&Math.random()<0.85) continue; return [x,y]; } return null; }
+function ringPt(V,m0,m1){ if(V.free&&V.ff>0){ V.ff--; m1=-30; } for(let k=0;k<8;k++){ const x=V.x+(Math.random()*2-1)*(V.hw+m1), y=V.y+(Math.random()*2-1)*(V.hh+m1); if(!V.free&&inBox(V,x,y,m0)) continue; if(V.sp>70&&k<6&&((x-V.x)*V.vx+(y-V.y)*V.vy)<0&&Math.random()<0.85) continue; return [x,y]; } return null; }
 const PED_BAND=330, CAR_BAND=560;
 function lifePed(V){ for(let k=0;k<26;k++){ const q=ringPt(V,58,PED_BAND); if(!q) continue; const tx=Math.floor(q[0]/T), ty=Math.floor(q[1]/T); if(tx<0||ty<0||tx>=N||ty>=NY) continue; const i=ty*N+tx, t=map[i], id=distAt(tx,ty), sand=t===SAND&&(id==='resort'||id==='beach'); if(t!==WALK&&t!==PARK&&!sand) continue; if(t===PARK&&TAG[i]===20&&Math.random()<0.6) continue; if((LIFE[id]||[1])[0]<=0||!MAINREG[i]) continue; const x=(tx+rand(0.2,0.8))*T, y=(ty+rand(0.2,0.8))*T; if(lifeSeen(x,y,50)||solid(x,y)) continue;
     const sc=Math.random(); if(sand||sc<0.4){ const n=lifeScene(x,y,tx,ty,t,id); if(n) return n; if(sand) continue; }
     const p=makePed(x,y); if(!V.free){ const dx=V.x-x, dy=V.y-y; if(Math.random()<0.7){ p.d=Math.abs(dx)/V.hw>Math.abs(dy)/V.hh?[Math.sign(dx),0]:[0,Math.sign(dy)]; p.t=rand(7,13); } } if(sc>0.88&&BRIDGE[i]===0) p.do={k:'carry',c:(Math.random()*4)|0}; peds.push(p); return 1; } return 0; }
 /* 여럿이 하는 일: 수다 · 앉기 · 비질 · 줄 서기 · 공놀이 · 볕 쬐기 · 음악 */
-function lifeScene(x,y,tx,ty,t,id){ const at=(a,b,r,k,o)=>{ if(solid(a,b)||tileAt(a,b)===ROAD||lifeSeen(a,b,34)) return 0; const p=makePed(a,b); p.stop=true; p.a=r; p.do=Object.assign({k,hx:a,hy:b,a:r},o||{}); peds.push(p); return 1; };
+function lifeScene(x,y,tx,ty,t,id){ const at=(a,b,r,k,o)=>{ if(solid(a,b)||tileAt(a,b)===ROAD||(time-LIFE_JT>1.5&&lifeSeen(a,b,34))) return 0; const p=makePed(a,b); p.stop=true; p.a=r; p.do=Object.assign({k,hx:a,hy:b,a:r},o||{}); peds.push(p); return 1; };
   if(ACT_LIST.some(a=>Math.abs(a.x-x)<110&&Math.abs(a.y-y)<110)) return 0; const r=Math.random();
   if(t===SAND){ if(r<0.55) return at(x,y,rand(-0.3,0.3)-Math.PI/2,'sun',{c:(Math.random()*5)|0}); return ballGame(x,y,at,3); }
   if(r<0.16){ let best=null,bd=640; for(const L of [FOODS,KIOSKS]) for(const F of L){ const d=Math.hypot(F.x-x,F.y-y); if(d<bd){ bd=d; best=F; } } if(best&&!lifeSeen(best.x,best.y,60)&&!peds.some(p=>p.do&&p.do.k==='queue'&&p.do.F===best)){ let n=0; const m=2+(Math.random()*3|0); for(const [dx,dy] of [[0,1],[0,-1],[-1,0],[1,0]]){ let ok=true; for(let k=1;k<=m;k++) if(tileAt(best.x+dx*(10+k*21),best.y+dy*(10+k*21))!==WALK) ok=false; if(!ok) continue; for(let k=1;k<=m;k++) n+=at(best.x+dx*(10+k*21),best.y+dy*(10+k*21),Math.atan2(-dy,-dx),'queue',{F:best}); break; } if(n) return n; } }
@@ -1989,13 +1989,13 @@ function lifeCar(){ const h=HUMANS.length>1?HUMANS.reduce((a,b)=>((LST.get(a)||{
     const to=(V.x+V.vx*0.8-cx)*e.ux+(V.y+V.vy*0.8-cy)*e.uy, fwd=Math.random()<0.86?to>=0:to<0, i=fwd?e.a:e.b, j=fwd?e.b:e.a, dx=fwd?e.ux:-e.ux, dy=fwd?e.uy:-e.uy, x=cx-dy*LANE, y=cy+dx*LANE; if(circleSolid(x,y,12)||cars.some(o=>Math.abs(o.x-x)<96&&Math.abs(o.y-y)<96)) continue;
     const c=makeCar(x,y,Math.atan2(dy,dx),'npc'); dressCar(c,x,y); c.ci=j; c.pn=i; c.dir=[dx,dy]; c.wp=[approachPt(j,[dx,dy])]; const s=e.w===4?190:130; c.vx=dx*s; c.vy=dy*s; cars.push(c); V.cd--; return c; } return null; }
 /* 0.25초마다: 센다 → 멀어진 것 거둠 → 모자란 만큼 띠에서 채움 */
-function lifeTick(){ let wp=0, wc=0; for(const h of HUMANS){ const V=lifeWant(lifeView(h,lifeSt(h))); V.np=V.nc=V.rp=V.rc=0; if(V.jump){ V.free=true; V.k=V.kc=1; } }
+function lifeTick(){ let wp=0, wc=0; for(const h of HUMANS){ const V=lifeWant(lifeView(h,lifeSt(h))); V.np=V.nc=V.rp=V.rc=0; if(V.jump){ V.free=true; V.k=V.kc=1; V.ff=Math.round(V.wp*7); LIFE_JT=time; } }
   const jump=HUMANS.some(h=>LST.get(h).jump); let npc=0; const keepP=p=>p.vill||p.med||p.robber||p.criminal||p.taxiPass||p.vendor||p.perform||p.wanted||p.angry>0||p.evac||p.keep||(crime&&(crime.p===p||crime.pr===p));
   for(let i=peds.length-1;i>=0;i--){ const p=peds[i], kp=keepP(p); if(!kp&&!lifeNear(p.x,p.y,PED_BAND+(jump?0:170))){ peds.splice(i,1); continue; } for(const h of HUMANS){ const V=LST.get(h); if(inBox(V,p.x,p.y,0)) V.np++; if(inBox(V,p.x,p.y,PED_BAND)) V.rp++; } }
   for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(c.ai!=='npc'||c.wreck) continue; const kp=c.dispatch||c.robCar||c.crew>0||c.mine||c.army||c.fixedKey||c.taxiPass||isHumanCar(c)||c.keep; if(!kp&&!lifeNear(c.x,c.y,CAR_BAND+(jump?0:260))){ cars.splice(i,1); continue; } if(!kp) npc++; for(const h of HUMANS){ const V=LST.get(h); if(inBox(V,c.x,c.y,0)) V.nc++; if(inBox(V,c.x,c.y,CAR_BAND)) V.rc++; } }
-  for(const h of HUMANS){ const V=LST.get(h), a0=V.hw*V.hh, ap=(V.hw+PED_BAND)*(V.hh+PED_BAND)/a0, ac=(V.hw+CAR_BAND)*(V.hh+CAR_BAND)/a0; V.k=clamp(V.k+(V.wp-V.np)*0.004,0.7,1.7); V.kc=clamp(V.kc+(V.wc-V.nc)*0.006,0.7,1.8); V.tp=Math.min(V.wp*ap*V.k,78); V.tc=Math.min(V.wc*Math.min(3.6,ac)*V.kc,34); V.pd=Math.round(V.tp-V.rp); V.cd=Math.round(V.tc-V.rc); wp+=Math.max(0,V.pd); wc+=Math.max(0,V.cd); }
+  for(const h of HUMANS){ const V=LST.get(h), a0=V.hw*V.hh, ap=(V.hw+PED_BAND)*(V.hh+PED_BAND)/a0, ac=(V.hw+CAR_BAND)*(V.hh+CAR_BAND)/a0; V.k=clamp(V.k+(V.wp-V.np)*0.004,0.7,1.7); V.kc=clamp(V.kc+(V.wc-V.nc)*0.012,0.35,1.8); V.tp=Math.min(V.wp*ap*V.k,78); V.tc=Math.min(V.wc*Math.min(3,ac)*V.kc,32); V.pd=Math.round(V.tp-V.rp); V.cd=Math.round(V.tc-V.rc); wp+=Math.max(0,V.pd); wc+=Math.max(0,V.cd); }
   TGT_P=peds.length+wp; TGT_N=Math.min(twoP?46:36,npc+wc); NEAR_P=peds.length;
-  for(const h of HUMANS){ const V=LST.get(h); if(V.pd<=0) continue; let n=Math.min(V.pd,V.free?90:V.sp>200?5:3); const cap=Math.min(twoP?125:92,1e3); while(n>0&&peds.length<cap){ const g=lifePed(V); if(!g) break; n-=g; } }
+  for(const h of HUMANS){ const V=LST.get(h); if(V.pd<=0) continue; let n=Math.min(V.pd,V.free?90:V.sp>200?5:3); const cap=twoP?125:92; if(peds.length>=cap&&V.np<V.wp*0.75){ let q=n; for(let i=peds.length-1;i>=0&&q>0;i--){ const p=peds[i]; if(!keepP(p)&&!lifeSeen(p.x,p.y,170)){ peds.splice(i,1); q--; } } } while(n>0&&peds.length<cap){ const g=lifePed(V); if(!g) break; n-=g; } }
   animTick(); return npc; }
 /* ---- 🐄 동물 (구경거리 · 다가가면 비켜남 · 안 다침) ---- */
 const ANIMS=[], ANK={farm:['cow','hen','goat','hen'],jungle:['capy','toucan','capy','lizard'],villa:['dog','peacock'],old:['cat'],favela:['dog','cat'],park:['dog'],river:['duck'],resort:['gull','dog'],beach:['gull'],malecon:['gull'],harbor:['gull','cat'],market:['dog'],docks:['gull'],este:['dog','cat'],gang:['dog'],village:['camel','goat'],oasis:['camel'],desert:['lizard'],medina:['cat']}, ANS={cow:9,hen:16,goat:20,capy:12,toucan:20,lizard:26,dog:34,peacock:12,cat:26,duck:12,gull:18,camel:12};
@@ -2227,7 +2227,7 @@ function chooseNext(c){
   if(!opts.length){ if(c.pn!=null&&c.pn>=0) return c.pn; for(const id of n.e) if(!EDGES[id].noAI) return otherEnd(EDGES[id],i); return i; }   // 막다른 곳: 되돌아감
   const goal = c.dispatch ? c.dispatch : c.raidGoal ? c.raidGoal : (c.ai==='police' && stars>0 && !fakeCopOn() ? pPos() : null);   // 출동 중이면 사건 현장으로
   if(goal && opts.length>1 && Math.random()<0.88){ const D=routeDist(goal); if(D){ let best=opts[0], bd=1e18; for(const j of opts){ const e=edgeBetween(i,j); const v=(e&&e.id===D.ge)?-1:D[j]+(e?e.len:0); if(v<bd){ bd=v; best=j; } }   /* 🗺️ 목표가 바로 이 길 위면 그 길로 (반대쪽으로 돌아가지 않게) */ return best; } }
-  if(c.ai==='npc'&&opts.length>1&&!c.keep&&Math.random()<0.6){ let b=opts[0],bd=1e18; for(const j of opts){ const d=distHumans(NODES[j].px,NODES[j].py); if(d<bd){ bd=d; b=j; } } return b; }   /* 👥 b36: 지나가는 차는 화면 쪽 길을 조금 더 고름 */
+  if(c.ai==='npc'&&opts.length>1&&!c.keep&&Math.random()<0.3){ let b=opts[0],bd=1e18; for(const j of opts){ const d=distHumans(NODES[j].px,NODES[j].py); if(d<bd){ bd=d; b=j; } } return b; }   /* 👥 b36: 지나가는 차는 화면 쪽 길을 조금 더 고름 */
   return opts[(Math.random()*opts.length)|0];
 }
 function advance(c){
@@ -2547,17 +2547,17 @@ function medSpot(day){ for(let k=0;k<50;k++){ const tx=MED.x0+1+((Math.random()*
 function medTick(dt){ if((MED_T-=dt)>0) return; MED_T=1; const cx=(MED.x0+17)*T, cy=(MED.y0+10)*T, d=distHumans(cx,cy);
   if(MED_IMG&&d>3600&&time-MED_USE>8){ MED_IMG.width=MED_IMG.height=0; MED_IMG=null; }   /* 📱 멀어지면 그림을 버림 */
   if(d>3000){ if(d>3400) for(let i=peds.length-1;i>=0;i--) if(peds[i].med) peds.splice(i,1); MED_TELL=null; return; }
-  const nt=isNight(), want=nt?16:30; let n=0; for(const p of peds) if(p.alive&&p.med) n++;
+  const nt=isNight(), want=Math.round((nt?20:38)*(QUAL.q==='low'||QUAL.lvl>=2?0.6:1)), jp=time-LIFE_JT<2; let n=0; for(const p of peds) if(p.alive&&p.med) n++;
   if(MED_TELL&&(!MED_TELL.alive||!peds.includes(MED_TELL)||!nt)){ if(MED_TELL.alive&&!nt) MED_TELL.perform=null; MED_TELL=null; }
   if(nt&&!MED_TELL&&!kaiju){ const x=MLX(14.2)*T, y=MLY(8.6)*T, cast=[]; if(onScreenAny(x,y)){ for(const p of peds) if(p.alive&&p.med&&!p.perform&&!(p.flee>0)&&Math.hypot(p.x-x,p.y-y)<460&&los(p.x,p.y,x,y)) cast.push(p); cast.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y)); }   /* 보고 있으면 안뜰의 주민이 걸어와 모임 */
     else for(let k=0;k<4;k++){ const p=makePed(x,y); p.med=true; peds.push(p); cast.push(p); }
     if(cast.length>=4){ cast.length=4; cast.forEach((p,k)=>{ const a=-0.9+(k-1)*0.9; p.stop=true; p.perform=k?'listen':'tale'; p.hx=k?x+Math.cos(a)*46:x; p.hy=k?y+Math.sin(a)*46:y; p.la=a+Math.PI; if(!onScreenAny(x,y)){ p.x=p.hx; p.y=p.hy; } }); MED_TELL=cast[0]; return; } }
   if(!nt) for(const p of peds) if(p.perform==='listen'){ p.perform=null; p.stop=false; }
-  for(let k=0;k<2&&n<want;k++,n++){ const f=medSpot(!nt); if(!f||(onScreenAny(f.x,f.y)&&distHumans(f.x,f.y)<900&&time>3)) continue; const p=makePed(f.x,f.y); p.med=true; peds.push(p); } }
+  for(let k=0;k<(jp?90:3)&&n<want;k++){ const f=medSpot(!nt); if(!f||(!jp&&onScreenAny(f.x,f.y)&&distHumans(f.x,f.y)<900&&time>3)) continue; const m=peds.length; if(Math.random()<0.4) lifeScene(f.x,f.y,Math.floor(f.x/T),Math.floor(f.y/T),WALK,'medina'); if(peds.length===m) peds.push(makePed(f.x,f.y)); for(let i=m;i<peds.length;i++){ peds[i].med=true; n++; } } }
 function villSpotOf(p){ return p.med?medSpot(true):villSpot(); }
 const TALES=['Había una vez una estrella que bajó a beber del pozo…','…y la caravana siguió la luz hasta la puerta azul.','El mercader vendió su sombra y compró un sueño…'];
 function villTick(dt){ if((VILL_T-=dt)>0) return; VILL_T=2; const cxV=(VIL.x0+VIL.x1+1)/2*T, cyV=(VIL.y0+VIL.y1+1)/2*T; if(distHumans(cxV,cyV)>2600) return; let n=0; for(const p of peds) if(p.alive&&p.vill) n++; if(n>=VILL_N) return;
-  const f=villSpot(); if(!f||onScreenAny(f.x,f.y)) return; const p=makePed(f.x,f.y); p.vill=true; p.flee=0; peds.push(p); }
+  const f=villSpot(); if(!f||(onScreenAny(f.x,f.y)&&time-LIFE_JT>2)) return; const p=makePed(f.x,f.y); if(Math.random()<0.35) p.do={k:Math.random()<0.5?'sweep':'carry',hx:f.x,hy:f.y,a:Math.random()*6,c:1}; p.vill=true; p.flee=0; peds.push(p); }
 function makePed(x,y){ const fem=Math.random()<0.5, r=Math.random(); return dressPed(hrInit({spd:r<0.15?rand(0.6,0.75):r<0.85?rand(0.85,1.15):rand(1.25,1.45),look:randLook(fem),x,y,a:0,hp:60,fem,vf0:fem?rand(480,760):rand(240,400),d:DIRS[(Math.random()*4)|0],t:rand(1,5),flee:0,fx:0,fy:0,stop:false,alive:true,
   color:SHIRTS[(Math.random()*SHIRTS.length)|0], skin:SKINS[(Math.random()*SKINS.length)|0], walk:Math.random()*10})); }
 function spawnPed(minD){
@@ -8775,11 +8775,12 @@ function update(dt){
   if(DUEL_CAM){ DUEL_CAM.hold-=dt; if(DUEL_CAM.hold>0) duelCamStep(dt,1.15); else DUEL_CAM=null; }   // 🎥 대결 뒤 필살기까지 몇 초 더 비춰 주고 나서 내 캐릭터로 부드럽게 복귀
   forHumans(()=>{
     const pp=pPos(), sp=player.car?Math.hypot(player.car.vx,player.car.vy):0;
-    const tz=(player.car ? (player.car.air ? 0.75-player.car.alt*0.28-Math.min(0.1,sp/5000) : (easyDrive?0.8:0.9)-Math.min(0.12,sp/4200)) : 1.12)*(twoP?0.85:1);
+    cam.sv=(cam.sv||0)+(sp-(cam.sv||0))*(1-Math.exp(-dt/(sp>(cam.sv||0)?1.4:5)));   /* 🧘 b36: 잠깐 멈출 때는 확대가 안 바뀜 */
+    const tz=(player.car ? (player.car.air ? 0.75-player.car.alt*0.28-Math.min(0.1,sp/5000) : 0.88-Math.min(0.1,Math.max(0,cam.sv-120)/4200)) : 1.08)*(twoP?0.85:1);
     if(!(DUEL_CAM && DUEL_CAM.hold>0)) cam.z+=(tz-cam.z)*Math.min(1,dt*0.9);
     const la=(easyDrive?0.6:0.35)*(twoP?0.7:1);
     /* 🧘 b36: 앞쪽 보기는 따로 천천히 움직이고(방향을 꺾어도 화면이 휙 돌지 않음) 거리도 제한 · 몸은 바로 따라감 */
-    { const V=cam, air=player.car&&player.car.air, mxL=air?260:190; let lx=player.car?player.car.vx*la*0.8:0, ly=player.car?player.car.vy*la*0.8:0; const ll=Math.hypot(lx,ly); if(ll>mxL){ lx*=mxL/ll; ly*=mxL/ll; } if(V.lx==null){ V.lx=0; V.ly=0; } const kL=1-Math.exp(-1.5*dt); V.lx+=(lx-V.lx)*kL; V.ly+=(ly-V.ly)*kL;
+    { const V=cam, air=player.car&&player.car.air, mxL=air?240:130; let lx=player.car?player.car.vx*la*0.5:0, ly=player.car?player.car.vy*la*0.5:0; const ll=Math.hypot(lx,ly); if(ll>mxL){ lx*=mxL/ll; ly*=mxL/ll; } if(V.lx==null){ V.lx=0; V.ly=0; } const kL=1-Math.exp(-1.5*dt); V.lx+=(lx-V.lx)*kL; V.ly+=(ly-V.ly)*kL;
       if(!(DUEL_CAM && DUEL_CAM.hold>0)){ const kC=player.car?Math.min(1,dt*9):Math.min(1,dt*5); cam.x+=(pp.x+V.lx-cam.x)*kC; cam.y+=(pp.y+V.ly-cam.y)*kC; } }
     if(clickFx){ clickFx.t-=dt; if(clickFx.t<=0) clickFx=null; }
     bannerTick(dt);
