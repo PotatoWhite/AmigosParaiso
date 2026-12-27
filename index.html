@@ -14618,7 +14618,7 @@ const TSTEP=[
    for(const o of cars) if(o.ai==='npc'&&Math.abs(o.x-c.x)<70&&o.y>c.y-40&&o.y<c.y+190) o.yieldT=0.6; }
   tMove(n,c.x-34,c.y-34,h?170:112,dt); },
  win(S,c){ S.ok=0.01; c.vx*=0.2; c.vy*=0.2; tSay('cart3',1); tBond('nina',1); sfx('buy'); puff(c.x,c.y,12,'#ffd84a',90,0.6,4); },
- goal:S=>S.c, nag:'cartN', obj:S=>S.ok?null:tDriver(S.c)?tu('o_brake'):tu('o_cart'), ic:'🚗'},
+ goal:S=>S.c, nag:'cartN', obj:S=>S.ok?null:tDriver(S.c)?(player.car===S.c?tu('o_brake'):null):tu('o_cart'), ic:'🚗'},
 /* 1 흘린 부품 · 물 밑의 그림자 */
 {begin(S,re){ if(re) tGather(41*T,64*T,900); const c=S.c=tGetCar('cart',39.4*T,65*T,Math.PI/2); const s=c.y>67*T; S.P=(s?[[47,malY(47)],[57,malY(57)],[60.9,72]]:[[47,61],[57,61],[60.9,70]]).map(([x,y],i)=>({x:x*T,y:y*T,ic:['🔩','🥪','🦷'][i]})); S.n=0; const n=TL.N.nina||tNpc('nina',c.x-30,c.y,0); n.ride=null; tHour(11); tSay('ride0'); tSay('ride1'); if(twoP) tBike(c.x+46,c.y); },
  tick(S,dt){ const c=S.c=tGetCar('cart',39.4*T,65*T,Math.PI/2), n=TL.N.nina; c.hp=c.maxHp; const rc=tRide()||c; if(n.ride!==rc){ if(n.ride){ n.x=n.ride.x; n.y=n.ride.y; n.ride=null; n.rt=0; } n.rt=(n.rt||0)+dt; if(tMove(n,rc.x,rc.y,210,dt)||Math.hypot(n.x-rc.x,n.y-rc.y)<36||n.rt>2.5) n.ride=rc; }
@@ -14750,7 +14750,9 @@ function taleTick(dt){ evTick(dt); if(TL.swing>0) TL.swing=Math.max(0,TL.swing-d
   if(!taleOn()){ taleHome(dt); return; }
   if(!TL.S) taleGo(TL.st,1); TL.t+=dt; TL.idle+=dt; mission.t=Math.max(mission.t||0,6); if(mission.stage==='board') mission.stage='idle'; if(weather.kind==='clear') weather.t=Math.max(weather.t,60);
   if(TL.st!==6) for(const h of HUMANS) withH(h,()=>{ if(player.down){ player.down.rt=(player.down.rt||0)+dt; if(player.down.rt>2){ player.down=null; player.hp=80; player.boostT=4; puff(player.x,player.y,16,'#7dff9a',70,0.8,3); sfx('buy'); } } });
-  const E=TSTEP[TL.st], S=TL.S; E.tick(S,dt); if(TL.S===S&&E.nag&&TL.idle>17&&!TL.q.length&&E.obj(S)){ TL.idle=0; tSay(E.nag); } }
+  if(TL.st===1||TL.st===2||TL.st===4) tFreeCar(dt); const E=TSTEP[TL.st], S=TL.S; E.tick(S,dt); if(TL.S===S&&E.nag&&TL.idle>17&&!TL.q.length&&E.obj(S)){ TL.idle=0; tSay(E.nag); } }
+/* 구석에 낀 차: 가속·후진을 눌러도 6초 넘게 제자리면 가까운 길 위로 옮겨 줌 */
+function tFreeCar(dt){ for(const h of HUMANS){ const p=hP(h), c=p.car; if(!c||c.air||c.tank){ p._fc=null; continue; } const F=p._fc||(p._fc={x:c.x,y:c.y,t:0}); if(Math.hypot(c.x-F.x,c.y-F.y)>70){ F.x=c.x; F.y=c.y; F.t=0; continue; } if(Math.abs(c.thr||0)>0.2) F.t+=dt; if(F.t<6) continue; const r=roadNear(c.x,c.y,0,500); F.t=0; if(!r||carHits(r.x,r.y,r.a,carK(c))) continue; puff(c.x,c.y,12,'#ddd',70,0.6,5); c.x=r.x; c.y=r.y; c.a=r.a; c.vx=c.vy=0; F.x=c.x; F.y=c.y; puff(c.x,c.y,12,'#ffd84a',90,0.6,4); floats.push({x:c.x,y:c.y-26,text:'🔧 ¡Uf!',t:1.4}); } }
 function taleEnd(){ taleClear(); TL.done=1; TL.on=0; TL.st=7; TL.bd=dayNum; TL.lit=1; TL.N={}; TL.fade=1; taleFame(); for(const h of HUMANS){ const s=hP(h).tutSeen||(hP(h).tutSeen={}); s.rep=s.car=s.intro=1; } for(const h of HUMANS) withH(h,()=>{ player.a=-Math.PI/2; player.y-=26; if(circleSolid(player.x,player.y,8)){ const f=toMain(freeSpot(player.x,player.y,160)); player.x=f.x; player.y=f.y; } player.boostT=3; }); showBannerAll('🔔 '+tu('fin'),'#ffe082',4.5); if(tutOn) withH(HUMANS[0],()=>tocoSay([['노란 그림이 있는 사람에게 가면 놀이를 할 수 있어.','미니맵을 누르거나 일시정지에서 지도를 열면 길을 안내해 줘. 남쪽 바닷가에 꼭 가 봐!']],'taleEnd')); saveGame(true); }
 let TFAME=0; function taleFame(){ if(TFAME) return; TFAME=1; BUB_TR['¡Ustedes tocaron la campana!']=['종을 울린 분들이죠!','You rang the bell!','¡Ustedes tocaron la campana!','Vocês tocaram o sino!']; BUB_TR['¡Gracias por lo de anoche!']=['그날 밤 고마웠어요!','Thanks for that night!','¡Gracias por lo de anoche!','Obrigado por aquela noite!']; for(let i=0;i<4;i++) PED_LINES.push('¡Ustedes tocaron la campana!','¡Gracias por lo de anoche!'); }
 /* 이야기 밖: 브루마는 종 옆, 끝난 뒤엔 니나는 정비소 앞 · 비오는 저녁 말레콘 */
