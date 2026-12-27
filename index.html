@@ -8765,7 +8765,7 @@ function update(dt){
     // 병원 입구에 서 있으면 체력 회복
     if(state==='play' && !player.car && player.hp<100 && atClinic(30)){
       if(player.money<=0){ if(!player.noCashT||time-player.noCashT>3){ player.noCashT=time; showBanner('🏥 치료비가 없어요 (체력 1당 $1)','#ff6b6b',2); } }
-      else { const add=Math.min(100-player.hp,25*dt); player.hp+=add; player.healDebt=(player.healDebt||0)+add;   // 🏥 치료비: 체력 1당 $1
+      else { const add=Math.min(100-player.hp,25*dt); player.hp+=add; player.healDebt=(player.healDebt||0)+(taleOn()?0:add);   // 🏥 치료비: 체력 1당 $1
         while(player.healDebt>=1 && player.money>0){ player.healDebt-=1; player.money-=1; }
         if(Math.random()<dt*10) puff(player.x,player.y-10,1,'#6dff9a',30,0.6,3); } }
   });
@@ -14673,7 +14673,7 @@ const TSTEP=[
  tick(S,dt){ TL.fade=Math.max(0,1-TL.t*0.7); for(const s of S.seat){ if(s.w==='P0'||s.w==='P1'){ const h=HUMANS[s.w==='P0'?0:1]; if(h) withH(h,()=>{ if(player.car) player.car=null; player.down=null; player.hp=100; player.x=s.x; player.y=s.y; player.a=Math.PI/2; autoPath=null; }); } else if(s.w==='toro'||s.w==='lucha'){ const H=HEROES.find(h=>h.kind===(s.w==='toro'?'boxer':'luchador')); if(H){ if(!H.alive){ H.alive=true; H.hp=H.max; } H.tale=1; H.follow=null; H.x=s.x; H.y=s.y; H.a=Math.PI/2; } } else if(TFR[s.w]) tNpc(s.w,s.x,s.y,Math.PI/2); }
   if(TL.t>S.dt&&S.i<S.D.length&&!TL.q.length){ tSay(S.D[S.i++]); } const over=S.i>=S.D.length&&!TL.q.length; if(over) S.over=(S.over||0)+dt; const sk=HUMANS.some(h=>{ const I=hP(h)._ti; return I&&(I.ae||I.ue); }); if(sk&&TL.t>2&&!over){ if(TL.q.length) TL.q.length=0; } if(S.over>6||(S.over>1.2&&sk)) taleEnd(); },
  goal:()=>null, obj:()=>null, ic:'🌅'}];
-const TKHP=22000;
+const TKHP=30000;
 const tRide=()=>{ for(const h of HUMANS){ const c=hP(h).car; if(c&&!c.air&&!c.tank&&!c.bike) return c; } return null; }, tAnyCar=()=>HUMANS.some(h=>!!hP(h).car);
 function tToro(){ let H=HEROES.find(h=>h.kind==='boxer'); if(!H){ H=mkHero('boxer'); HEROES.push(H); } if(!H.alive){ const x=H.x, y=H.y; Object.assign(H,mkHero('boxer')); H.x=x; H.y=y; } H.tale=1; H.follow=null; H.grab=null; H.seq=null; H.tgt=null; H.aggro=null; H.aggroT=0; return H; }
 function tBike(x,y){ const r=roadSpotNear(x,y,8)||{x,y}; const c=tCar('bike',r.x,r.y,0); makeBike(c,'std'); c.color='#2e9e6b'; return c; }
