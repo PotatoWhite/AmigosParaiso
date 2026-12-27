@@ -15202,8 +15202,8 @@ cont2:['{atk} 계속','{atk} Continue','{atk} Seguir','{atk} Continuar'],
 raid:['경찰서 습격이 끝난 뒤에 오세요','Come back after the police raid','Vuelve cuando acabe el asalto','Volte depois do ataque à delegacia']};
 const tLi=()=>LANG==='ko'?0:I18N_IDX[LANG]+1;
 function tu(k,o){ const E=TU[k]; let s=E?E[tLi()]||E[1]:k; return s.replace(/\{(\w+)\}/g,(m,q)=>q==='n'?String(o&&o.n!=null?o.n:0):'['+(q==='brk'?tBrk():q==='horn'?amKey():tKey(q))+']'); }
-function tKey(q){ return inDev()==='kb1'&&(q==='atk'||q==='enter')?keyName(BIND[SOLO_LAY][q][0]):tr(KL(q)); }
-function tBrk(){ const d=inDev(); if(d==='pad') return PAD_LAY==='sa'?'X':'LT'; if(d==='touch') return '▼'; return keyName(BIND[d==='kbA'?'p1':d==='kbB'?'p2':SOLO_LAY].down[0]); }
+function tKey(q){ const d=inDev(); return /^kb/.test(d)&&(q==='atk'||q==='enter')?keyName(BIND[d==='kbA'?'p1':d==='kbB'?'p2':SOLO_LAY][q][0]):tr(KL(q)); }
+function tBrk(){ const d=inDev(); if(d==='pad') return PAD_LAY==='sa'?'X':'LT'; if(d==='touch') return '▼'; if(twoP) return tr(KL('hb')); return keyName(BIND[SOLO_LAY].down[0]); }   /* 2인 키보드는 누른 방향으로 가는 운전이라 브레이크 = 핸드브레이크 키 */
 function amKey(){ return inDev()==='pad'&&PAD_LAY==='sa'&&!player.car?'↑':tr(KL('horn')); }
 /* ---------- 상태 ---------- */
 let TL=taleBlank();
