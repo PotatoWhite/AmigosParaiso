@@ -1946,7 +1946,7 @@ function winFar(x,y,m){ const R=(WIN_R+m)*T; for(const h of HUMANS){ const p=hP(
    화면 안 목표 수를 구역마다 정하고, 사람·차를 화면 바로 바깥 띠에서만 새로 만듦(보는 앞에서 툭 생기지 않게) → 가는 방향 앞쪽을 더 채우고 뒤로 멀어진 것은 거둠.
    [낮 사람, 낮 차, 밤 사람 비율, 동물] = 1280×800 화면 안 목표 */
 const LIFE={ center:[17,7.5,.55,0], old:[17,7.5,.6,1], newtown:[17,7,.95,0], plaza:[18,6,.65,0], favela:[17,7,.7,1], station:[16,7,.6,0], hospital:[15,8,.55,0], police:[14,8,.55,0], park:[15,7,.5,1], river:[13,7,.55,1], dojo:[14,7,.55,0], casino:[15,7,1,0], gang:[9,6,.7,1], malecon:[17,7.5,.95,1], harbor:[15,6.5,.55,1], beach:[14,6,.6,2], market:[22,7,.45,1], airport:[11,5,.6,0], base:[0,4,1,0], annex:[0,3,1,0],
-  este:[10,5.5,.5,1], villa:[10,5,.6,1], factory:[11,7,.4,0], yard:[10,6,.4,0], docks:[10,6,.4,1], resort:[23,7,1,2], farm:[4,3,.4,3], jungle:[3,2,.4,3], bay:[5,6,.6,0], village:[8,1,.6,2], medina:[22,0,.6,1], oasis:[4,1,.6,2], desert:[1,1,.5,1], sea:[0,0,1,0] };
+  este:[10,5.5,.5,1], villa:[10,5,.6,1], factory:[11,7,.4,0], yard:[10,6,.4,0], docks:[10,6,.4,1], resort:[23,7,1,2], farm:[4.5,3.6,.4,3], jungle:[3,2,.4,3], bay:[5,6,.6,0], village:[8,1,.6,2], medina:[22,0,.6,1], oasis:[4,1,.6,2], desert:[1,1,.5,1], sea:[0,0,1,0] };
 const LV={hx:640,hy:400}, LST=new Map(); let LIFE_ON=true, LIFE_T=0, LIFE_JT=-9;
 function lifeZ(h){ const c=h===ACT?cam:h.cam; return ((c&&c.z)||1)*clamp(innerHeight/900,0.6,1.3)*(twoP?ZOOM_MUL:1)*(typeof touchZoom==='function'?touchZoom():1); }
 /* 한 사람의 화면 네모(세상 좌표) */
@@ -1999,7 +1999,7 @@ function lifeTick(){ let wp=0, wc=0; for(const h of HUMANS){ const V=lifeWant(li
   for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(c.ai!=='npc'||c.wreck) continue; const kp=c.dispatch||c.robCar||c.crew>0||c.mine||c.army||c.fixedKey||c.taxiPass||isHumanCar(c)||c.keep; if(!kp&&!lifeNear(c.x,c.y,CAR_BAND+(jump?0:260))){ cars.splice(i,1); continue; } if(!kp) npc++; for(const h of HUMANS){ const V=LST.get(h); if(inBox(V,c.x,c.y,0)) V.nc++; if(inBox(V,c.x,c.y,CAR_BAND)) V.rc++; } }
   for(const h of HUMANS){ const V=LST.get(h), a0=V.hw*V.hh, ap=(V.hw+PED_BAND)*(V.hh+PED_BAND)/a0, ac=(V.hw+CAR_BAND)*(V.hh+CAR_BAND)/a0; V.k=clamp(V.k+(V.wp-V.np)*0.004,0.4,1.7); V.kc=clamp(V.kc+(V.wc-V.nc)*0.012,0.35,1.8); V.tp=Math.min(V.wp*ap*V.k,78); V.tc=Math.min(V.wc*Math.min(3,ac)*V.kc,32); V.pd=Math.round(V.tp-V.rp); V.cd=Math.round(V.tc-V.rc); wp+=Math.max(0,V.pd); wc+=Math.max(0,V.cd); }
   { let nb=0,nn=0; for(const c of cars) if(c.ai==='npc'&&!c.wreck){ nn++; if(c.bike) nb++; } if(nn>=8) BKG.t=clamp(BKG.t+(0.25-nb/nn)*0.006,0.2,0.5); if(BKG.n>400){ BKG.n/=2; BKG.b/=2; } }   /* 🏍️ 오토바이는 빨라서 금방 화면을 벗어남 → 길 위에 실제로 있는 비율이 25% 가 되게 새로 만드는 비율을 맞춤 */
-  TGT_P=peds.length+wp; TGT_N=Math.min(twoP?46:36,npc+wc); NEAR_P=peds.length;
+  TGT_P=peds.length+wp; TGT_N=Math.min(twoP?46:35,npc+wc); NEAR_P=peds.length;
   for(const h of HUMANS){ const V=LST.get(h); if(V.pd<=0) continue; let n=Math.min(V.pd,V.free?90:V.sp>200?5:3); const cap=twoP?125:92; if(peds.length>=cap&&V.np<V.wp*0.75){ let q=n; for(let i=peds.length-1;i>=0&&q>0;i--){ const p=peds[i]; if(!keepP(p)&&!lifeSeen(p.x,p.y,170)){ peds.splice(i,1); q--; } } } while(n>0&&peds.length<cap){ const g=lifePed(V); if(!g){ if(V.free&&V.ff>0&&V.fz++<6) continue; if(V.ff>0){ V.ff=0; continue; } break; } n-=g; if(V.ff>0) V.ff-=g; } }
   /* 화면 안이 너무 붐비면 하던 일을 마치고 걸어 나가고, 모자라면 가게 문에서 손님이 나옴 */
   for(const h of HUMANS){ const V=LST.get(h); if(V.free) continue; if(V.np>V.wp*1.25+1){ const L=peds.filter(p=>p.do&&p.do.k!=='carry'&&!p.med&&!p.vill&&inBox(V,p.x,p.y,0)); const p=L[(Math.random()*L.length)|0]; if(p&&Math.random()<0.4){ const G=p.do.G; for(const q of G?G.P:[p]){ q.do=null; q.stop=false; const dx=q.x-V.x, dy=q.y-V.y; q.d=Math.abs(dx)/V.hw>Math.abs(dy)/V.hh?[Math.sign(dx)||1,0]:[0,Math.sign(dy)||1]; q.t=14; } } }
@@ -2167,7 +2167,7 @@ function physics(c,dt){
   let maxF = c.tank ? (c.type==='police'?170:190) : c.bike ? (c.bk==='desert'?(ez?490:570):c.type==='police'?(ez?540:600):(ez?520:610)) : c.sports ? (ez?620:700) : c.type==='police' ? (easyDrive?440:480) : (ez ? 430 : 530);   /* 🏍️ b33: 차 530 < 사막 오토바이 570 < 오토바이 610 < 스포츠카 700 */
   if(c.body) maxF*=BODY_V[c.body]||1;
   const SURF=c.tank?0:slowSurf(c.x,c.y), DB=c.bk==='desert'; if(SURF){ if(DB) maxF*=1.12; else if(SURF===3) maxF*=0.62; else if(SURF===4) maxF*=0.8; }   /* 🏜️ 사막 오토바이는 사막·모래·구시가지에서 더 빠름 · 일반 차는 돌길(골목) 62% · 구시가지 80% */
-  if(!c.tank&&onHwy(c.x,c.y)) maxF*=1.3;
+  if(!c.tank&&!SURF&&onHwy(c.x,c.y)) maxF*=1.3;
   const K=carK(c), hit=(x,y,a)=>carHits(x,y,a,K);
   if(c.tank) c.tread=(c.tread||0)+fs*dt*0.15;
   if(c.thr>0){ if(fs<0) fs+=700*dt; else if(fs<maxF) fs+=c.thr*(ez?(fs<200?340:200):(fs<200?330:190))*(c.sports?1.6:c.bike?1.35:1)*dt; }
@@ -8026,7 +8026,7 @@ function kHurtCone(x,y,a,spread,len,dmg,o){ len*=KR; const step=36; for(let d=st
 
 // ---------- 시작 · 전조 ----------
 function kaijuSpawnPoint(type){ const h=kNearestHuman(40*T,40*T)||HUMANS[0], p=kHumanPos(h);
-  if(type==='mapinguari'){ let best=null, bd=1e9; for(const P of PARKS){ const x=(P.x0+3)*T, y=(P.y0+3)*T, d=Math.abs(Math.hypot(x-p.x,y-p.y)-900); if(d<bd){ bd=d; best={x,y}; } } if(best&&bd<900) return best; return kFieldSpot(p)||best; }
+  if(type==='mapinguari'){ let best=null, bd=1e9; for(const P of PARKS){ const x=(P.x0+3)*T, y=(P.y0+3)*T, d=Math.abs(Math.hypot(x-p.x,y-p.y)-900); if(d<bd){ bd=d; best={x,y}; } } if(best&&bd<760) return best; return kFieldSpot(p)||best; }
   return kSeaSpot(p); }
 /* 🌊 m4x: 괴수가 솟는 물 — 옛 도시·만 근처 = 만에서 옛 해변으로 · 남쪽 = 큰 바다에서 휴양지 해변으로 · 물에서 먼 동쪽 내륙 = 가까운 빈 들에서 (숲 괴수처럼) */
 function kFieldSpot(p){  let best=null, bd=1e9; for(let k=0;k<160;k++){ const a=Math.random()*6.283, r=rand(700,1100), x=p.x+Math.cos(a)*r, y=p.y+Math.sin(a)*r; if(!kSpotOk(x,y)) continue; const d=Math.abs(r-900)+(tileAt(x,y)===PARK?0:200); if(d<bd){ bd=d; best={x,y}; } } return best; }
@@ -9471,7 +9471,7 @@ const DP={
 const DP_BLD={gen:1,tile:1,patio:1,ware:1,old:1,ens:1};
 const TINTC={}; function tintRGBA(k){ if(k in TINTC) return TINTC[k]; const D=DSTY[k], m=D&&D.g&&/rgba\((\d+),(\d+),(\d+),([\d.]+)\)/.exec(D.g); return TINTC[k]=m?[+m[1],+m[2],+m[3],Math.min(0.16,+m[4]*0.62)]:null; }
 /* 🧘 b36: 칸마다 칠하지 않고 12×12 점 그림을 부드럽게 늘려 얹음 → 굽은 길·물가·구역 경계에 네모 계단이 안 생김 */
-function distTint(g,ci,cj){ const c=document.createElement('canvas'); c.width=c.height=12; const q=c.getContext('2d'); if(!q||!q.createImageData) return; const im=q.createImageData(12,12), d=im.data; if(!d) return; let any=0; const colAt=(tx,ty)=>{ if(tx<0||ty<0||tx>=N||ty>=NY) return null; const i=ty*N+tx, t=map[i]; if(t===SEA||t===SAND||t===RAIL||TAG[i]===5&&ty<OH) return null; const C=tintRGBA(distAt(tx,ty)); return C?[C[0],C[1],C[2],C[3]*(t===ROAD?0.35:t===PARK&&TAG[i]===0?0.4:1)]:null; };
+function distTint(g,ci,cj){ const c=document.createElement('canvas'); c.width=c.height=12; const q=c.getContext('2d'); if(!q||!q.createImageData) return; const im=q.createImageData(12,12), d=im&&im.data; if(!d) return; let any=0; const colAt=(tx,ty)=>{ if(tx<0||ty<0||tx>=N||ty>=NY) return null; const i=ty*N+tx, t=map[i]; if(t===SEA||t===SAND||t===RAIL||TAG[i]===5&&ty<OH) return null; const C=tintRGBA(distAt(tx,ty)); return C?[C[0],C[1],C[2],C[3]*(t===ROAD?0.35:t===PARK&&TAG[i]===0?0.4:1)]:null; };
   for(let y=0;y<12;y++) for(let x=0;x<12;x++){ const tx=ci*BL+x-1, ty=cj*BL+y-1; let r=0,gg=0,b=0,a=0,w=0; for(let j=-1;j<=1;j++) for(let i=-1;i<=1;i++){ const k=i||j?1:3, C=colAt(tx+i,ty+j); w+=k; if(!C) continue; r+=C[0]*C[3]*k; gg+=C[1]*C[3]*k; b+=C[2]*C[3]*k; a+=C[3]*k; } if(a<=0) continue; any=1; const o=(y*12+x)*4; d[o]=r/a; d[o+1]=gg/a; d[o+2]=b/a; d[o+3]=a/w*255; }
   if(!any) return; q.putImageData(im,0,0); g.save(); g.imageSmoothingEnabled=true; try{ g.imageSmoothingQuality='high'; }catch(e){} g.drawImage(c,(ci*BL-1)*T,(cj*BL-1)*T,12*T,12*T); g.restore(); c.width=c.height=0; }
 function bldTint(g,ci,cj){ const a=BLD_CH.get(ci*100+cj); if(!a) return; for(const b of a){ if(!DP_BLD[b.kind]) continue; const D=DSTY[distAt(b.x,b.y)]; if(!D||!D.b) continue; g.globalAlpha=0.7; g.fillStyle=D.b; g.fillRect(b.x*T+2,b.y*T+2,b.w*T-4,b.h*T-4); g.globalAlpha=1; } }
