@@ -5784,7 +5784,7 @@ function saveGame(silent){
 function illegalLoad(o){ const r={}; if(o&&typeof o==='object') for(const k of [1,2,3]) if(o[k]) r[k]=true; return r; }
 /* 🗺️ m4x 세이브 옮기기 (b33 이하: map 번호 없음): 옛 도시 칸은 좌표가 그대로라 손댈 게 없음 · 옛 '맵 밖'(동쪽 사막 x≥80 · 해변 아래 바다)에 있던 것은 가장 가까운 큰길로 */
 function oldOff(x,y){ if((x<OW*T&&y<86*T)||y<0) return null; return roadSpotNear(clamp(x/T,1,OW+24)*T,clamp(y/T,1,OW+4)*T,14)||{x:HOSP.x,y:HOSP.y}; }
-function saveSpot(x,y,r,old){ if(!isFinite(x)||!isFinite(y)) return {x:HOSP.x,y:HOSP.y}; if(old){ const o=oldOff(x,y); if(o){ x=o.x; y=o.y; } } if(circleSolid(x,y,r)){ const f=freeSpot(x,y,720); x=f.x; y=f.y; } return toMain({x,y}); }
+function saveSpot(x,y,r,old){ if(!isFinite(x)||!isFinite(y)) return {x:HOSP.x,y:HOSP.y}; if(old){ const o=oldOff(x,y); if(o){ x=o.x; y=o.y; } } if(circleSolid(x,y,r)||!onMain(x,y)){ sc: for(let d=6;d<=1400;d+=6){ const n=Math.max(12,Math.round(d/5)); for(let k=0;k<n;k++){ const an=k/n*6.283, a=x+Math.cos(an)*d, b=y+Math.sin(an)*d; if(!circleSolid(a,b,r)&&!solid(a,b)&&onMain(a,b)&&!inStation(a,b)){ x=a; y=b; break sc; } } } } return toMain({x,y}); }   /* 막힌 자리면 반지름 r 이 다 들어가는 가장 가까운 곳 (예전엔 8px 기준이라 9px 검사에 걸려 병원으로 갔음) */
 function parkSpot(x,y,a,k){ for(let r=0;r<=30;r++) for(let q=0,n=Math.max(1,r*6);q<n;q++){ const an=q/n*6.283, px=x+Math.cos(an)*r*T, py=y+Math.sin(an)*r*T, t=tileAt(px,py); if((t===ROAD||t===WALK)&&onMain(px,py)&&!carHits(px,py,a,k)) return {x:px,y:py}; } return null; }
 function loadGame(slot){
   let d=null;
