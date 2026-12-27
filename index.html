@@ -2214,7 +2214,7 @@ function physics(c,dt){
     else { c.vx*=-0.3; c.vy*=-0.3; }
     const lost=sp-Math.hypot(c.vx,c.vy), lim=ez?220:120;
     if(lost>lim){ sfx('crash',c.x,c.y); damage(c,(lost-lim)*(ez?0.06:0.1)); puff(c.x+fx*20,c.y+fy*20,5,'#ccc',80,0.4,3); if(c===player.car) shake=Math.max(shake,0.15); }
-    if(c.bike && lost>(ez?190:150)) bikeSpill(c,lost);   /* 🏍️ 오토바이는 세게 부딪히면 운전자가 떨어짐 */
+    if(c.bike && lost>(ez?300:220)) bikeSpill(c,lost);   /* 🏍️ 오토바이는 세게 부딪히면 운전자가 떨어짐 */
   }
 }
 
@@ -2401,7 +2401,7 @@ function carCollisions(){
         const crushA=b.tank&&!a.tank?3:1, crushB=a.tank&&!b.tank?3:1;   // 탱크에 받히면 3배 피해
         if(s>90){ if(isHumanCar(a)||isHumanCar(b)) withH(humanOf(isHumanCar(a)?a:b)||ACT,()=>rumble('crash',clamp((s-90)/300,0,1))); sfx('crash',(a.x+b.x)/2,(a.y+b.y)/2); damage(a,(s-90)*0.12*mult*crushA); damage(b,(s-90)*0.12*mult*crushB); puff((a.x+b.x)/2,(a.y+b.y)/2,6,'#ffd27a',120,0.3,3);
           if(a===player.car||b===player.car) shake=Math.max(shake,0.2); }
-        if(s>(easyDrive?190:150)){ if(a.bike&&!a.wreck) bikeSpill(a,s); if(b.bike&&!b.wreck) bikeSpill(b,s); }   /* 🏍️ 오토바이는 세게 받히면 넘어짐 */
+        if(s>(easyDrive?330:240)){ if(a.bike&&!a.wreck) bikeSpill(a,s); if(b.bike&&!b.wreck) bikeSpill(b,s); }   /* 🏍️ 오토바이는 세게 받히면 넘어짐 */
         if(s>60 && (a===player.car||b===player.car)){ const o=a===player.car?b:a;
           if(o.type==='police' && !o.wreck && stars===0){ stars=1; starT=0; showBanner('경찰차를 들이받았다!','#ff6b6b'); } }
       }
@@ -7736,6 +7736,8 @@ function spawner(dt){
   try{ roamKeep(0.5); }catch(e){ reportErr(e,'roam'); }
    /* 배치2: 일반 차 -10% (28→25) */   // 일반 차 28대 (45→38→28)
   const want=[0,1,2,3,3,4][stars], wantT=[0,0,0,0,1,2][stars];
+  /* 🛂 b36: 누라빈은 찻길이 끊겨 순찰차가 못 옴 → 성문 순경이 걸어서 옴 */
+  if(stars>0&&policeCD<=0&&pp.y<0&&distAt(pp.x/T,pp.y/T)==='medina'&&cops.filter(o=>o.alive&&o.gateCop).length<Math.min(4,stars+1)&&cops.length<10){ policeCD=3; for(let k=0;k<24;k++){ const a=Math.random()*6.283, r=rand(480,820), x=pp.x+Math.cos(a)*r, y=pp.y+Math.sin(a)*r; if(y>-20||distAt(x/T,y/T)!=='medina'||circleSolid(x,y,9)||onScreenAny(x,y)) continue; cops.push(hrInit({x,y,a:a+Math.PI,hp:80,car:null,fireT:rand(0.8,1.6),state:'fight',walk:0,alive:true,path:null,pathT:0,stuck:0,lx:x,ly:y,gateCop:true})); break; } return; }
   if(stars>0 && policeCD<=0){
     if(ptanks<wantT){ const t=spawnTraffic('police',800,1500); if(t){ makeTank(t); t.vx*=0.6; t.vy*=0.6; policeCD=5; if(!ptanks) showBanner('⚠️ 경찰 장갑차 출동!','#ff6b6b',2.5); } }
     else if(pol<want){ const pc=spawnTraffic('police',650,1400); if(pc){ if((POLB_SEQ++)%3===1) makeBike(pc,'police'); policeCD=Math.max(1.5,4-stars*0.5); } }   /* 🏍️ b33: 수배 출동 3대 중 1대는 경찰 오토바이 */   // 한꺼번에 몰려오지 않게 간격을 둠
@@ -14300,7 +14302,7 @@ function runDef(o){ actDef(Object.assign({mode:'car',help:1,
 /* 골목·보도 자리 뽑기 */
 function spotIn(test,x,y,mn,mx,avoid){ let b=null; for(let k=0;k<900;k++){ const tx=clamp(Math.floor(x/T+(Math.random()*2-1)*mx),1,N-2), ty=clamp(Math.floor(y/T+(Math.random()*2-1)*mx),1,NY-2), i=ty*N+tx, d=Math.hypot(tx-x/T,ty-y/T); if(d<mn||d>mx||!MAINREG[i]||!test(tx,ty,i)) continue; const X=(tx+.5)*T, Y=(ty+.5)*T; if(circleSolid(X,Y,15)||(avoid&&avoid.some(q=>Math.hypot(q.x-X,q.y-Y)<9*T))) continue; return {x:X,y:Y}; } return b||{x:(Math.floor(x/T)+.5)*T,y:(Math.floor(y/T)+.5)*T}; }
 /* ⑫ 📮 골목 오토바이 택배 */
-runDef({id:'courier',name:'골목 오토바이 택배',icon:'📮',rule:'오토바이로 좁은 골목을 지나 다섯 집에 배달해요!',keys:()=>'🏍️ '+KL('move')+' '+aW('운전'),x:50*T,y:50.2*T,npc:{c:'#c62828',look:nlook(2,'#c62828','#33343a','vest')},base:12,par:225,r:62,ok:'📮',
+runDef({id:'courier',name:'골목 오토바이 택배',icon:'📮',rule:'오토바이로 좁은 골목을 지나 다섯 집에 배달해요!',keys:()=>'🏍️ '+KL('move')+' '+aW('운전'),x:50*T,y:50.2*T,npc:{c:'#c62828',look:nlook(2,'#c62828','#33343a','vest')},base:15,par:195,r:62,ok:'📮',
  veh:c=>{ makeBike(c,'std'); c.color='#c62828'; }, stops(A,a){ const P=[]; let x=a.x,y=a.y; for(let k=0;k<5;k++){ const q=spotIn((tx,ty,i)=>map[i]===WALK&&(TAG[i]===9||TAG[i]===3||TAG[i]===7)&&ty>=50&&ty<82&&tx>=38&&tx<94,54*T,62*T,0,26,P)||{x,y}; P.push(q); } P.sort((p,q)=>Math.atan2(p.y-64*T,p.x-56*T)-Math.atan2(q.y-64*T,q.x-56*T)); return P; }, mark(A,g){ ctx.font='24px sans-serif'; ctx.textAlign='center'; ctx.fillText('🏠',g.x,g.y+8); ctx.textAlign='left'; }});
 /* ⑬ 🚚 농장 트럭 짐 나르기 */
 runDef({id:'haul',name:'농장 트럭 짐 나르기',icon:'🚚',rule:'트럭으로 시장과 부두까지 짐을 날라요. 부딪히면 짐이 떨어져요!',keys:()=>'🚚 '+KL('move')+' '+aW('운전'),x:98.4*T,y:80.6*T,npc:{c:'#6b8fb5',look:nlook(4,'#e0c070','#4a5f7a','vest')},base:18,par:178,r:84,slow:75,ok:'📦',
