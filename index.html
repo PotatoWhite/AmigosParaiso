@@ -15386,7 +15386,7 @@ function taleDown(){ if(!taleOn()) return false; player.down.max=30; return true
 /* ---------- 매 프레임 ---------- */
 function taleTick(dt){ evTick(dt); if(TL.swing>0) TL.swing=Math.max(0,TL.swing-dt*0.45); if(TL.done&&TL.lit<1) TL.lit=1; tFwTick(dt); tClock(dt); if(!HUMANS.some(h=>hS(h)==='play'||hS(h)==='dead')) return; tInput();
   if(TL.q.length){ const q=TL.q[0]; if(!q.t) tVoice(q); q.t+=dt; if(q.t>q.d) TL.q.shift(); }
-  if(TL.st!==7&&TL.fade>0) TL.fade=Math.max(0,TL.fade-dt*1.4);
+  if((TL.st!==7||!taleOn())&&TL.fade>0) TL.fade=Math.max(0,TL.fade-dt*1.4);
   amTick(dt); if(TL.bk&&kaiju){ kaiju.bell=1; TL.bk=0; }
   if(!taleOn()){ taleHome(dt); return; }
   if(!TL.S) taleGo(TL.st,1); TL.t+=dt; TL.idle+=dt; mission.t=Math.max(mission.t||0,6); if(mission.stage==='board') mission.stage='idle'; if(weather.kind==='clear') weather.t=Math.max(weather.t,60);
