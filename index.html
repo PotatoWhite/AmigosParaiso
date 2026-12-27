@@ -2377,10 +2377,11 @@ function spawnTraffic(type,minD,maxD,center){
   return null;
 }
 
+let FRM9=0;
 function carCollisions(){
   for(let i=0;i<cars.length;i++){ const a=cars[i];
-    if(a.alt>0.05) continue;
-    for(let j=i+1;j<cars.length;j++){ const b=cars[j]; if(b.alt>0.05) continue;
+    if(a.idle||a.alt>0.05) continue;
+    for(let j=i+1;j<cars.length;j++){ const b=cars[j]; if(b.idle||b.alt>0.05) continue;
       const dx=b.x-a.x, dy=b.y-a.y; if(Math.abs(dx)>56||Math.abs(dy)>56) continue;
       const R=(a.tank?26:a.bike?11:18)+(b.tank?26:b.bike?11:18);
       const d=Math.hypot(dx,dy); if(d>=R||d<0.01) continue;
@@ -7676,7 +7677,7 @@ function carSideStep(o,c,sp){ const dx=o.x-c.x, dy=o.y-c.y, px=-c.vy/sp, py=c.vx
 function vCarDodge(V,c,sp){ if(V.kind==='doctor'){ puff(V.x,V.y,16,'#3a3a46',70,0.9,8); carSideStep(V,c,sp); puff(V.x,V.y,12,'#3a3a46',60,0.8,7); floats.push({x:V.x,y:V.y-28,text:'안개 속으로…',t:0.8}); } else { vTrail(V,0.25); carSideStep(V,c,sp); floats.push({x:V.x,y:V.y-26,text:'残像',t:0.6}); } V.evT=0.3; sfx('swing',V.x,V.y); }
 function interactions(){
   const HC=c=>isHumanCar(c), H0i=ACT;
-  for(let _i=0;_i<cars.length;_i++){ const c=cars[_i];
+  for(let _i=0;_i<cars.length;_i++){ const c=cars[_i]; if(c.idle) continue;
     if(twoP){ const h=humanOf(c); useH(h||H0i); }   // 2인: 차로 친 범죄는 운전한 사람 것
     if(c.alt>0.05) continue;           // 날고 있는 비행기·헬기는 땅 위와 부딪히지 않음
     const sp=Math.hypot(c.vx,c.vy);
@@ -8758,13 +8759,13 @@ function update(dt){
         if(Math.random()<dt*10) puff(player.x,player.y-10,1,'#6dff9a',30,0.6,3); } }
   });
   // ── 세상: 차 · 사람 (AI는 가장 가까운 플레이어를 기준으로 움직임) ──
-  const H0=ACT;
+  const H0=ACT; FRM9++;
   for(const c of cars){
     if(twoP){ const h=humanOf(c); if(h) useH(h); else if(c.dsrH&&HUMANS.includes(c.dsrH)) useH(c.dsrH); else if(c.ai||c.policeHeli) focusNear(c.x,c.y,c.type==='police'||!!c.dispatch); }
     if(c.empT>0 && !isHumanCar(c)){ c.thr=0; c.steer=0; c.hb=true; c.sirenOn=false; }   // ⚡ EMP: 엔진·전자장치가 꺼져서 그 자리에 멈춤
     else if(c.ai && !c.wreck) aiDrive(c,dt);
     else if(c!==player.car || state!=='play'){ c.thr=0; c.steer=0; c.hb=c.wreck; }
-    if(!c.ai&&!c.wreck&&!c.air&&!c.occupied&&c.hp>40&&Math.abs(c.vx)+Math.abs(c.vy)<1&&!isHumanCar(c)&&!onScreenAny(c.x,c.y)) continue;   /* ⚡ b36: 화면 밖에 세워 둔 차 */
+    if(!c.ai&&!c.wreck&&!c.air&&!c.occupied&&c.hp>40&&Math.abs(c.vx)+Math.abs(c.vy)<1&&!isHumanCar(c)&&(c.idle?((FRM9+c.x|0)&15)!==0:!onScreenAny(c.x,c.y))){ c.idle=true; continue; } c.idle=false;   /* ⚡ b36: 화면 밖에 세워 둔 차는 계산을 쉼 (16프레임마다 다시 봄) */
     physics(c,dt); carStatus(c,dt);
     if(c.fadeT!=null){ c.fadeT-=dt; if(c.sinking&&Math.random()<dt*8) puff(c.x+rand(-14,14),c.y+rand(-14,14),1,'#cfe8ff',30,0.8,4); }   // 불시착 헬기: 5초 뒤 사라짐
   }
