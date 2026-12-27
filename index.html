@@ -2235,7 +2235,7 @@ function routeDist(goal){   // 목표(플레이어·사건 현장)까지 도로�
   d.ge=ne.e.id; RT_CACHE.set(key,{t:time,d}); if(RT_CACHE.size>48) RT_CACHE.delete(RT_CACHE.keys().next().value); return d; }
 const pOfH=h=>{ const p=hP(h); return p.car||p; };
 /* 🚦 b38: 교차로는 한 방향씩 — 다른 쪽에서 온 차가 안에 있으면 멈춤선에서 기다림 (같은 쪽 차는 이어서 셋까지 · 5초 넘으면 그냥 감) */
-const NLOCK=[]; function nodeHold(c,dt){ const w=c.wp[0]; if(!w||w.k!=='a'){ c.nhT=0; return false; } const i=c.ci, n=NODES[i]; if(!n||n.e.length<3) return false; const dx=w.x-c.x, dy=w.y-c.y, d=Math.hypot(dx,dy); if(d>58) return false;
+const NLOCK=[]; function nodeHold(c,dt){ if(c.callTo||c.dispatch||c.robCar||c.yieldT>0) return false; const w=c.wp[0]; if(!w||w.k!=='a'){ c.nhT=0; return false; } const i=c.ci, n=NODES[i]; if(!n||n.e.length<3) return false; const dx=w.x-c.x, dy=w.y-c.y, d=Math.hypot(dx,dy); if(d>58) return false;
   const L=NLOCK[i]||(NLOCK[i]={c:null,pn:-1,t:0,k:0}), o=L.c, R=Math.max(n.hx,n.hy)+34, busy=o&&o!==c&&!o.wreck&&o.ai==='npc'&&time-L.t<6&&time>=L.t&&Math.hypot(o.x-n.px,o.y-n.py)<R&&cars.includes(o); const same=L.pn===c.pn;
   if(!busy||same&&L.k<3||(c.nhT||0)>5){ if(o!==c){ L.k=same&&busy?L.k+1:0; L.c=c; L.pn=c.pn; L.t=time; } c.nhT=0; return false; } c.nhT=(c.nhT||0)+dt; return d<34; }
 function chooseNext(c){
@@ -6076,7 +6076,7 @@ const M35=[['annex',110,0,159,19,97,1,117,18],['airport',80,0,109,19,80,1,94,18]
 function off35(x,y){ const tx=x/T, ty=y/T; if((tx<OW&&ty<OH)||ty<0||tx<0) return null; if(tx>=160) return {x:Math.min(x-40*T,(N+DES_M-2)*T),y:Math.min(y,(NY-4)*T)}; for(const [d,a0,b0,a1,b1,c0,d0,c1,d1] of M35) if(tx>=a0&&tx<a1+1&&ty>=b0&&ty<b1+1) return {x:(c0+(tx-a0)/(a1+1-a0)*(c1-c0))*T,y:(d0+(ty-b0)/(b1+1-b0)*(d1-d0))*T}; return {x:clamp(tx,2,78)*T,y:clamp(ty>106?ty-10:ty,88,99)*T}; }
 function mapOff(d,x,y){ const v=d.map|0; if(v>=3) return null; if(v===2){ const o=off35(x,y); return o?(o.x>=N*T?o:roadSpotNear(o.x,o.y,14)||o):null; } return oldOff(x,y); }
 function oldOff(x,y){ if((x<OW*T&&y<86*T)||y<0) return null; return roadSpotNear(clamp(x/T,1,OW+24)*T,clamp(y/T,1,OW+4)*T,14)||{x:HOSP.x,y:HOSP.y}; }
-function saveSpot(x,y,r,old){ if(!isFinite(x)||!isFinite(y)) return {x:HOSP.x,y:HOSP.y}; if(old){ const o=typeof old==='object'?mapOff(old,x,y):oldOff(x,y); if(o){ x=o.x; y=o.y; } } if(circleSolid(x,y,r)||!onMain(x,y)){ sc: for(let d=6;d<=1400;d+=6){ const n=Math.max(12,Math.round(d/5)); for(let k=0;k<n;k++){ const an=k/n*6.283, a=x+Math.cos(an)*d, b=y+Math.sin(an)*d; if(!circleSolid(a,b,r)&&!solid(a,b)&&onMain(a,b)&&!inStation(a,b)){ x=a; y=b; break sc; } } } } return toMain({x,y}); }   /* 막힌 자리면 반지름 r 이 다 들어가는 가장 가까운 곳 (예전엔 8px 기준이라 9px 검사에 걸려 병원으로 갔음) */
+function saveSpot(x,y,r,old){ if(!isFinite(x)||!isFinite(y)) return {x:HOSP.x,y:HOSP.y}; if(old){ const o=typeof old==='object'?mapOff(old,x,y):oldOff(x,y); if(o){ x=o.x; y=o.y; } } if(circleSolid(x,y,r)||solid(x,y)||!onMain(x,y)){ sc: for(let d=6;d<=1400;d+=6){ const n=Math.max(12,Math.round(d/5)); for(let k=0;k<n;k++){ const an=k/n*6.283, a=x+Math.cos(an)*d, b=y+Math.sin(an)*d; if(!circleSolid(a,b,r)&&!solid(a,b)&&onMain(a,b)&&!inStation(a,b)){ x=a; y=b; break sc; } } } } return toMain({x,y}); }   /* 막힌 자리면 반지름 r 이 다 들어가는 가장 가까운 곳 (예전엔 8px 기준이라 9px 검사에 걸려 병원으로 갔음) */
 function parkSpot(x,y,a,k){ for(let r=0;r<=30;r++) for(let q=0,n=Math.max(1,r*6);q<n;q++){ const an=q/n*6.283, px=x+Math.cos(an)*r*T, py=y+Math.sin(an)*r*T, t=tileAt(px,py); if((t===ROAD||t===WALK)&&onMain(px,py)&&!carHits(px,py,a,k)) return {x:px,y:py}; } return null; }
 function loadGame(slot){
   let d=null;
