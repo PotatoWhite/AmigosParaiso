@@ -2603,7 +2603,7 @@ function medTick(dt){ if((MED_T-=dt)>0) return; MED_T=1; const cx=(MED.x0+17)*T,
 function villSpotOf(p){ return p.med?medSpot(true):villSpot(); }
 const TALES=['Había una vez una estrella que bajó a beber del pozo…','…y la caravana siguió la luz hasta la puerta azul.','El mercader vendió su sombra y compró un sueño…'];
 function villTick(dt){ if((VILL_T-=dt)>0) return; VILL_T=2; const cxV=(VIL.x0+VIL.x1+1)/2*T, cyV=(VIL.y0+VIL.y1+1)/2*T; if(distHumans(cxV,cyV)>2600) return; let n=0; for(const p of peds) if(p.alive&&p.vill) n++; if(n>=VILL_N) return;
-  const f=villSpot(); if(!f||(onScreenAny(f.x,f.y)&&time-LIFE_JT>2)) return; const p=makePed(f.x,f.y); if(Math.random()<0.35) p.do={k:Math.random()<0.5?'sweep':'carry',hx:f.x,hy:f.y,a:Math.random()*6,c:1}; p.vill=true; p.flee=0; peds.push(p); }
+  const f=villSpot(); if(!f||(onScreenAny(f.x,f.y)&&time-LIFE_JT>2)) return; const p=makePed(f.x,f.y); if(Math.random()<0.35&&!circleSolid(f.x,f.y,36)) p.do={k:Math.random()<0.5?'sweep':'carry',hx:f.x,hy:f.y,a:Math.random()*6,c:1}; p.vill=true; p.flee=0; peds.push(p); }
 function makePed(x,y){ const fem=Math.random()<0.5, r=Math.random(); return dressPed(hrInit({spd:r<0.15?rand(0.6,0.75):r<0.85?rand(0.85,1.15):rand(1.25,1.45),look:randLook(fem),x,y,a:0,hp:60,fem,vf0:fem?rand(480,760):rand(240,400),d:DIRS[(Math.random()*4)|0],t:rand(1,5),flee:0,fx:0,fy:0,stop:false,alive:true,
   color:SHIRTS[(Math.random()*SHIRTS.length)|0], skin:SKINS[(Math.random()*SKINS.length)|0], walk:Math.random()*10})); }
 function spawnPed(minD){
