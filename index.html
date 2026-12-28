@@ -1587,6 +1587,15 @@ for(const B of BLOCKS){ if(B.cells.every(i=>map[i]!==MG_U)) continue;
 // 남은 빈칸 → 건물 / 보도
 for(let y=0;y<OH;y++) for(let x=0;x<OW;x++) if(map[y*N+x]===MG_U) bld(x,y,1,1,'gen');
 for(let i=0;i<N*NY;i++) if(map[i]===MG_R) map[i]=WALK;
+/* 🏠 b41: 말레콘·구시가 서쪽·대성당 옆·프라도 거리의 집을 길가로. 난수를 쓰지 않아 도시의 나머지는 그대로. 가게 문·빌리는 차(53,75)·영화관 앞은 비워 둠 */
+function streetEdge(east){ const at=(x,y)=>BLDS.find(b=>b.x===x&&b.y===y), fill=b=>{ for(let y=b.y;y<b.y+b.h;y++) for(let x=b.x;x<b.x+b.w;x++){ mset(x,y,BLD); TAG[y*N+x]=0; } }, grow=(x,y,l,t,r,d)=>{ const b=at(x,y); if(!b) return; for(let v=b.y-t;v<b.y+b.h+d;v++) for(let u=b.x-l;u<b.x+b.w+r;u++) if(!(u>=b.x&&u<b.x+b.w&&v>=b.y&&v<b.y+b.h)&&map[v*N+u]!==WALK&&!(v===75&&map[v*N+u]===BLD)) return; b.x-=l; b.w+=l+r; b.y-=t; b.h+=t+d; fill(b); }, drop=(x,y)=>{ const i=BLDS.findIndex(b=>b.x===x&&b.y===y); if(i<0) return; const b=BLDS[i]; for(let v=b.y;v<b.y+b.h;v++) for(let u=b.x;u<b.x+b.w;u++) mset(u,v,WALK); BLDS.splice(i,1); }, put=(x,y,w,h,k)=>{ for(let v=y;v<y+h;v++) for(let u=x;u<x+w;u++) if(map[v*N+u]!==WALK) return; const b={x,y,w,h,kind:k,hs:hash(x*3.7+w,y*5.3+h)}; BLDS.push(b); fill(b); };
+  if(east){ for(const [x,w,k] of [[87,3,'tile'],[90,2,'gen']]) put(x,26,w,2,k); grow(81,35,0,1,0,0); grow(85,35,0,1,0,0); return; }
+  for(const y of [56,67,69,72]) grow(44,y,1,0,0,0); grow(46,72,0,0,0,1);
+  drop(53,74); drop(57,75); put(54,74,2,2,'gen'); grow(56,73,0,0,0,1);
+  put(55,22,2,3,'tile'); put(57,22,3,3,'gen');
+  for(const [x,w,k] of [[61,3,'gen'],[64,3,'tile'],[68,2,'tile'],[70,2,'gen'],[72,2,'tile'],[75,2,'gen'],[77,2,'tile']]) put(x,26,w,2,k);
+  for(let y=74;y<=78;y++) for(let x=42;x<=59;x++){ if(map[y*N+x]!==ROAD||x===50||x===51) continue; let d=1e9; for(let k=0;k<MALECON.length-1;k++) d=Math.min(d,segDist(x+.5,y+.5,MALECON[k][0],MALECON[k][1],MALECON[k+1][0],MALECON[k+1][1])); if(d>=1.6) map[y*N+x]=WALK; } }
+streetEdge(0);
 mfill(53,53,58,58,PARK); for(let x=54;x<=57;x++) map[53*N+x]=BLD;   /* 🏯 도장 마당(돌) + 본당 (공원 칸 위에 그림) */
 // 🏛️ 아케이드(회랑) 거리: 구시가지 큰길과 광장 둘레 건물 앞 보도
 for(let y=50;y<80;y++) for(let x=41;x<70;x++){ const i=y*N+x; if(map[i]!==WALK||TAG[i]) continue; let b=0, r=0; for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){ const t=mget(x+dx,y+dy); if(t===BLD) b++; if(t===ROAD) r++; } if(b&&r&&hash(x*1.3,y*0.7)<0.75) TAG[i]=7; }
@@ -1840,6 +1849,7 @@ for(const [k,d,px,py,o] of [['clinic','resort',52,135,{}],['clinic','farm',110,9
   const w=o.w||3, h=o.h||3; let D=d, q=stampFree(d,px,py,w,h,26); if(!q&&o.d2){ D=o.d2; q=stampFree(D,px,py,w,h,26); } if(!q) continue; const [x,y]=q;
   if(k==='food'||k==='gun'||k==='cloth'){ mfill(x,y,x+2,y+2,BLD); NSHOP.push(Object.assign({k,d:D,x0:x,y0:y},o)); }
   else { bld(x,y,w,h,k,true); if(k==='clinic') CLINICS.push({x:(x+1.5)*T,y:(y+3.45)*T,d:D}); else (LANDM[k]=LANDM[k]||[]).push({x:(x+w/2)*T,y:(y+h/2)*T}); } }
+streetEdge(1);   /* 🏠 b41: 동쪽 새 시가 */
 CLINICS.push({x:MLX(21)*T,y:(MLY(18)+0.4)*T,d:'medina'});   /* 옛 도시 치료소: 남쪽 집 */
 /* 새로 연 땅이 옛 도시 가장자리와 만나는 칸은 그대로 둠 (옛 칸은 하나도 안 바꿈 — 다리 2개 자리만 예외) */
 for(let y=90;y<=96;y++) for(let x=108;x<=116;x++) if(map[y*N+x]===PARK){ map[y*N+x]=WALK; TAG[y*N+x]=1; }   /* 🌾 b40: 농장 가게 앞은 흙마당 */
