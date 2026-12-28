@@ -9056,6 +9056,7 @@ const DIAG_EDGES=EDGES.filter(e=>e.diag), DIAG_NODES=new Set(); for(const e of D
 // 비탈길 각도 (말레콘처럼 비스듬한 길 위에선 차가 그 방향으로 정렬)
 const ROADANG=new Float32Array(N*NY).fill(NaN); for(const e of DIAG_EDGES){ const A=NODES[e.a], B=NODES[e.b], ang=Math.atan2(B.y-A.y,B.x-A.x); for(let y=Math.floor(Math.min(A.y,B.y)-3);y<=Math.ceil(Math.max(A.y,B.y)+3);y++) for(let x=Math.floor(Math.min(A.x,B.x));x<=Math.ceil(Math.max(A.x,B.x));x++) if(inMap(x,y)&&map[y*N+x]===ROAD&&!ORTHO[y*N+x]&&segDist(x+0.5,y+0.5,A.x,A.y,B.x,B.y)<2) ROADANG[y*N+x]=ang; }
 /* ================== 🎨 m4x: 새 구역 바닥 · 건물 · 꾸밈 (전부 바닥 조각 캐시에 한 번만 그림) ================== */
+/* 🌳 b40: 가로수는 찻길 반대쪽으로 조금 물러남 (그림·충돌 같이) */ const treeOff=(tx,ty)=>{ let x=0, y=0; for(const [dx,dy] of DIRS) if(mget(tx+dx,ty+dy)===ROAD){ if(mget(tx-dx,ty-dy)!==BLD){ x-=dx*17; y-=dy*17; } else { x-=dx*6; y-=dy*6; } } return [clamp(x,-17,17),clamp(y,-17,17)]; };
 const newTreeP=tg=>tg===20?0.17:tg===26?0.13:tg===23?0.05:tg===24?0.012:0;   // 풀밭 종류별 나무 확률 (그림·충돌 같이 씀)
 const newTreeR=(tx,ty,tg)=>tg===20?14+hash(ty,tx)*6:12+hash(ty,tx)*4;
 function initPat3(){ let seed=23; const rnd=()=>{ seed=(seed*16807)%2147483647; return seed/2147483647; };
@@ -9183,7 +9184,7 @@ function groundLayer(g,tx0,tx1,ty0,ty1){
       if(tx>0&&map[ty*N+tx-1]===ROAD&&TAG[ty*N+tx-1]!==11){ g.fillStyle='#cfcbc1'; g.fillRect(X,Y,4,T); g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(X,Y,1,T); }
       if(tx<N-1&&map[ty*N+tx+1]===ROAD&&TAG[ty*N+tx+1]!==11){ g.fillStyle='#cfcbc1'; g.fillRect(X+T-4,Y,4,T); g.fillStyle='rgba(0,0,0,.25)'; g.fillRect(X+T-1,Y,1,T); }
       const hh=hash(tx*3.1,ty*7.7);
-      if(hh<0.035&&!NOTREE[i]){ if(GX2.on) artTreeAt(X+T/2,Y+T/2,hh); else drawPalm(g,X+T/2,Y+T/2,hh); }
+      if(hh<0.035&&!NOTREE[i]){ const [ox,oy]=treeOff(tx,ty); if(GX2.on) artTreeAt(X+T/2+ox,Y+T/2+oy,hh); else drawPalm(g,X+T/2+ox,Y+T/2+oy,hh); }
       else if(hh<0.05&&!tg&&!GX2.on){ g.fillStyle='#55595f'; g.fillRect(X+T/2-2,Y+T/2-2,4,4); g.fillStyle='rgba(255,240,180,.25)'; g.beginPath(); g.arc(X+T/2,Y+T/2,6,0,7); g.fill(); }
     }
     else if(t===ROAD && !br && hash(tx*1.7,ty*2.3)<0.025){ const mx=X+T*0.3+hash(ty,tx)*T*0.4, my=Y+T*0.3+hash(tx,ty+1)*T*0.4; g.fillStyle=GX2.on?'rgba(52,44,42,.55)':'#2c2e32'; g.beginPath(); g.arc(mx,my,7,0,7); g.fill(); g.strokeStyle='rgba(255,255,255,.12)'; g.lineWidth=1; g.stroke(); } }
@@ -9830,7 +9831,7 @@ function drawProps(x0,x1,y0,y1,LL){
 const trees=[], treeGrid=new Map();
 (function placeTrees(){
   const add=(x,y,r,park)=>{ const t={x,y,r,park:!!park,big:r>=16,fire:0,burnt:false,down:false,hits:0,fall:0,t:0}; trees.push(t); const k=((y/T)|0)*N+((x/T)|0); let a=treeGrid.get(k); if(!a) treeGrid.set(k,a=[]); a.push(t); };
-  for(let ty=0;ty<NY;ty++) for(let tx=0;tx<N;tx++) if(map[ty*N+tx]===WALK && !NOTREE[ty*N+tx] && hash(tx*3.1,ty*7.7)<0.035) add((tx+.5)*T,(ty+.5)*T,13);   // 가로수
+  for(let ty=0;ty<NY;ty++) for(let tx=0;tx<N;tx++) if(map[ty*N+tx]===WALK && !NOTREE[ty*N+tx] && hash(tx*3.1,ty*7.7)<0.035){ const [ox,oy]=treeOff(tx,ty); add((tx+.5)*T+ox,(ty+.5)*T+oy,13); }   // 가로수
   for(let ty=0;ty<NY;ty++) for(let tx=0;tx<N;tx++){ const i=ty*N+tx, tg=TAG[i]; if(map[i]===PARK&&tg>=20&&hash(tx*3.1,ty*7.7)<newTreeP(tg)) add((tx+.5)*T,(ty+.5)*T,newTreeR(tx,ty,tg),true); }   // m4x: 정글·언덕·정원 나무
   for(const P of PARKS){ const bi=(P.x0-3)/BL, bj=(P.y0-3)/BL, ox=P.x0*T, oy=P.y0*T;
     for(let k=0;k<12;k++){ const x=ox+hash(bi*31+k,bj)*6*T, y=oy+hash(bj*17+k,bi+k)*6*T, r=12+hash(k,bi+bj)*10; if(Math.abs(x-(ox+3*T))<26||Math.abs(y-(oy+3*T))<26) continue; add(x,y,r,true); } }   // 공원 나무
