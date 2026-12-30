@@ -8072,7 +8072,7 @@ function kaijuDamage(dmg,hit,by,srcX,srcY,big){ const k=kaiju; if(!kAlive()||k.h
   let m=1; if(hit.weak){ m=2; if(k.type==='cipactli'&&hit.mouth!=null){ k.mouths[hit.mouth]-=dmg*2; if(k.mouths[hit.mouth]<=0){ puff(hit.x,hit.y,24,'#b9c7ae',160,0.7,4); kSfxHit('weak',hit.x,hit.y); showBannerAll('🐚 '+tu('mouth',{n:k.mouths.filter(v=>v>0).length}),'#ffd23a',2); } } }
   if(k.type==='mapinguari'){ if(k.stunT>0) m*=2; else if(!hit.weak && srcX!=null){ const back=Math.cos(Math.atan2(srcY-k.y,srcX-k.x)-k.a)<-0.2; if(back) m*=0.5; } }   // 등은 단단함, 기절하면 2배
   if(k.type==='cipactli' && k.mouths.every(v=>v<=0)) m*=1.6;
-  let d=dmg*m; if(!by){ d*=0.18; if(k.hp-d<k.max*0.12) d=Math.max(0,k.hp-k.max*0.12); if(d<=0) return; }   // 연합군만으로는 못 잡음: 마지막은 플레이어가
+  let d=dmg*m; if(!by){ d*=k.type==='pirarucu'?0.13:0.18; if(k.hp-d<k.max*0.12) d=Math.max(0,k.hp-k.max*0.12); if(d<=0) return; }   // 연합군만으로는 못 잡음: 마지막은 플레이어가
   if(k.tale||by&&HUMANS.includes(by)){ k._wk=hit.weak; d=amDmg(k,d,by); if(d<=0) return; }   /* 🔔 b38 */
   k.hp-=d; if(by||big) k.flash=0.06; if(by) k.dmgBy.set(by,(k.dmgBy.get(by)||0)+d); else k.allyDmg+=d;
   k.trail=Math.max(k.trail,k.hp+d);
