@@ -8806,6 +8806,11 @@ const HEAL_R=85, HEAL_SPRINT=1.7;   // 🩺 힐러 치료 거리 (예전 170의 
 function healerTick(o,dt){ if(o.hgo){ const g=o.hgo; const dd=Math.hypot(g.x-o.x,g.y-o.y); if(dd>HEAL_R-15&&dd<420){ copMoveTo(o,g.x,g.y,125*HEAL_SPRINT,dt); o.sprintT=0.2; } }   /* 🩺 다친 아군에게 빠르게 달려감 */
   o.healT=(o.healT||0)-dt; if(o.healT>0) return; o.healT=0.3; const tg=medicHealTarget(o); o.hgo=tg?tg.q:null; if(!tg) return; const d=Math.hypot(tg.q.x-o.x,tg.q.y-o.y); if(d>HEAL_R) return; o.a=Math.atan2(tg.q.y-o.y,tg.q.x-o.x); tg.heal(1.45); healFx(o.x,o.y,tg.q.x,tg.q.y); }   // 힐러: 초당 약 5 (FIX11 (38): 틱당 2.9 → 1.45 · 간격 그대로)
 
+/* 🏜️ b41.2: 사막에서는 걸어 다니는 사람 모두 플레이어처럼 55% 속도 — 한 프레임 움직인 거리를 끝에 줄임 (순간이동·밀려남·돌진은 그대로) */
+const DSK=0.55, DSV=300;
+function dsEach(fn){ for(const L of [peds,cops,thugs,soldiers,mercs,medics,HEROES,VILLAINS,DISC,RAGERS]) for(let i=0;i<L.length;i++) fn(L[i]); if(SIFU) fn(SIFU); }
+function dsMark(o){ o._sx=o.x; o._sy=o.y; o._sf=FRM9; }
+let dsDt=0; function dsSlow(o){ if(o._sf!==FRM9||o.alive===false||o.ride||o.taxiPass) return; const dx=o.x-o._sx, dy=o.y-o._sy; if(!dx&&!dy) return; if(tileAt(o.x,o.y)!==DESERT||Math.hypot(dx,dy)>DSV*dsDt) return; const x=o._sx+dx*DSK, y=o._sy+dy*DSK; if(circleSolid(x,y,6)) return; o.x=x; o.y=y; if(o.walk>0&&Math.random()<dsDt*2.2&&onScreenAny(x,y)) puff(x,y+2,1,'#d8b878',18,0.5,3); }
 function update(dt){
   if(SET){ if(state==='play'){ try{ setTick(dt); }catch(e){ reportErr(e,'carn'); } return; } SET=null; carnFree(); }   /* 🎺 b39: 기차 무대 — 도시는 멈춤 */
   if(DUEL && state==='play' && anyDrive()) duelStrip();
@@ -8834,7 +8839,7 @@ function update(dt){
         if(Math.random()<dt*10) puff(player.x,player.y-10,1,'#6dff9a',30,0.6,3); } }
   });
   // ── 세상: 차 · 사람 (AI는 가장 가까운 플레이어를 기준으로 움직임) ──
-  const H0=ACT; FRM9++;
+  const H0=ACT; FRM9++; dsDt=dt; dsEach(dsMark);
   for(const c of cars){
     if(twoP){ const h=humanOf(c); if(h) useH(h); else if(c.dsrH&&HUMANS.includes(c.dsrH)) useH(c.dsrH); else if(c.ai||c.policeHeli) focusNear(c.x,c.y,c.type==='police'||!!c.dispatch); }
     if(c.empT>0 && !isHumanCar(c)){ c.thr=0; c.steer=0; c.hb=true; c.sirenOn=false; }   // ⚡ EMP: 엔진·전자장치가 꺼져서 그 자리에 멈춤
@@ -8870,6 +8875,7 @@ function update(dt){
   forHumans(()=>updWanted(dt)); forHumans(()=>updMission(dt)); try{ forHumans(()=>{ if(state==='play') routeTick(); }); }catch(e){ reportErr(e,'route'); } spawner(dt); useH(H0);
   forHumans(()=>{ if(state!=='play') return; if(player.armor>0 && player.armor<100 && time-(player.lastHurtT||0)>4) player.armor=Math.min(100,player.armor+2.5*dt);   // 🦺 4초 동안 안 맞으면 방탄복이 조금씩 회복 (초당 2.5)
     if(player.boostT>0){ player.boostT-=dt; if(Math.random()<0.25) parts.push({x:player.x+rand(-8,8),y:player.y+rand(-8,8),vx:0,vy:-20,life:0.4,max:0.4,color:'#9ff7ff',size:2}); } if(player.hp<=0 && !player.down) startDown(); if(player.down) updDown(dt); });   // 🩹 바로 WASTED가 아니라 잠깐 쓰러짐 → 동료가 살려줄 수 있음
+  dsEach(dsSlow);
   if(state==='title'){ bannerTick(dt); return; }
   // ── 카메라 (플레이어마다) ──
   if(DUEL_CAM&&anyDrive()) DUEL_CAM=null;
