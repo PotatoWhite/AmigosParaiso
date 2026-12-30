@@ -2919,7 +2919,7 @@ function updMission(dt){
     if(twoP && ACT!==HUMANS[0]) return;
     mission.t-=dt;
     if(mission.t<=0){ const p=randomWalkPoint(450,1300); mission.newAt=time; mission.boardT=0; mission.stage='board'; mission.x=p.x; mission.y=p.y; mission.owner=null; makeOffers();
-      showBannerAll('📦 새 배달 의뢰! 배달 센터로','#7fff7f',4); }
+      if(!taleOn()&&!PAR&&!RID) showBannerAll('📦 새 배달 의뢰! 배달 센터로','#7fff7f',4); }
   } else if(mission.stage==='board'){ if(!twoP||ACT===HUMANS[0]){ mission.boardT=(mission.boardT||0)+dt; if(mission.boardT>150 && distHumansOrP(mission.x,mission.y)>500){ mission.stage='idle'; mission.t=2; } } }   // 2분 30초 동안 아무도 안 오면 다른 곳에 새 의뢰
   else if(mission.stage==='pickup'){ if(twoP && mission.owner && mission.owner!==ACT) return; taxiTick(dt); }
   else if(mission.stage==='deliver'){
@@ -7157,7 +7157,7 @@ function drawGarageYard(x,y,w,h){ if(GX2.on&&!GX2.nk0) return;
   ctx.fillStyle='#fff'; ctx.font='bold 12px "Malgun Gothic",sans-serif'; ctx.textAlign='center'; ctx.fillText('🔧 차를 몰고 들어오세요',GARAGE.x,y+h-8); ctx.textAlign='left';
 }
 function drawGaragePanel(){
-  if(!inGarageMenu()) return;
+  if(!inGarageMenu()||qGarage()) return;
   const pw=420, ph=150, px=VW/2-pw/2, py=VH-ph-PB(), c=player.car, alive=mercs.filter(o=>o.alive);
   ctx.fillStyle='rgba(28,20,10,.93)'; ctx.fillRect(px,py,pw,ph); ctx.strokeStyle='#ffb347'; ctx.lineWidth=2; ctx.strokeRect(px,py,pw,ph);
   ctx.textAlign='center'; ctx.fillStyle='#ffb347'; ctx.font='bold 18px "Malgun Gothic",sans-serif'; ctx.fillText('🔧 정비소',VW/2,py+26);
@@ -14420,7 +14420,7 @@ function shoulderBump(){ const R=13;   // 멈추지 않고 '툭' 스치며 지�
     if(time>(o.bumpT||0)){ o.bumpT=time+0.8; sfx('bumpProp',o.x,o.y); } return false; }); }
 function drawPedTalk(x0,x1,y0,y1){ if(taleOn()&&TL.st===7) return; for(const p of peds){ if(!p.talk||p.x<x0-80||p.x>x1+80||p.y<y0-60||p.y>y1+60||!hpVis(p.x,p.y,60)) continue;
     const a=Math.min(1,p.talk.t*3); ctx.save(); ctx.globalAlpha=a; const by=p.y-GX2U-30-(1-Math.min(1,(2.2-p.talk.t)*6))*6; talkBub(p.x,by,p.talk.txt,'rgba(255,255,255,.95)','#222',1);   /* 💬 FIX19 (79): 큰 글자 · 줄바꿈 · 겹치면 쌓기 */ ctx.restore(); } }   // 💬 말풍선
-function drawTocoWorld(x0,x1,y0,y1){ if(!tutOn) return; const list=twoP?HUMANS.map(h=>hP(h)):[player];
+function drawTocoWorld(x0,x1,y0,y1){ if(!tutOn) return; const list=(twoP?HUMANS.map(h=>hP(h)):[player]).filter(p=>!(p.act&&p.act.id==='quest'));
   for(const pl of list){ const T0=pl&&pl.toco; if(!T0||T0.st==='off'||!T0.cur) continue; if(T0.x<x0-200||T0.x>x1+200||T0.y<y0-200||T0.y>y1+200) continue; const z=curZ||1;
     ctx.save(); ctx.translate(T0.x,T0.y); ctx.scale(T0.face<0?-1:1,1); drawToco(ctx,0,0,0.36/z*Math.max(0.8,z),time*1.3+T0.x*0.001,T0.st==='talk'&&T0.t<T0.cur.pages[T0.page].join('').length/30); ctx.restore();
     if(T0.st!=='talk') continue;
@@ -14701,6 +14701,7 @@ function touchLayout(fm){ const W=innerWidth, H=innerHeight, S=touchS(), L=[], e
     if(ed||touchOwnN()>1) add('weap',{ic:'🔄',lb:tlb('weap')}); if(ed||TOUCH.btn.horn||amReady()) add('horn',{ic:'🔔',lb:''});   /* 🔔 b38: 친구 부르기 (준비됐을 때만) */
     if(ed||TOUCH.btn.run||(player&&player.weapon===10&&kfRank()>=3)) add('run',{ic:'🐉',lb:tlb('run'),hold:1}); }   /* 🐉 비룡승천 = 서서 이 버튼 + 공격 (달리기 버튼은 없앰 · 스틱 끝까지 = 달리기) */
   }
+  else if(md==='c'&&!ed&&player&&player.act&&player.act.id==='quest'){ }   /* 이야기 카드가 열리면 운전 단추를 치움 (고르는 칸을 안 가림) */
   else if(md==='c'){ const gun=ed||carThrow(), A9=!ed&&player&&player.act;
     add('atk',gun?{vi:'cross',lb:'',main:1,aim:1}:{vi:'P',lb:tlb('hb'),main:1,hold:1});   /* 맨손이면 공격 자리 = 사이드 (예전처럼) */
     if(!(player.car&&player.car.wh)) add('brk',{vi:'down',lb:tlb('brk'),ped:1,hold:1});
@@ -16016,7 +16017,7 @@ const TSTEP=[
    if(Math.random()<dt*14) puff(B.x-Math.cos(B.a)*16,B.y-Math.sin(B.a)*16,1,'#b388d9',24,0.6,4); for(const o of cars) if(o.ai==='npc'&&Math.hypot(o.x-B.x,o.y-B.y)<130) o.yieldT=0.5; scare(B.x,B.y,50);
    let m=0; for(const h2 of HUMANS){ const q2=hP(h2).car||hP(h2); if(Math.hypot(q2.x-B.x,q2.y-B.y)<150) m++; } if(m){ S.k+=dt*(m>1?1.6:1); TL.idle=0; } else S.k=Math.max(3.2*(S.tr||0),S.k-dt*0.15); S.tk=(S.tk==null?7:S.tk)-dt; if(S.tk<=0){ S.tk=9; tSay(S.t>45?'bt2':S.k>0.8?'bt1':'bt0'); }
    S.gt=(S.gt||0)-dt; if(S.gt<=0){ S.gt=0.5; S.g={x:B.x,y:B.y}; } if(S.k>=9.6){ S.ph=2; S.t=0; S.ask=0; TL.q.length=0; S.cl={x:B.x,y:B.y,t:0,h}; sfx('buy'); withH(h,()=>{ if(state==='play'&&!player.down&&!player.act) qCard('vio'); }); if(!hP(h).act) tSay('qv0'); } return; }
-  if(S.ph===2){ if(HUMANS.some(h=>hP(h).act&&hP(h).act.q==='vio')) S.t=0; S.t+=dt; const B=S.b; if(B&&S.t===dt){ const P=tAt(S.q); S.v*=.9; S.q+=S.v*dt; B.x=P.x; B.y=P.y; } if(B&&S.t>2.4){ S.v+=(460-S.v)*dt*2; } if(B){ S.q+=(S.t<2.4?170:S.v)*dt; const P=tAt(S.q); B.a+=angN(P.a-B.a)*Math.min(1,dt*7); B.x=P.x; B.y=P.y; if(S.t>4&&(!onScreenAny(B.x,B.y)||S.t>8)){ S.b=null; delete TL.N.bio; } } const C=S.cl; C.t+=dt; if(!HUMANS.includes(C.h)) C.h=HUMANS[0]; const q=hP(C.h).car||hP(C.h), k=Math.min(1,C.t/0.7); C.x+=(q.x-C.x)*k; C.y+=(q.y-26-C.y)*k; if(S.t>1.5&&HUMANS.some(h=>{ const p=hP(h), o=p.car||p; return Math.hypot(o.x-BELL.x,o.y-BELL.y)<(p.car?170:80); })){ S.ph=3; S.t=0; TL.clap=1; tSay(TL.ch.vio===2?'b7t':'b7s',1); tSay('b7'); tBellSnd(0.4,392); TL.swing=0.6; puff(BELL.x,BELL.y,16,'#ffd84a',90,0.7,4); tBond('bruma',1); } return; }
+  if(S.ph===2){ if(HUMANS.some(h=>hP(h).act&&hP(h).act.q==='vio')) S.t=0; S.t+=dt; const B=S.b; if(B&&S.t===dt){ const P=tAt(S.q); S.v*=.9; S.q+=S.v*dt; B.x=P.x; B.y=P.y; } if(B&&S.t>2.4){ S.v+=(460-S.v)*dt*2; } if(B){ S.q+=(S.t<2.4?170:S.v)*dt; const P=tAt(S.q); B.a+=angN(P.a-B.a)*Math.min(1,dt*7); B.x=P.x; B.y=P.y; if(S.t>4&&(!onScreenAny(B.x,B.y)||S.t>8)){ S.b=null; delete TL.N.bio; } } const C=S.cl; C.t+=dt; if((S.dg=(S.dg==null?2.4:S.dg)-dt)<=0){ S.dg=2.6; const k=S.dn1=(S.dn1||0)+1; tBellSnd(.16,[392,440,494,523][k%4]); floats.push({x:C.x,y:C.y-22,text:'♪',t:1}); for(const p of peds) if(p.alive&&Math.hypot(p.x-C.x,p.y-C.y)<260&&Math.random()<.5) p.cheerT=1.4; } if(!HUMANS.includes(C.h)) C.h=HUMANS[0]; const q=hP(C.h).car||hP(C.h), k=Math.min(1,C.t/0.7); C.x+=(q.x-C.x)*k; C.y+=(q.y-26-C.y)*k; if(S.t>1.5&&HUMANS.some(h=>{ const p=hP(h), o=p.car||p; return Math.hypot(o.x-BELL.x,o.y-BELL.y)<(p.car?170:80); })){ S.ph=3; S.t=0; TL.clap=1; tSay(TL.ch.vio===2?'b7t':'b7s',1); tSay('b7'); tBellSnd(0.4,392); TL.swing=0.6; puff(BELL.x,BELL.y,16,'#ffd84a',90,0.7,4); tBond('bruma',1); } return; }
   S.t+=dt; if(S.t>3.2&&!TL.q.length) qFin(2); },
  goal(S){ return S.ph===1?(tAnyCar()?S.g:(S.c&&Math.hypot(S.c.x-TPLZ.x,S.c.y-TPLZ.y)<700?S.c:S.g)):S.ph===2?BELL:null; }, nag:'b4', obj:S=>S.ph===0?tu('o_listen'):S.ph===1?tu('o_chase'):S.ph===2?tu('o_clap'):null, ic:'💜'},
 /* 3 토로의 연습 */
@@ -16034,7 +16035,7 @@ const TSTEP=[
 {begin(S,re){ S.f=10; S.c=tGetCar('truck',TTRK.x,TTRK.y,Math.PI/2); S.c.wait=0; if(!TL.N.nina||TL.N.nina.ride) tNpc('nina',QSP[4].x,QSP[4].y,1.5); S.pv=0; S.cd=0; tSay('k1'); },
  tick(S,dt){ const c=S.c=tGetCar('truck',TTRK.x,TTRK.y,Math.PI/2), n=TL.N.nina||tNpc('nina',QSP[4].x,QSP[4].y,1.5), h=tDriver(c); c.hp=c.maxHp; S.cd-=dt; if(S.ok){ S.ok+=dt; if(S.ok>2.8&&!TL.q.length) qFin(4); return; }
   if(h){ if(!S.in){ S.in=1; n.ride=c; tSay('k2',1); } const v=Math.hypot(c.vx,c.vy); S.fast=v>345?(S.fast||0)+dt:Math.max(0,(S.fast||0)-dt); if(S.cd<=0&&S.f>0&&(S.pv-v>62||S.fast>2.2)){ S.cd=1.1; S.fast=0; S.f--; const b=S.b=(S.b||0)+1; tSay('kc'+((b-1)%3),1); for(let q=0;q<3;q++) setTimeout0(q*.14,()=>{ tFw(c.x,c.y,c.x+(q-1)*95+rand(-30,30),c.y-rand(130,215),null,b+q); const f=TL.fx[TL.fx.length-1]; if(f) f.big=1; }); for(const p of peds) if(p.alive&&!p.talk&&Math.hypot(p.x-c.x,p.y-c.y)<260&&Math.random()<0.6){ p.cheerT=2; p.talk={txt:'¡Ooooh!',t:1.8}; } } S.pv=v;
-   if(Math.hypot(c.x-47*T,c.y-79*T)<120&&v<95){ S.ok=0.01; TL.fw=Math.max(4,S.f); tSay('k3',1); tSay('k4'); sfx('buy'); n.ride=null; n.x=c.x; n.y=c.y+34; } }
+   if(Math.hypot(c.x-47*T,c.y-79*T)<200&&v<150){ S.ok=0.01; TL.fw=Math.max(4,S.f); tSay('k3',1); tSay('k4'); sfx('buy'); n.ride=null; n.x=c.x; n.y=c.y+34; } }
   else { S.pv=0; if(n.ride){ n.x=n.ride.x-30; n.y=n.ride.y+20; n.ride=null; S.in=0; } } },
  goal:S=>S.ok?null:tDriver(S.c)?{x:47*T,y:79*T}:S.c, nag:'k1', obj:S=>S.ok?null:tDriver(S.c)?tu('o_haul',{n:S.f}):tu('o_truck'), ic:'🎆'},
 /* 5 해 질 녘 · 종 */
@@ -16493,7 +16494,7 @@ function whBar(g,W0,hp,max,trail){ const W=whW(), tc=TOUCH.on&&!twoP, bw=Math.mi
 function whMedal(){ const W=TL.S&&TL.S.wDone; if(!W||!(time-W.res<3.4)) return; const k=clamp((time-W.res)*4,0,1)*clamp((3.4-(time-W.res))*3,0,1), g=ctx, x=VW/2, y=Math.max(stripHU()+38,VH*.2); g.globalAlpha=k; g.fillStyle='rgba(20,12,20,.8)'; rrect(x-128,y-30,256,60,14); if(W.medal){ medChip(x-92,y,W.medal,22); aT(tu('w_m'+W.medal),x-60,y-3,'bold 18px','#ffe07a','left',180); aT('¡Olé! ×'+W.cl+'   ⭐ ×'+(W.ok||0)+(W.medal>1?'   +$'+(W.medal===3?300:150):''),x-60,y+18,'bold 13px','#e9f7ee','left',180); } else aT(tu('w_m0'),x,y+6,'bold 17px','#ffe07a','center',240); g.globalAlpha=1; g.textAlign='left'; }
 /* ================== 🎺 b41: 밤 퍼레이드 — 되찾은 악기가 하나씩 합류, 종이 박자를 맞춤 ================== */
 let PAR=null, PARN=0; const PSP=60/104/2, PSTOP=[60.2,58.4,56.2,54,51.8], PGAP=74, PEND=44.6, PRW=['bruma','bio','nina','cop','thug'];
-const parFree=()=>!PAR&&!SET&&!RID&&!taleHard()&&TL.done&&FUN.carn>0&&!kaiju&&kOmen<0&&!raid&&!DFIGHT&&!DUEL&&!HUMANS.some(h=>{ const p=hP(h); return p.act||p.train||p.krk||hStars(h)>0; });
+const parFree=()=>!PAR&&!SET&&!RID&&!taleHard()&&TL.done&&FUN.carn>0&&!kaiju&&kOmen<0&&!raid&&(!DFIGHT||FUN.par2&&Math.hypot(DFIGHT.cx-52*T,DFIGHT.cy-80*T)>1100)&&!DUEL&&!HUMANS.some(h=>{ const p=hP(h); return p.act||p.train||p.krk||hStars(h)>0; });
 function parStart(first){ if(weather.kind!=='clear') weather.kind='clear'; weather.t=Math.max(weather.t,260); const P=PAR={t:0,x:59.2*T,n:1,st:0,ph:'go',nx:0,s0:0,bt:0,fun:0,good:0,first:first?1:0,cb:new Map(),C:[],q:0,fin:0,A:PSTOP.map((x,i)=>({i,on:i===0,x:x*T,y:whY(x*T)-(i?1.95*T:0),w:0,j:0}))}; FUN.par=Math.max(1,dayNum); TL.quiet=1; parClear(1); tSay('pr1',1); if(AC&&!P.g){ try{ P.g=AC.createGain(); P.g.gain.value=0; P.g.connect(master); }catch(e){ P.g=null; } } showBannerAll('🎺 '+tu('prGo'),'#ffe082',4); }
 function parClear(all){ for(let i=cars.length-1;i>=0;i--){ const c=cars[i]; if(isHumanCar(c)||c===SDC||c.alt>.05||c.train||c.x<41*T||c.x>62.5*T||Math.abs(c.y-whY(c.x))>1.8*T) continue; if(!all&&onScreenAny(c.x,c.y)) continue; cars.splice(i,1); } }
 const parAt=(P,d)=>{ const x=P.x+d; return {x,y:whY(x)+.42*T}; };
