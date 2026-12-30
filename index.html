@@ -3602,13 +3602,13 @@ const SFX_GAP={grind:0.11,bump:0.18,bumpProp:0.15,hurt:0.06,die:0.05,panic:0.35,
 function initAudio(){
   if(AC){ if(AC.state==='suspended') AC.resume(); return; }
   const C=window.AudioContext||window.webkitAudioContext; if(!C) return;
-  AC=new C();
+  { const tc=typeof TOUCH!=='undefined'&&TOUCH.on; try{ AC=tc?new C({latencyHint:'balanced'}):new C(); }catch(e){ AC=new C(); } }   /* 📱 b41.1: 휴대폰은 소리 버퍼를 조금 넉넉히 → 화면이 바빠도 지직거리거나 끊기지 않게 */
   // 소리 길: 효과음(master) → 고음 살짝 깎기 → 압축기 → 스피커, 그리고 일부는 잔향(리버브)으로
   const comp=AC.createDynamicsCompressor(); comp.threshold.value=-18; comp.ratio.value=4; comp.connect(AC.destination);
   master=AC.createGain();
   const shelf=AC.createBiquadFilter(); shelf.type='highshelf'; shelf.frequency.value=4500; shelf.gain.value=-7;   // 쨍한 고음을 줄여 부드럽게
   master.connect(shelf); shelf.connect(comp);
-  const conv=AC.createConvolver(); const IRL=AC.sampleRate*2.2, ir=AC.createBuffer(2,IRL,AC.sampleRate);
+  const conv=AC.createConvolver(); const IRL=Math.floor(AC.sampleRate*(typeof TOUCH!=='undefined'&&TOUCH.on?0.9:2.2)), ir=AC.createBuffer(2,IRL,AC.sampleRate);
   for(let ch=0;ch<2;ch++){ const b=ir.getChannelData(ch); let lp=0; for(let i=0;i<IRL;i++){ lp=lp*0.82+(Math.random()*2-1)*0.18; b[i]=lp*Math.pow(1-i/IRL,3.2)*2.4; } }   // 어둡고 부드러운 잔향
   conv.buffer=ir; const revOut=AC.createGain(); revOut.gain.value=0.55; conv.connect(revOut); revOut.connect(comp);
   const sfxSend=AC.createGain(); sfxSend.gain.value=0.16; master.connect(sfxSend); sfxSend.connect(conv);
@@ -3652,7 +3652,7 @@ function spUnlock(){ if(spUnlocked||muted||!voiceOn) return; try{ const S=window
 const AUD_HP={ct:-1,stuck:0,off:0,rebuilt:0};
 try{ if(navigator.audioSession) navigator.audioSession.type='playback'; }catch(e){}   /* 무음 스위치 대응은 오디오를 만들기 전에 정해 둬야 확실 */
 setInterval(()=>{ try{ if(!AC||(typeof paused!=='undefined'&&paused)||document.hidden){ AUD_HP.ct=-1; AUD_HP.stuck=0; AUD_HP.off=0; return; }
-  if(AC.state==='running'){ AUD_HP.off=0; const c=AC.currentTime; if(AUD_HP.ct>=0&&c-AUD_HP.ct<0.3) AUD_HP.stuck++; else AUD_HP.stuck=0; AUD_HP.ct=c; }
+  if(AC.state==='running'){ AUD_HP.off=0; const c=AC.currentTime, w=performance.now(), dw=(w-(AUD_HP.w||0))/1000; if(AUD_HP.ct>=0&&dw<0.7) return; if(AUD_HP.ct>=0&&dw<5&&c-AUD_HP.ct<dw*0.15) AUD_HP.stuck++; else AUD_HP.stuck=0; AUD_HP.ct=c; AUD_HP.w=w; }
   else { AUD_HP.off++; AUD_HP.ct=-1; try{ AC.resume(); }catch(e){} } }catch(e){} },1000);
 function audioRebuild(){ try{ const old=AC; try{ if(mus.timer){ clearInterval(mus.timer); mus.timer=null; } }catch(e){} try{ rainSrc=null; rainGain=null; }catch(e){}
     AC=null; try{ old&&old.close&&old.close().catch(()=>{}); }catch(e){} initAudio(); try{ if(AC&&AC.resume) AC.resume(); }catch(e){} AUD_HP.ct=-1; AUD_HP.stuck=0; AUD_HP.off=0; AUD_HP.rebuilt++; }catch(e){ if(typeof reportErr==='function') reportErr(e,'audioRebuild'); } }
@@ -3805,7 +3805,7 @@ const MZ_KIT={
   boom:()=>{ let a=mzSweep(2.6,70,31,0.25,0.75); mzAdd(a,mzBQ(mzEnv(mzNoise(1.5),0.003,0.4),'lp',220),1.2); return a; },
   apito:()=>{ let a=mzArr(0.5); { let ph=0; for(let i=0;i<a.length;i++){ const t=i/MZ_SR; ph+=2*Math.PI*(2650+40*Math.sin(t*60))/MZ_SR; a[i]=Math.sin(ph)*(Math.sin(2*Math.PI*27*t)>0?1:0.35)*Math.min(1,t*60)*Math.min(1,(0.5-t)*20); } mzAdd(a,mzBQ(mzNoise(0.5),'bp',2650,4),0.15); }; return a; },
 };
-function mzK(n){ const K=mus.kit||(mus.kit={}); if(K[n]!==undefined) return K[n]; const g=MZ_KIT[n]; return (K[n]=g?mzNorm(g(),n==='crackle'?0.6:1):null); }
+function mzK(n){ const K=mus.kit||(mus.kit={}); if(K[n]!==undefined) return K[n]; const rw=MZW.raw.get('K|'+n); if(rw){ MZW.raw.delete('K|'+n); return (K[n]=rw); } const g=MZ_KIT[n]; return (K[n]=g?mzNorm(g(),n==='crackle'?0.6:1):null); }
 // ---------- 곡 목록 ----------
 // 형식: prog = 마디('|')마다 화음 (한 마디 = 8스텝; 두 개면 반 마디씩), mel = 마디마다 "위치:음:길이"
 // bpm = 실제 박자, div = 한 박 안의 스텝 수 (2 = 8분음표 스텝, 4 = 16분음표 스텝). 16스텝 = 한 사이클(두 마디)
@@ -4109,8 +4109,10 @@ function musicMode(){ if(state==='title'||state==='lobby') return 'title';
   if(calmFam(best) && moodHold.m==='drive' && time-moodHold.t<8) best='drive';
   if(best==='drive') moodHold={m:'drive',t:time}; else if(calmFam(best)) best=distHold(best);
   return best; }
+let MZ_LA=0.3, MZ_LT=0;   /* 📱 b41.1: 미리 예약하는 시간. 화면이 버벅일수록 늘려서(최대 1.4초) 음악은 끊기지 않게 */
 function musicTick(){
-  if(!AC||AC.state!=='running') return;
+  if(!AC||AC.state!=='running'){ MZ_LT=0; return; }
+  { const w=performance.now(), g=MZ_LT?(w-MZ_LT)/1000:0, base=typeof TOUCH!=='undefined'&&TOUCH.on?0.7:0.3; MZ_LT=w; if(g<5) MZ_LA=clamp(Math.max(MZ_LA-g*0.02,base,g>0.12?0.3+g*2.5:0),base,1.4); }
   musicPump(AC.currentTime, musicMode());
   { const nw=performance.now(); if(!(nw-MZ_FR.t<250)||nw-MZ_FR.ran>600) mzJobs(3); }   /* ⚡ FIX17: 화면이 돌고 있으면 소리 조각 굽기는 프레임 끝(그리기 직후 남는 시간)에서 함 — 60ms 타이머가 프레임 한가운데 끼어 10~30ms 굽기를 하던 멈칫 · 탭이 숨으면 예전처럼 여기서 */
 }
@@ -4124,13 +4126,14 @@ function musicPump(now,want){
   mus.gain.gain.setTargetAtTime(target,now,0.6);
   if(mus.next<now-0.5) mus.next=now+0.05;   // 탭이 멈췄다 돌아오면 다시 맞춤
   if(want!==mus.want){ mus.want=want; mzPrep(want,true); }
-  while(mus.next<now+0.3){
-    if(mus.mode!==want){   // 마디 경계에서만 곡을 바꿈 (8스텝 = 한 마디). 급한 곡(추격·보스·사망)과 느린 곡(타이틀·사망)에서 나갈 땐 반 마디도 허용
+  while(mus.next<now+MZ_LA){
+    if(mus.mode!==want&&MZW.st>0&&!(mus.ready&&mus.ready[want])&&!(mus.wt&&now-mus.wt>(mus.mode?4:2.5))){ if(!mus.wt) mus.wt=now; if(!mus.mode){ mus.next=now+0.1; return; } }   /* 새 곡 소리가 다 모일 때까지 지금 곡을 이어 감 */
+    else if(mus.mode!==want){ mus.wt=0;   // 마디 경계에서만 곡을 바꿈 (8스텝 = 한 마디). 급한 곡(추격·보스·사망)과 느린 곡(타이틀·사망)에서 나갈 땐 반 마디도 허용
       const s=mus.step, fast=mzSong(want).urgent&&MOOD_PRI.indexOf(want)<MOOD_PRI.indexOf(mus.mode||'calm') || mus.mode==='title' || mus.mode==='dead';
       if(!mus.mode || s%8===0 || (fast && s%4===0)) mzSwitch(want,mus.next);
     }
     const S=mzSong(mus.mode), spb=60/S.bpm/(S.div||4);
-    if(target>0.001) musicStep(S,mus.step%16,mus.bar,mus.next,spb);
+    if(target>0.001&&(mus.next>now-0.04||mus.step%16===0)) musicStep(S,mus.step%16,mus.bar,mus.next,spb);
     mus.next+=spb; mus.step++; if(mus.step%16===0) mus.bar++;
   }
 }
@@ -4142,38 +4145,53 @@ function mzSwitch(m,t){
   for(const h of mus.held){ if(h.end>t){ try{ const p=h.g.gain; if(p.cancelAndHoldAtTime) p.cancelAndHoldAtTime(t); else p.cancelScheduledValues(t); p.setTargetAtTime(0,t,0.12); }catch(e){} } }
   mus.held=[];
   const S=mzCompile(mzSong(m)), B=mus.bus;
-  distSongFree(m); mus.mode=m; mus.step=0; mus.bar=S.restart?0:(S._pos||0);
+  distSongFree(m); mus.wt=0; mus.mode=m; mus.step=0; mus.bar=S.restart?0:(S._pos||0);
   B.padLP.frequency.setTargetAtTime(S.padCut||1000,t,0.05); B.tremA.gain.setTargetAtTime(S.trem||0,t,0.05);
   const mx=S.mix||{}; for(const k of ['drum','gtr','bass','keys','lead','pad','fx']) B[k].gain.setTargetAtTime(mx[k]==null?1:mx[k],t,0.05);
 }
+/* 🎵📱 b41.1: 악기 소리 만들기를 별도 일꾼(Web Worker)으로 — 화면을 그리는 일꾼이 놀이 중에 2초짜리 음을 계산하느라 화면도 소리도 멈칫하던 것
+   일꾼이 없거나 막힌 곳(옛 브라우저 등)에서는 예전처럼 여기서 조금씩 만듦. 열쇠: 'K|악기' = 타악기 · 종류+음높이 = 음 하나 */
+const MZW={st:0,w:null,raw:new Map(),ask:new Map(),job:0,miss:0,got:0,sil:null};
+function mzWInit(){ if(MZW.st) return; MZW.st=-1; try{ if(typeof Worker!=='function'||typeof Blob!=='function'||typeof URL==='undefined'||!URL.createObjectURL) return;
+    const src='"use strict";const MZ_SR='+MZ_SR+';const mtof='+mtof+';const mzRnd='+mzRnd+';'+[mzArr,mzBQ,mzNorm,mzEnv,mzNoise,mzAdd,mzSweep,mzPartial,mzBell,mzKS,mzTone].map(String).join('\n')+'\nconst mzScrape='+mzScrape+';const mzCuica='+mzCuica+';const MZ_KIT={'+Object.keys(MZ_KIT).map(k=>JSON.stringify(k)+':'+MZ_KIT[k]).join(',\n')+'};onmessage=e=>{ const [k,kind,m]=e.data; let a=null; try{ a=kind==="K"?mzNorm(MZ_KIT[m](),m==="crackle"?0.6:1):mzTone(kind,m); }catch(_){} if(a) postMessage([k,a],[a.buffer]); else postMessage([k,null]); };';
+    const u=URL.createObjectURL(new Blob([src],{type:'text/javascript'})), w=new Worker(u); MZW.w=w; MZW.st=1;
+    w.onmessage=e=>{ const [k,a]=e.data; MZW.ask.delete(k); if(a){ MZW.got++; MZW.raw.set(k,a); } else mzWFail(); }; w.onerror=e=>{ try{ e.preventDefault&&e.preventDefault(); }catch(_){} mzWFail(); }; }catch(e){ mzWFail(); } }
+function mzWFail(){ MZW.st=-1; MZW.ask.clear(); try{ MZW.w&&MZW.w.terminate(); }catch(e){} MZW.w=null; }
+function mzWHas(k){ return k.startsWith('K|')?!!(mus.kit&&mus.kit[k.slice(2)]!==undefined)||MZW.raw.has(k):!!mus.cache[k]||MZW.raw.has(k); }
+function mzWAsk(k,kind,m){ if(MZW.st<1||mzWHas(k)||MZW.ask.has(k)) return; MZW.ask.set(k,performance.now()); try{ MZW.w.postMessage([k,kind,m]); }catch(e){ mzWFail(); } }
+const mzT=(kind,m)=>[kind+m,kind,m], mzN=n=>['K|'+n,'K',n];
+function mzNeed(L,fn){ fn.need=L.map(a=>a[0]); for(const a of L) mzWAsk(a[0],a[1],a[2]); return fn; }
+function mzJobOk(j){ return (!j.ok||j.ok())&&(MZW.st<1||!j.need||j.need.every(mzWHas)); }
+function mzSil(){ if(!MZW.sil||MZW.silc!==AC){ MZW.sil=AC.createBuffer(1,64,MZ_SR); MZW.silc=AC; } return MZW.sil; }
 // ---------- 버퍼 굽기 (작업 대기열: 틱마다 몇 ms 씩) ----------
-function mzPrep(m,front){ if(mus.prepped[m]) return; mus.prepped[m]=1; const S=mzCompile(mzSong(m)), J=[];
-  if(m==='warheli'){ J.push(()=>mzToneBuf('distL',40)); for(let n=38;n<=51;n++) J.push(()=>mzToneBuf('dist',n)); }
-  if(m==='tank'){ J.push(()=>mzToneBuf('distL',26)); for(let n=24;n<=43;n++) J.push(()=>mzToneBuf('dist',n)); }
-  if(S.perc){ for(const p of S.perc) for(const n of [p[0],p[0]+'O',p[0]+'M']) if(MZ_KIT[n]) J.push(()=>mzK(n)); for(const vr of S.perc.some(p=>p[2])?[0,1]:[0]) S.perc.forEach((p,k)=>J.push(()=>mzLoopBuf(S,vr,k+1))); }
-  if(S.pre) for(const [k,v] of S.pre){ for(const m of v) J.push(()=>mzToneBuf(k,m)); J.push(()=>mzChordBuf(k,v)); }
-  if(S.play) for(const n of ['swell','boom','wave','wind']) J.push(()=>{ const k='k'+n; if(!mus.cache[k]) mus.cache[k]=mzToBuf(mzK(n)); });
+function mzPrep(m,front){ if(mus.prepped[m]) return; mzWInit(); (mus.ready||(mus.ready={}))[m]=0; mus.prepped[m]=1; const S=mzCompile(mzSong(m)), J=[];
+  if(m==='warheli'){ J.push(mzNeed([mzT('distL',40)],()=>mzToneBuf('distL',40))); for(let n=38;n<=51;n++) J.push(mzNeed([mzT('dist',n)],()=>mzToneBuf('dist',n))); }
+  if(m==='tank'){ J.push(mzNeed([mzT('distL',26)],()=>mzToneBuf('distL',26))); for(let n=24;n<=43;n++) J.push(mzNeed([mzT('dist',n)],()=>mzToneBuf('dist',n))); }
+  if(S.perc){ for(const p of S.perc) for(const n of [p[0],p[0]+'O',p[0]+'M']) if(MZ_KIT[n]) J.push(mzNeed([mzN(n)],()=>mzK(n))); for(const vr of S.perc.some(p=>p[2])?[0,1]:[0]) S.perc.forEach((p,k)=>J.push(mzNeed(S.perc.flatMap(p=>[p[0],p[0]+'O',p[0]+'M']).filter(n=>MZ_KIT[n]).map(mzN),()=>mzLoopBuf(S,vr,k+1)))); }
+  if(S.pre) for(const [k,v] of S.pre){ for(const m of v) J.push(mzNeed([mzT(k,m)],()=>mzToneBuf(k,m))); J.push(mzNeed(v.map(m=>mzT(k,m)),()=>mzChordBuf(k,v))); }
+  if(S.play) for(const n of ['swell','boom','wave','wind']) J.push(mzNeed(MZ_KIT[n]?[mzN(n)]:[],()=>{ const k='k'+n; if(!mus.cache[k]) mus.cache[k]=mzToBuf(mzK(n)); }));
   const BK={vibe:1,celesta:1,rhodes:1};
-  if(S._m) for(const kind of [S.lead,S.lead2]) if(BK[kind]){ const ns={}; for(const n of S._m) if(n) ns[n[0]+(S.lt||0)]=1; for(const m in ns) J.push(()=>mzToneBuf(kind,+m)); }
+  if(S._m) for(const kind of [S.lead,S.lead2]) if(BK[kind]){ const ns={}; for(const n of S._m) if(n) ns[n[0]+(S.lt||0)]=1; for(const m in ns) J.push(mzNeed([mzT(kind,+m)],()=>mzToneBuf(kind,+m))); }
   const seen={}; for(let i=0;i<S._L;i++){ const c=S._h[i]; if(seen[c.id]) continue; seen[c.id]=1;
-    const ch=(kind,v)=>{ for(const m of v) J.push(()=>mzToneBuf(kind,m)); J.push(()=>mzChordBuf(kind,v)); };
+    const ch=(kind,v)=>{ for(const m of v) J.push(mzNeed([mzT(kind,m)],()=>mzToneBuf(kind,m))); J.push(mzNeed(v.map(m=>mzT(kind,m)),()=>mzChordBuf(kind,v))); };
     if(S.gpat) ch(S.gkind,c.v); if(S.kkind) ch(S.kkind,c.v.map(x=>x+(S.kup||0)));
-    J.push(()=>mzToneBuf('bass',c.b)); J.push(()=>mzToneBuf('bass',c.f));
-    for(const [A,kind] of [[S.arp,S.akind],[S.arp2,S.akind2]]) if(A) for(const p of A){ const m=p[1]==='B'?c.b:p[1]==='F'?c.f:c.v[p[1]%c.v.length]+(p[4]||0); if(m<=100) J.push(()=>mzToneBuf(kind,m)); } }
+    J.push(mzNeed([mzT('bass',c.b)],()=>mzToneBuf('bass',c.b))); J.push(mzNeed([mzT('bass',c.f)],()=>mzToneBuf('bass',c.f)));
+    for(const [A,kind] of [[S.arp,S.akind],[S.arp2,S.akind2]]) if(A) for(const p of A){ const m=p[1]==='B'?c.b:p[1]==='F'?c.f:c.v[p[1]%c.v.length]+(p[4]||0); if(m<=100) J.push(mzNeed([mzT(kind,m)],()=>mzToneBuf(kind,m))); } }
+  { for(const j of J) j.song=m; const end=()=>{ mus.ready[m]=1; }; end.ok=()=>!mus.jobs.some(j=>j!==end&&j.song===m); J.push(end); }   /* 이 곡에 필요한 소리가 다 모였을 때 켜지는 표시 */
   if(front) mus.jobs=J.concat(mus.jobs); else mus.jobs=mus.jobs.concat(J); }
-function mzJobs(ms){ const t0=performance.now(); let n=0; while(mus.jobs.length&&(performance.now()-t0<ms||n===0)){ mus.jobs.shift()(); n++; }
+function mzJobs(ms){ const t0=performance.now(); let n=0; MZW.job++; try{ while(mus.jobs.length&&(performance.now()-t0<ms||n===0)){ let i=0; if(MZW.st>0){ i=mus.jobs.findIndex(mzJobOk); if(i<0){ for(const t of MZW.ask.values()) if(t0-t>9000){ mzWFail(); break; } if(MZW.st>0) return; i=0; } } mus.jobs.splice(i,1)[0](); n++; } } finally{ MZW.job--; }
   if(!mus.jobs.length){ let all=true; for(const m of ['boss','heavy','gang','casino','duty','fly','dead','boss2','march','brig']) if(!mus.prepped[m]){ mzPrep(m); all=false; break; } if(all) mus.allPrepped=true; } }
 function mzToBuf(a,sr){ const b=AC.createBuffer(1,a.length,sr||MZ_SR); b.getChannelData(0).set(a); return b; }
-function mzToneBuf(kind,m){ const k=kind+m; if(mus.cache[k]) return mus.cache[k]; let a=mzTone(kind,m);
+function mzToneBuf(kind,m){ const k=kind+m; if(mus.cache[k]) return mus.cache[k]; let a=MZW.raw.get(k); if(a) MZW.raw.delete(k); else { if(MZW.st>0&&!MZW.job){ MZW.miss++; mzWAsk(k,kind,m); return mzSil(); }   /* 연주 중에 없는 음: 멈춰서 만들지 않고 일꾼에게 맡기고 이번만 쉼 */ a=mzTone(kind,m); }
   if(kind==='bass'){ const h=new Float32Array(a.length>>1); for(let i=0;i<h.length;i++) h[i]=0.5*(a[2*i]+a[2*i+1]); return (mus.cache[k]=mzToBuf(h,MZ_SR/2)); }   // 베이스는 12kHz로 저장 (메모리 절반)
   if(kind==='gtr') for(let i=a.length-2400;i<a.length;i++) a[i]*=(a.length-i)/2400;
   return (mus.cache[k]=mzToBuf(a)); }
-function mzChordBuf(kind,v){ const k=kind+v.join(','); if(mus.cache[k]) return mus.cache[k];
+function mzChordBuf(kind,v){ const k=kind+v.join(','); if(mus.cache[k]) return mus.cache[k]; if(MZW.st>0&&!MZW.job&&!v.every(m=>mzWHas(kind+m))){ MZW.miss++; for(const m of v) mzWAsk(kind+m,kind,m); return mzSil(); }
   const sp=kind==='gtr'?0.007:kind==='gtrM'?0.004:kind==='rhodes'?0.004:0.002, mx=Math.floor((kind==='gtr'?0.9:9)*MZ_SR), arrs=v.map(m=>{ const a=mzToneBuf(kind,m).getChannelData(0); return a.length>mx?a.subarray(0,mx):a; }), len=Math.max(...arrs.map(a=>a.length))+Math.ceil(sp*v.length*MZ_SR);
   const out=new Float32Array(len); arrs.forEach((a,j)=>mzAdd(out,a,0.55,Math.floor(j*sp*MZ_SR*(0.8+Math.random()*0.4)))); if(kind==='gtr') for(let i=Math.max(0,len-2400);i<len;i++) out[i]*=(len-i)/2400;
   return (mus.cache[k]=mzToBuf(out)); }
 // 타악기 한 사이클 굽기 (스테레오). 변주 0 = 기본, 1 = 필인
-function mzLoopBuf(S,vr,upto){ if(S._lp[vr]) return S._lp[vr]; upto=upto==null?S.perc.length:upto;   // upto: 몇 번째 악기까지 섞을지 (작업을 잘게 나눔)
+function mzLoopBuf(S,vr,upto){ if(S._lp[vr]) return S._lp[vr]; if(MZW.st>0&&!MZW.job){ let ok=true; for(const p of S.perc) for(const n of [p[0],p[0]+'O',p[0]+'M']) if(MZ_KIT[n]&&!mzWHas('K|'+n)){ ok=false; mzWAsk('K|'+n,'K',n); } if(!ok){ MZW.miss++; return mzSil(); } } upto=upto==null?S.perc.length:upto;   // upto: 몇 번째 악기까지 섞을지 (작업을 잘게 나눔)
   let w=S._lw&&S._lw[vr]; if(!w){
   const tail=Math.max(0.1,...S.perc.map(p=>Math.max(...[p[0],p[0]+'O',p[0]+'M'].map(n=>MZ_KIT[n]?mzK(n).length:0))))/MZ_SR, spb=60/S.bpm/(S.div||4), len=Math.ceil((16*spb+tail+0.05)*MZ_SR);
     w=(S._lw=S._lw||[])[vr]={b:AC.createBuffer(2,len,MZ_SR),n:0,spb}; }
@@ -4224,7 +4242,7 @@ function mzBassNote(S,i,kind,bar){ const c=S._h[i], k0=kind[0], fb=kind[1];
 function musicStep(S,st,bar,t,spb){
   mzCompile(S); const B=mus.bus, L=S._L, g=bar*16+st, i=g%L, tt=t+(S.feel?S.feel[st%S.feel.length]*spb:0), c=S._h[i], pass=Math.floor(g/L);
   if(st===0&&S.perc){ const vr=S.vari?S.vari(bar):(bar%(S.fillN||4)===(S.fillN||4)-1?1:0), buf=mzLoopBuf(S,vr);   // 타악기: 사이클당 소스 1개
-    const s=AC.createBufferSource(); s.buffer=buf; const lg=AC.createGain(); s.connect(lg); lg.connect(B.drum); s.start(t); s.stop(t+buf.duration); mus.loop={s,g:lg}; }
+    const s=AC.createBufferSource(); s.buffer=buf; const lg=AC.createGain(); s.connect(lg); lg.connect(B.drum); { const l=AC.currentTime-t; if(l>0.02&&l<buf.duration) s.start(t+l,l); else s.start(t); } s.stop(t+buf.duration); mus.loop={s,g:lg}; }
   if(S._hs[i]&&S.padV) mzPad(t,S,c,S._hl[i]*spb);
   let e;
   if(S._g&&(e=S._g[st])) for(const p of e){ const cc=mzAnt(S,i); mzPlay(mzChordBuf(S.gkind,cc.v),tt+Math.random()*0.006,S.gv*p[2]*(0.9+Math.random()*0.2),p[1]*spb,B.gtr,0.04); }
@@ -14839,7 +14857,7 @@ if(touchDetect()) touchEnable();   /* 📱 터치 기기 감지 (전체 화면·
 if(TOUCH.on) a2hsCheck();
 if(typeof addEventListener==='function') addEventListener('resize',()=>{ TOUCH.sa=null; });
 // ================== 📱 FIX19 (78~88 · 모바일 2차) ==================
-const GAME_VER='b41';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
+const GAME_VER='b41.1';   /* 85: 판 번호 — 출시마다 감독이 바꿈 · 타이틀 구석 · 일시정지에 표시 */
 /* 78: 탭 영역 등록부 — 메뉴·안내를 그릴 때 화면 사각형을 넣고(프레임마다 개수만 0으로 · 객체 재사용) 탭하면 그 동작 */
 const TAPR=[]; let TAPN=0;
 function tapReg(x,y,w,h,fn){ if(!TOUCH.on) return; let r=TAPR[TAPN]; if(!r){ r={x:0,y:0,w:0,h:0,fn:null}; TAPR[TAPN]=r; } r.x=x; r.y=y; r.w=w; r.h=h; r.fn=fn; TAPN++; }
@@ -15006,7 +15024,7 @@ verCheck();
 /* ⚡ FIX17: 글자 미리 굽기 — 한글·한자·가나·이모지를 처음 그릴 때 글꼴 찾기·글자 그리기에 수~수십 ms가 걸려 대사·자막·기합이 처음 뜰 때 멈칫하던 것
    → 게임에 들어 있는 글자를 자주 쓰는 순서로, 화면 밖 작은 캔버스에 프레임마다 조금씩(시작 화면에선 넉넉히) 미리 그려 둠. 게임 화면에는 아무것도 안 그림 */
 const GLYW={st:0,src:'',i:0,cnt:null,q:[],qi:0,g:null};
-function glyphWarm(){ const W=GLYW; if(W.st>=9) return;
+function glyphWarm(){ const W=GLYW; if(W.st>=9||TOUCH.on&&state==='play'&&!paused) return;   /* 📱 b41.1: 휴대폰은 시작 화면·멈춤 때만 */
   const now=()=>performance.now(), t0=now(), calm=state!=='play'||paused, bud=calm?6:1.2;
   if(W.st===0){ if(typeof document==='undefined'||!document.scripts||!document.createElement){ W.st=9; return; } let b=''; for(const sc of document.scripts){ const x=sc.text||''; if(x.length>b.length) b=x; } W.src=b; W.cnt=new Map(); W.st=b?1:9; return; }
   if(W.st===1){ const S=W.src, M=W.cnt, e=Math.min(S.length,W.i+(calm?400000:40000)); for(let k=W.i;k<e;k++){ const c=S.charCodeAt(k); if(c<0x2000) continue; let ch=S[k]; if(c>=0xD800&&c<0xDC00){ ch=S.substr(k,2); k++; } M.set(ch,(M.get(ch)||0)+1); } W.i=e; if(e<S.length) return;
