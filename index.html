@@ -15105,7 +15105,7 @@ verCheck();
 /* ⚡ FIX17: 글자 미리 굽기 — 한글·한자·가나·이모지를 처음 그릴 때 글꼴 찾기·글자 그리기에 수~수십 ms가 걸려 대사·자막·기합이 처음 뜰 때 멈칫하던 것
    → 게임에 들어 있는 글자를 자주 쓰는 순서로, 화면 밖 작은 캔버스에 프레임마다 조금씩(시작 화면에선 넉넉히) 미리 그려 둠. 게임 화면에는 아무것도 안 그림 */
 const GLYW={st:0,src:'',i:0,cnt:null,q:[],qi:0,g:null};
-function glyphWarm(){ const W=GLYW; if(W.st>=9||TOUCH.on&&state==='play'&&!paused) return;   /* 📱 b41.1: 휴대폰은 시작 화면·멈춤 때만 */
+function glyphWarm(){ const W=GLYW; if(W.st>=9||state==='play'&&!paused) return;   /* b42.2: PC도 시작 화면·멈춤 때만 — 실제 PC에서 한 번에 8~60ms가 걸려 시작 뒤 몇 초가 20fps로 끊겼음 */
   const now=()=>performance.now(), t0=now(), calm=state!=='play'||paused, bud=calm?6:1.2;
   if(W.st===0){ if(typeof document==='undefined'||!document.scripts||!document.createElement){ W.st=9; return; } let b=''; for(const sc of document.scripts){ const x=sc.text||''; if(x.length>b.length) b=x; } W.src=b; W.cnt=new Map(); W.st=b?1:9; return; }
   if(W.st===1){ const S=W.src, M=W.cnt, e=Math.min(S.length,W.i+(calm?400000:40000)); for(let k=W.i;k<e;k++){ const c=S.charCodeAt(k); if(c<0x2000) continue; let ch=S[k]; if(c>=0xD800&&c<0xDC00){ ch=S.substr(k,2); k++; } M.set(ch,(M.get(ch)||0)+1); } W.i=e; if(e<S.length) return;
