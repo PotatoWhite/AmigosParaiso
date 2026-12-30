@@ -11170,7 +11170,7 @@ function draw(){ if(SET&&state==='play'){ setDraw(); return; }
     HPV={x:CAMX+sx,y:CAMY+sy,nx:SPLIT_N.nx,ny:SPLIT_N.ny}; }
   const tx0=Math.max(0,Math.floor(x0/T)), tx1=Math.min(N-1,Math.floor(x1/T)), ty0=Math.max(0,Math.floor(y0/T)), ty1=Math.min(NY-1,Math.floor(y1/T));
   drawDesert(x0,x1,y0,y1); drawSideSea(x0,x1,y0,y1); try{ drawOffRail(x0,x1,y0,y1); if(GX2.on){ artTunnel(x0,x1,y0,y1); artWadi(x0,x1,y0,y1); } drawCollLot(x0,x1,y0,y1); drawDesertTown(x0,x1,y0,y1); }catch(e){ reportErr(e,'b5off'); } drawMirages(x0,x1,y0,y1); drawOcean(x0,x1,y0,y1); if(GX2.on&&(artSeaVis(tx0,tx1,ty0,ty1)||y1>(OS+6)*T||x0<0&&y1>WSEA*T||x1>N*T&&y1>ESEA*T)) artWater(x0,x1,Math.max(y0,0),y1,tx0,tx1,ty0,ty1);
-  { const c=player.car, sp=c&&!c.air?Math.hypot(c.vx,c.vy):0; if(TOUCH.on&&!twoP&&GX2.on&&!(c&&c.air)&&pnOK()&&artSun().night<.02) DRV_FAR=true; else if(!c||c.air||twoP) DRV_FAR=false; else if(sp>DRV_FAR_ON) DRV_FAR=true; else if(sp<DRV_FAR_OFF) DRV_FAR=false; }   /* 🚗 b32: 빠르게 달릴 땐 땅+건물+지붕+소품을 합친 조각 그림으로 (그리기 명령 수↓) */
+  { const c=player.car, sp=c&&!c.air?Math.hypot(c.vx,c.vy):0; if(TOUCH.on&&!twoP&&GX2.on&&!(c&&c.air)&&typeof pnOK==='function'&&pnOK()&&artSun().night<.02) DRV_FAR=true; else if(!c||c.air||twoP) DRV_FAR=false; else if(sp>DRV_FAR_ON) DRV_FAR=true; else if(sp<DRV_FAR_OFF) DRV_FAR=false; }   /* 🚗 b32: 빠르게 달릴 땐 땅+건물+지붕+소품을 합친 조각 그림으로 (그리기 명령 수↓) */
   if(GX2.on){ GX2.t0=performance.now(); artMem(); artBakeTick(tx0,tx1,ty0,ty1,0); }
   const far=(LOD_FAR||DRV_FAR)&&LSN_ON&&drawFarChunks(tx0,tx1,ty0,ty1); FAR_NOGYM=far;   /* ⚡ 높이 날 때: 땅+건물+지붕+가로등+소품을 한 장으로 합친 조각 그림 → 그리기 명령 수가 크게 줄어듦 */
   if(!far) drawGround(tx0,tx1,ty0,ty1); drawBayWaves(x0,x1,y0,y1); drawSeaLife(x0,x1,y0,y1);
