@@ -10395,10 +10395,10 @@ function artUmb(p){ const x=p.x, y=p.y-31; ctx.strokeStyle='#4a3a30'; ctx.lineWi
 function artTip(P){ const c=Math.cos(P.a||0), s=Math.sin(P.a||0); return {x:P.x+c*15-s*8.6,y:P.y+(s*15+c*8.6)*.86-28}; }
 
 /* ---------- 시민 그림 저장: 사람마다 방향 16 × 걸음 8 + 서 있기, 쓴 지 오래된 사람부터 버림 ---------- */
-const GPL=[]; let GPN=0; function artPedFree(p){ const S=p.gs; if(!S) return; for(const c of S.f) if(c){ artUnq(c); c.width=c.height=0; GPN--; } p.gs=null; const i=GPL.indexOf(p); if(i>=0) GPL.splice(i,1); }
-function artPedC(p,y,look){ if(PLOD||LOD_FAR){ drawPerson(p.x,y,p.a,p.color,p.skin,p.walk,false,look); return; } look=look||PLAYER_LOOK; const K=TOUCH.on?1.5:2, w=p.walk||0; let S=p.gs; if(!S||S.l!==look||S.c!==p.color||S.k!==K){ artPedFree(p); S=p.gs={l:look,c:p.color,k:K,f:[],w,t:-9,u:0}; GPL.push(p); } if(S.w!==w){ S.w=w; S.t=time; } S.u=FRAMEN; const mv=time-S.t<.12, d=((Math.round(p.a/.392699)%16)+16)%16, rn=p.flee>0?1:0, N8=TOUCH.on||rn||!!player.car, NP=N8?8:12, st=6.283185/NP, ph=mv?1+((Math.round(w*.15/st)%NP)+NP)%NP:0, id=d*32+ph+(mv&&N8?rn?21:12:0); let c=S.f[id]; if(!c&&GX2.pbF!==FRAMEN){ GX2.pbF=FRAMEN; GX2.pbN=0; }
-  if(!c&&GX2.pbN>=(player.car?2:4)){ for(let i=d*32;i<d*32+32&&!c;i++) c=S.f[i]; }   /* 한 프레임에 넷까지만 새로 그리고, 넘치면 같은 방향의 다른 걸음으로 */
-  if(!c){ GX2.pbN++; c=S.f[id]=artCv(44*K,62*K); GPN++; const g=c.getContext('2d'), pc=ctx; g.scale(K,K); g.translate(22,50); ctx=g; const o=look._w, t=look._t, m=look._mv; look._mv=mv?1+rn:0; look._w=mv?(ph-1)*st/.15:w; look._t=mv?time:-9; try{ artPerson(0,0,d*.392699,p.color,p.skin,mv?(ph-1)*st/.15:w,false,look); } finally{ ctx=pc; look._w=o; look._t=t; look._mv=m; } const mx=TOUCH.on?140:560; while(GPN>mx&&GPL.length>1){ let b=null; for(const q of GPL) if(q!==p&&(!b||q.gs.u<b.gs.u)) b=q; if(!b||b.gs.u===FRAMEN) break; artPedFree(b); } }
+const GPL=[], GPOOL=[]; let GPN=0; function artPedFree(p){ const S=p.gs; if(!S) return; for(const c of S.f) if(c){ if(GPOOL.length<90) GPOOL.push(c); else { artUnq(c); c.width=c.height=0; } GPN--; } p.gs=null; const i=GPL.indexOf(p); if(i>=0) GPL.splice(i,1); }
+function artPedC(p,y,look){ if(PLOD||LOD_FAR){ drawPerson(p.x,y,p.a,p.color,p.skin,p.walk,false,look); return; } look=look||PLAYER_LOOK; const K=TOUCH.on?1.5:2, w=p.walk||0; let S=p.gs; if(!S||S.l!==look||S.c!==p.color||S.k!==K){ artPedFree(p); S=p.gs={l:look,c:p.color,k:K,f:[],w,t:-9,u:0}; GPL.push(p); } if(S.w!==w){ S.w=w; S.t=time; } S.u=FRAMEN; const mv=time-S.t<.12, d=((Math.round(p.a/.392699)%16)+16)%16, rn=p.flee>0?1:0, N8=TOUCH.on||rn||!!player.car, NP=TOUCH.on?6:N8?8:12, st=6.283185/NP, ph=mv?1+((Math.round(w*.15/st)%NP)+NP)%NP:0, id=d*32+ph+(mv&&N8?rn?21:12:0); let c=S.f[id]; if(!c&&GX2.pbF!==FRAMEN){ GX2.pbF=FRAMEN; GX2.pbN=0; }
+  if(!c&&GX2.pbN>=(TOUCH.on?2:player.car?2:4)){ for(let i=d*32;i<d*32+32&&!c;i++) c=S.f[i]; }   /* 한 프레임에 넷까지만 새로 그리고, 넘치면 같은 방향의 다른 걸음으로 */
+  if(!c){ GX2.pbN++; { const W=Math.round(44*K), H=Math.round(62*K); while((c=GPOOL.pop())&&(c.width!==W||c.height!==H)){ artUnq(c); c.width=c.height=0; } if(!c) c=artCv(44*K,62*K); S.f[id]=c; } GPN++; const g=c.getContext('2d'), pc=ctx; g.setTransform(1,0,0,1,0,0); g.globalAlpha=1; g.globalCompositeOperation='source-over'; g.clearRect(0,0,c.width,c.height); g.setTransform(K,0,0,K,22*K,50*K); ctx=g; const o=look._w, t=look._t, m=look._mv; look._mv=mv?1+rn:0; look._w=mv?(ph-1)*st/.15:w; look._t=mv?time:-9; try{ artPerson(0,0,d*.392699,p.color,p.skin,mv?(ph-1)*st/.15:w,false,look); } finally{ ctx=pc; look._w=o; look._t=t; look._mv=m; } const mx=TOUCH.on?360:560; while(GPN>mx&&GPL.length>1){ let b=null; for(const q of GPL) if(q!==p&&(!b||q.gs.u<b.gs.u)) b=q; if(!b||b.gs.u===FRAMEN) break; artPedFree(b); } }
   artPut(c,0,c.width,c.height,p.x-22,y-50,44,62); }
 /* ================== 🏘️ 나머지 건물 전부 (묶음 ③) ==================
    규칙: 자기 칸 안에서 위=지붕, 아래=남쪽 벽. 바닥 조각에 한 번만 구움. XB = 목록(BLDS)에 없는 특별 건물 */
@@ -11170,7 +11170,7 @@ function draw(){ if(SET&&state==='play'){ setDraw(); return; }
     HPV={x:CAMX+sx,y:CAMY+sy,nx:SPLIT_N.nx,ny:SPLIT_N.ny}; }
   const tx0=Math.max(0,Math.floor(x0/T)), tx1=Math.min(N-1,Math.floor(x1/T)), ty0=Math.max(0,Math.floor(y0/T)), ty1=Math.min(NY-1,Math.floor(y1/T));
   drawDesert(x0,x1,y0,y1); drawSideSea(x0,x1,y0,y1); try{ drawOffRail(x0,x1,y0,y1); if(GX2.on){ artTunnel(x0,x1,y0,y1); artWadi(x0,x1,y0,y1); } drawCollLot(x0,x1,y0,y1); drawDesertTown(x0,x1,y0,y1); }catch(e){ reportErr(e,'b5off'); } drawMirages(x0,x1,y0,y1); drawOcean(x0,x1,y0,y1); if(GX2.on&&(artSeaVis(tx0,tx1,ty0,ty1)||y1>(OS+6)*T||x0<0&&y1>WSEA*T||x1>N*T&&y1>ESEA*T)) artWater(x0,x1,Math.max(y0,0),y1,tx0,tx1,ty0,ty1);
-  { const c=player.car, sp=c&&!c.air?Math.hypot(c.vx,c.vy):0; if(!c||c.air||twoP) DRV_FAR=false; else if(sp>DRV_FAR_ON) DRV_FAR=true; else if(sp<DRV_FAR_OFF) DRV_FAR=false; }   /* 🚗 b32: 빠르게 달릴 땐 땅+건물+지붕+소품을 합친 조각 그림으로 (그리기 명령 수↓) */
+  { const c=player.car, sp=c&&!c.air?Math.hypot(c.vx,c.vy):0; if(TOUCH.on&&!twoP&&GX2.on&&!(c&&c.air)&&pnOK()&&artSun().night<.02) DRV_FAR=true; else if(!c||c.air||twoP) DRV_FAR=false; else if(sp>DRV_FAR_ON) DRV_FAR=true; else if(sp<DRV_FAR_OFF) DRV_FAR=false; }   /* 🚗 b32: 빠르게 달릴 땐 땅+건물+지붕+소품을 합친 조각 그림으로 (그리기 명령 수↓) */
   if(GX2.on){ GX2.t0=performance.now(); artMem(); artBakeTick(tx0,tx1,ty0,ty1,0); }
   const far=(LOD_FAR||DRV_FAR)&&LSN_ON&&drawFarChunks(tx0,tx1,ty0,ty1); FAR_NOGYM=far;   /* ⚡ 높이 날 때: 땅+건물+지붕+가로등+소품을 한 장으로 합친 조각 그림 → 그리기 명령 수가 크게 줄어듦 */
   if(!far) drawGround(tx0,tx1,ty0,ty1); drawBayWaves(x0,x1,y0,y1); drawSeaLife(x0,x1,y0,y1);
@@ -14974,17 +14974,19 @@ function autoPause(){ try{ if(state==='play'&&!paused&&canPause()){ setPause(tru
 if(typeof document!=='undefined'&&document.addEventListener){ document.addEventListener('visibilitychange',()=>{ if(document.hidden) autoPause(); }); }
 if(typeof addEventListener==='function'){ addEventListener('pagehide',autoPause); addEventListener('blur',()=>{ if(TOUCH.on) autoPause(); }); }
 /* 82: 화질 — 자동(모바일 기본) · 높음(데스크톱 기본 = 예전 그대로) · 낮음 · 30 FPS 제한 */
-const QUAL={q:'high',f30:0,lvl:0,acc:0,n:0,slowT:0,goodT:0,auto30:false,prev:0,last30:0};
+const QUAL={need:15000,upAt:-1e9,q:'high',f30:0,lvl:0,acc:0,n:0,slowT:0,goodT:0,auto30:false,prev:0,last30:0};
 try{ const o=JSON.parse(localStorage.getItem('miniGTA2D_q')||'null'); if(o){ if(['auto','high','low'].indexOf(o.q)>=0) QUAL.q=o.q; QUAL.f30=o.f30?1:0; QUAL.set=1; } }catch(e){}
 function qualSave(){ try{ localStorage.setItem('miniGTA2D_q',JSON.stringify({q:QUAL.q,f30:QUAL.f30})); }catch(e){} }
 function qualCaps(){ const base=TOUCH.on?1.5:2; if(QUAL.q==='low') return 1; if(QUAL.q==='auto') return [base,Math.min(base,1.25),1,1][QUAL.lvl]; return base; }
 function qualApply(){ if(twoP) return; const c=qualCaps(); if(c!==DPR_CAP){ DPR_CAP=c; try{ resize(); }catch(e){} } }
 function fps30On(){ return QUAL.f30===1||QUAL.auto30; }
-function qualTick(now){ const iv=QUAL.prev?now-QUAL.prev:16; QUAL.prev=now; if(!(iv>0&&iv<250)) return; if(QUAL.q==='low'){ FX=0; return; } if(QUAL.q!=='auto'||state!=='play'||paused) return;
+function qualTick(now){ const iv=QUAL.prev?now-QUAL.prev:16; QUAL.prev=now; if(!(iv>0&&iv<1200)) return; if(QUAL.q==='low'){ FX=0; return; } if(QUAL.q!=='auto'||state!=='play'||paused) return;
   const target=fps30On()?36:22; if(iv>target){ QUAL.slowT+=iv; QUAL.goodT=Math.max(0,QUAL.goodT-iv); } else { QUAL.goodT+=iv; QUAL.slowT=Math.max(0,QUAL.slowT-iv*0.5); }
-  if(QUAL.slowT>3000){ QUAL.slowT=0; QUAL.goodT=0; if(QUAL.lvl<3){ QUAL.lvl++; if(QUAL.lvl>=2) FX=Math.min(FX,QUAL.lvl>=3?0:1); if(QUAL.lvl>=3&&TOUCH.on&&!QUAL.set) QUAL.auto30=true; qualApply(); } }
-  else if(QUAL.goodT>8000){ QUAL.goodT=0; if(QUAL.lvl>0){ QUAL.lvl--; if(QUAL.lvl<3) QUAL.auto30=false; qualApply(); } } }
-if(TOUCH.on&&!QUAL.set) QUAL.q='auto';
+  if(QUAL.slowT>2200){ QUAL.slowT=0; QUAL.goodT=0; if(QUAL.lvl<3){ if(now-QUAL.upAt<40000) QUAL.need=Math.min(9e8,QUAL.need*4); QUAL.lvl++; qualKeep(); if(QUAL.lvl>=2) FX=Math.min(FX,QUAL.lvl>=3?0:1); if(QUAL.lvl>=3&&TOUCH.on&&!QUAL.set) QUAL.auto30=true; qualApply(); } }
+  else if(QUAL.goodT>QUAL.need){ QUAL.goodT=0; if(QUAL.lvl>0){ QUAL.lvl--; QUAL.upAt=now; qualKeep(); if(QUAL.lvl<2&&FX<2&&!QUAL.fx0) FX=2; if(QUAL.lvl<3) QUAL.auto30=false; qualApply(); } } }
+/* 📱 b41.1: 올렸다가 곧 다시 느려지면 다음엔 네 배 오래 지켜본 뒤 올림(화질이 오르락내리락하며 멈칫하던 것) · 찾은 단계를 기억해 다음 판은 처음부터 알맞게 */
+function qualKeep(){ try{ localStorage.setItem('miniGTA2D_ql',String(QUAL.lvl)); }catch(e){} }
+if(TOUCH.on&&!QUAL.set){ QUAL.q='auto'; try{ const v=+localStorage.getItem('miniGTA2D_ql'); if(v>0&&v<=3){ QUAL.lvl=v; if(v>=2) FX=Math.min(FX,v>=3?0:1); if(v>=3) QUAL.auto30=true; qualApply(); } }catch(e){} }
 /* 83: 그 언어 목소리가 없으면 말하지 않고 자막만 (오류·긴 기다림 없음) */
 var VOX_OK=false; (function(){ try{ const S=window.speechSynthesis; if(!S||!S.speak||S.__fx19) return; S.__fx19=1; const sp=S.speak.bind(S);
   const chk=()=>{ try{ if((S.getVoices()||[]).length) VOX_OK=true; }catch(e){} }; chk(); if(S.addEventListener) S.addEventListener('voiceschanged',chk);
