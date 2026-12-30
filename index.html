@@ -5487,7 +5487,7 @@ function inInteract(){ if(player.act) return false; if(player.car) return inMark
 // 🧭 모든 가게·창구 메뉴를 같은 방식으로: 위아래로 고르고 버튼 하나로 실행 (컨트롤러 십자키+A · 키보드 ↑↓+Enter/Space · 방향키쪽 [ ]+/ · 숫자키·클릭도 그대로)
 function uiPanel(){ if(state!=='play'||player.act) return null;
   if(atCheckpoint()) return {id:1,n:gateOptions().length, ok:i=>gateAnswer(i)};
-  if(inGarageMenu()) return {id:2,n:2, ok:i=>i===1?repairCar():healMercs()};
+  if(inGarageMenu()&&!qGarage()) return {id:2,n:2, ok:i=>i===1?repairCar():healMercs()};
   if(inMarketSell()) return {id:3,n:1, ok:()=>sellCar()};
   if(atDepot()) return {id:4,n:3, job:true, ok:i=>acceptJob(i)};
   if(inCollBay()) return {id:13,n:1, ok:()=>collStore()};
@@ -14737,14 +14737,15 @@ function touchStart(e){ if(e.cancelable) e.preventDefault(); touchEnable(); LAST
     if(!touchPlayable()){ F.kind='menu'; F.ly=y; F.scr=false; TOUCH.fingers.set(t.identifier,F); continue; }   /* 78: 메뉴는 손을 뗄 때 그 항목 선택 (끌면 스크롤) */
     touchLayout(); const b=touchHit(x,y);
     if(b){ F.kind='btn'; F.b=b.id; TOUCH.fingers.set(t.identifier,F); if(b.tap) touchTap(b); else { TOUCH.btn[b.id]=true; touchVib(12); if(b.aim){ F.aim=true; F.bx=b.x; F.by=b.y; F.br=b.r; F.drag=false; F.cancel=false; F.ax=0; F.ay=0; F.m=0; TOUCH.aimF=F; TOUCH.aimRel=null; } } continue; }   /* 공격은 누르는 순간 바로 (탭 = 자동 조준) */
-    if(shopButtons&&shopButtons.length){ const ux=(x-HUD_OX)/HUD_U, uy=(y-HUD_OY)/HUD_U; if(shopButtons.some(q=>ux>=q.x&&ux<=q.x+q.w&&uy>=q.y&&uy<=q.y+q.h)){ F.kind='mouse'; TOUCH.fingers.set(t.identifier,F); touchSynth('mousedown',x,y); touchSynth('mouseup',x,y); F.kind='none'; continue; } }
-    { const R=tapHit(x,y); if(R){ touchVib(12); TOUCH.flash={x,y,t:performance.now()}; R.fn(); TOUCH.fingers.set(t.identifier,F); continue; } }   /* 78: 안내(타기·향·승단) 자체를 탭 */
+    /* b42: 조이스틱 쪽 반에 안내 상자가 깔려도 걸을 수 있게 — 끌면 조이스틱, 톡 치고 떼면 그 상자 */ const stkHalf=(TOUCH.hand===1?x>innerWidth*0.5:x<innerWidth*0.5)&&!TOUCH.stick&&!player.act&&y>=(TOUCH.sa?TOUCH.sa.t:0)+MOB_TOP+2;
+    if(shopButtons&&shopButtons.length){ const ux=(x-HUD_OX)/HUD_U, uy=(y-HUD_OY)/HUD_U; if(shopButtons.some(q=>ux>=q.x&&ux<=q.x+q.w&&uy>=q.y&&uy<=q.y+q.h)){ if(stkHalf) F.tp=()=>{ touchSynth('mousedown',x,y); touchSynth('mouseup',x,y); }; else { F.kind='mouse'; TOUCH.fingers.set(t.identifier,F); touchSynth('mousedown',x,y); touchSynth('mouseup',x,y); F.kind='none'; continue; } } }
+    { const R=tapHit(x,y); if(R&&stkHalf) F.tp=F.tp||R.fn; else if(R){ touchVib(12); TOUCH.flash={x,y,t:performance.now()}; R.fn(); TOUCH.fingers.set(t.identifier,F); continue; } }   /* 78: 안내(타기·향·승단) 자체를 탭 */
     if(y<(TOUCH.sa?TOUCH.sa.t:0)+MOB_TOP+2){ TOUCH.fingers.set(t.identifier,F); continue; }   /* 📱 b20: 위 띠는 조이스틱이 아님 */
     if((TOUCH.hand===1?x>innerWidth*0.5:x<innerWidth*0.5) && !TOUCH.stick){ F.kind='stick'; TOUCH.stickR=56*touchS(); if(TOUCH.stk===1){ const h=touchStickHome(); F.ox=h.x; F.oy=h.y; } TOUCH.stick=F; TOUCH.fingers.set(t.identifier,F); continue; }   /* 왼손잡이면 오른쪽 절반 · 고정 모드면 받침이 늘 같은 자리 */
     TOUCH.fingers.set(t.identifier,F); }
   } finally { TOUCH.inTouch=false; }
   TOUCH.lastStart=now; }
-function touchMove(e){ if(e.cancelable) e.preventDefault(); for(const t of e.changedTouches){ const F=TOUCH.fingers.get(t.identifier); if(!F) continue; F.x=t.clientX; F.y=t.clientY;
+function touchMove(e){ if(e.cancelable) e.preventDefault(); for(const t of e.changedTouches){ const F=TOUCH.fingers.get(t.identifier); if(!F) continue; F.x=t.clientX; F.y=t.clientY; if(F.tp&&Math.hypot(F.x-F.ox,F.y-F.oy)>=12) F.mv=1;
     if(F.kind==='stick'){ if(TOUCH.stk!==1){ const R=(TOUCH.stickR||56)*1.35, dx=F.x-F.ox, dy=F.y-F.oy, m=Math.hypot(dx,dy); if(m>R){ F.ox=F.x-dx/m*R; F.oy=F.y-dy/m*R; } } }   // 떠다님: 손가락이 멀리 가면 받침도 따라옴
     else if(F.kind==='btn'&&F.aim){ const dx=F.x-F.bx, dy=F.y-F.by, m=Math.hypot(dx,dy), dz=Math.max(14,F.br*0.42);   /* 🎯 끌기 = 조준 (쏘는 건 놓을 때 · 지팡이는 계속 충전) */
       if(!F.drag&&m>dz){ F.drag=true; if(!touchStaffHeld()) TOUCH.btn.atk=false; }
@@ -14755,7 +14756,7 @@ function touchMove(e){ if(e.cancelable) e.preventDefault(); for(const t of e.cha
 function touchEnd(e){ if(e.cancelable) e.preventDefault(); for(const t of e.changedTouches){ const F=TOUCH.fingers.get(t.identifier); TOUCH.fingers.delete(t.identifier); if(!F) continue;
     if(F.kind==='btn'&&F.aim&&TOUCH.aimF===F){ TOUCH.aimF=null;   /* 놓으면 그 방향으로 한 번 (가운데로 되돌렸으면 취소) */
       if(F.drag&&!F.cancel&&e.type==='touchend'&&touchPlayable()){ const st=touchStaffHeld(), foot=!player.car; TOUCH.aimRel={ax:F.ax,ay:F.ay,fire:!st,mf:foot&&!st?player.mFireT:null,until:performance.now()+(st?140:foot?Math.min(700,Math.max(120,(player.atkT||0)*1000+80)):170)}; touchVib(10); } }
-    if(F.kind==='stick'&&TOUCH.stick===F) TOUCH.stick=null; else if(F.kind==='btn'){ let still=false; for(const G of TOUCH.fingers.values()) if(G.kind==='btn'&&G.b===F.b) still=true; if(!still) TOUCH.btn[F.b]=false; } else if(F.kind==='edit') touchEditEnd(F); else if(F.kind==='mouse') touchSynth('mouseup',F.x,F.y); else if(F.kind==='menu'&&!F.scr){ TOUCH.flash={x:F.ox,y:F.oy,t:performance.now()}; touchVib(10); touchSynth('mousedown',F.ox,F.oy); touchSynth('mouseup',F.ox,F.oy); } }
+    if(F.tp&&!F.mv&&e.type==='touchend'&&Math.hypot(F.x-F.ox,F.y-F.oy)<12){ touchVib(12); TOUCH.flash={x:F.x,y:F.y,t:performance.now()}; try{ F.tp(); }catch(_){} } if(F.kind==='stick'&&TOUCH.stick===F) TOUCH.stick=null; else if(F.kind==='btn'){ let still=false; for(const G of TOUCH.fingers.values()) if(G.kind==='btn'&&G.b===F.b) still=true; if(!still) TOUCH.btn[F.b]=false; } else if(F.kind==='edit') touchEditEnd(F); else if(F.kind==='mouse') touchSynth('mouseup',F.x,F.y); else if(F.kind==='menu'&&!F.scr){ TOUCH.flash={x:F.ox,y:F.oy,t:performance.now()}; touchVib(10); touchSynth('mousedown',F.ox,F.oy); touchSynth('mouseup',F.ox,F.oy); } }
   if(e.type==='touchend'){ if(TOUCH.pendFs){ TOUCH.pendFs=false; TOUCH.first=true; try{ initAudio(); }catch(_){} fsDo(); } else touchFirst(); } }
 function touchReset(){ TOUCH.fingers.clear(); TOUCH.stick=null; TOUCH.btn={}; TOUCH.aimF=null; TOUCH.aimRel=null; }
 if(typeof cv!=='undefined'&&cv.addEventListener){ cv.addEventListener('touchstart',touchStart,{passive:false}); cv.addEventListener('touchmove',touchMove,{passive:false}); cv.addEventListener('touchend',touchEnd,{passive:false}); cv.addEventListener('touchcancel',touchEnd,{passive:false}); }
@@ -15676,7 +15677,7 @@ Object.assign(AW,{'치기':['hit','golpear','bater'],'고르기':['choose','eleg
    · 이야기는 사람이 아니라 세상에 하나. 단계: 0 차 · 1 부품 · 2 비오 · 3 토로 · 4 폭죽 트럭 · 5 종 · 6 괴수 · 7 해돋이
    · 실패해도 돈·별을 안 깎고 그 장면만 다시. 저장에는 단계와 막만 넣고, 불러오면 그 장면을 처음부터
    · 화면에는 목표 한 줄 · 화살표 하나 · 말풍선 하나만 */
-const BELL={x:41.4*T,y:82.9*T}, TBRU={x:43*T,y:82.3*T}, TPLZ={x:44*T,y:79.6*T}, TTORO={x:65.1*T,y:57.7*T}, TTRK={x:52.05*T,y:46.7*T};
+const BELL={x:41.4*T,y:82.9*T}, TBRU={x:43*T,y:82.3*T}, TPLZ={x:44*T,y:79.6*T}, TTORO={x:65.1*T,y:57.7*T}, TTRK={x:51.2*T,y:46.6*T};
 const TFR={nina:{n:['니나','Nina','Nina','Nina'],c:'#e8a200',ic:'🔧',pi:1.35},bruma:{n:['브루마 선장','Captain Bruma','Capitana Bruma','Capitã Bruma'],c:'#1f4e79',ic:'⛴️',pi:0.7},toro:{n:['엘 토로','El Toro','El Toro','El Toro'],c:'#00a78e',ic:'🥊',pi:0.55},bio:{n:['비오','Vío','Vío','Vío'],c:'#8e44ad',ic:'💜',pi:1.05},cop:{n:['경찰','Officer','Policía','Policial'],c:'#1d3a7a',ic:'👮',pi:0.8},army:{n:['군인','Soldier','Soldado','Soldado'],c:'#4b5a2a',ic:'🪖',pi:0.75}};
 /* 대사: [말하는 사람, 스페인어 원문, 한국어, 영어, 포르투갈어] */
 const TX={
@@ -16585,6 +16586,7 @@ function bnTick(dt){ const k=kaiju; if(!k){ BNA=null; return; } if(!(k.phase==='
 let BNA=null;
 ACTS.quest={id:'quest',name:['','','',''],icon:'💛',mode:'lock',x:0,y:0,time:0,begin(){},tick(){},end(){}};
 function qCard(i){ if(typeof i==='number'){ const g=qState(i); if(g){ tSay(g,1); return; } const w=taleWhyNot(); if(w){ showBanner('💛 '+w,'#ffcc80',2.4); return; } } autoPath=null; player.act={id:'quest',ph:'card',q:i,pg:0,t:0,sel:0,easy:1,cars:[]}; sfx('tick'); const q=qWho(typeof i==='number'?i:2); if(q&&typeof i==='number') player.a=Math.atan2(q.y-player.y,q.x-player.x); }
+/* 정비소 앞 니나와 이야기하거나 트럭을 타는 동안엔 수리 창이 안 끼어듦 */ const qGarage=()=>!player.car&&(taleOn()&&TL.st===4||qNear()>=0);
 const qAlone=()=>twoP&&HUMANS.length>1&&HUMANS.some(h=>h!==ACT&&hS(h)==='play'&&(()=>{ const p=hP(h).car||hP(h); return Math.hypot(p.x-player.x,p.y-player.y)>1100; })());
 function qState(i){ const w=QW[i]; if(stars>0) return 'gs_'+w; if(i===5&&qAlone()) return 'g2'; return null; }
 /* 다가올 때 한마디 (한 번 다가오면 한 번) */
